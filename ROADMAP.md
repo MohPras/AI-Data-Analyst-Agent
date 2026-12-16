@@ -1,0 +1,560 @@
+# DataPilot AI — Roadmap Pengembangan
+
+## 1. Gambaran Umum
+
+Roadmap ini menjadi panduan pengembangan DataPilot AI secara bertahap, menggunakan pendekatan **Frontend First**. Setiap checklist dicentang setelah pekerjaan selesai dan hasilnya telah diverifikasi.
+
+## 2. Tahapan Pengembangan
+
+| Phase | Tahapan | Status |
+|---|---|---|
+| 0 | Project Planning & Design | Dalam proses |
+| 1 | Frontend Development | Belum dimulai |
+| 2 | Foundation | Belum dimulai |
+| 3 | Memory & State | Belum dimulai |
+| 4 | Advanced Interaction | Belum dimulai |
+| 5 | Agent Control | Belum dimulai |
+| 6 | Advanced Intelligence | Belum dimulai |
+| 7 | Testing & Monitoring | Belum dimulai |
+| 8 | Production | Belum dimulai |
+
+```mermaid
+flowchart TD
+    P0[Phase 0 - Planning] --> P1[Phase 1 - Frontend]
+    P1 --> P2[Phase 2 - Foundation]
+    P2 --> P3[Phase 3 - Memory and State]
+    P3 --> P4[Phase 4 - Advanced Interaction]
+    P4 --> P5[Phase 5 - Agent Control]
+    P5 --> P6[Phase 6 - Advanced Intelligence]
+    P6 --> P7[Phase 7 - Testing and Monitoring]
+    P7 --> P8[Phase 8 - Production]
+```
+
+---
+
+## Phase 0 — Project Planning & Design
+
+**Tujuan:** Menyusun konsep dan dokumentasi sebagai acuan pengembangan.
+
+### Project Definition
+- [x] Menentukan tema AI Data Analyst Agent
+- [x] Menentukan nama DataPilot AI
+- [x] Menentukan deskripsi, tujuan, dan target pengguna
+- [x] Menentukan cakupan proyek
+- [x] Menentukan fitur MVP dan fitur lanjutan
+
+### System Design
+- [x] Menyusun skema fitur
+- [x] Menyusun Functional Requirements
+- [x] Menyusun User Flow
+- [x] Menyusun Agent Workflow awal
+- [x] Menyusun System Architecture awal
+- [x] Menentukan Technology Stack awal
+- [x] Menyusun UI/UX Design dan Wireframe
+
+### Documentation
+- [x] Membuat folder proyek
+- [x] Membuat README.md awal
+- [x] Menyimpan docs/REQUIREMENTS.md
+- [x] Menyimpan docs/USER_FLOW.md
+- [x] Menyimpan docs/UI_DESIGN.md
+- [ ] Menyimpan README.md versi ringkas
+- [ ] Menyimpan ROADMAP.md
+- [ ] Review konsistensi seluruh dokumentasi
+- [ ] Finalisasi Project Blueprint
+
+**Output:** Dokumentasi proyek siap digunakan sebagai acuan implementasi.
+
+- [ ] Phase 0 selesai
+
+---
+
+## Phase 1 — Frontend Development
+
+**Tujuan:** Membangun prototipe aplikasi web yang interaktif menggunakan dummy data.
+
+### 1.1 Project Setup
+- [ ] Inisialisasi Next.js dengan TypeScript
+- [ ] Konfigurasi Tailwind CSS
+- [ ] Setup shadcn/ui dan Lucide React
+- [ ] Menyusun struktur folder frontend
+- [ ] Menyiapkan konfigurasi environment
+
+### 1.2 UI/UX dan Layout
+- [ ] Implementasi design system, warna, dan typography
+- [ ] Membuat AppShell, header, dan sidebar
+- [ ] Membuat navigasi dan routing
+- [ ] Membuat responsive layout
+- [ ] Implementasi light mode dan dark mode
+- [ ] Membuat komponen loading, empty, dan error state
+
+### 1.3 Authentication UI
+- [ ] Membuat halaman Login
+- [ ] Membuat halaman Register
+- [ ] Membuat halaman Forgot Password dan Reset Password
+- [ ] Membuat validasi form dan simulasi autentikasi
+
+### 1.4 Dashboard
+- [ ] Membuat dashboard overview
+- [ ] Membuat summary cards
+- [ ] Menampilkan recent datasets
+- [ ] Menampilkan recent analysis dan conversations
+- [ ] Membuat quick actions
+
+### 1.5 AI Chat
+- [ ] Membuat new conversation
+- [ ] Membuat chat history dan conversation actions
+- [ ] Membuat message input dan send button
+- [ ] Membuat user message dan assistant message
+- [ ] Membuat file attachment dan dataset selector
+- [ ] Membuat loading indicator dan Markdown renderer
+- [ ] Membuat suggested prompts dan dummy response
+
+### 1.6 Dataset Management
+- [ ] Membuat upload CSV dan Excel UI
+- [ ] Membuat dataset list, search, filter, dan sort
+- [ ] Membuat halaman Dataset Detail
+- [ ] Membuat dataset preview dan pagination
+- [ ] Menampilkan informasi kolom dan kualitas data
+- [ ] Membuat simulasi rename dan delete dataset
+
+### 1.7 Analysis Workspace
+- [ ] Membuat interactive data table
+- [ ] Membuat statistical summary
+- [ ] Membuat dummy chart visualization
+- [ ] Membuat AI insight panel
+- [ ] Membuat tampilan hasil analisis
+- [ ] Membuat simulasi approval dialog
+
+### 1.8 Reports, History, dan Settings
+- [ ] Membuat halaman Reports dan Report Detail
+- [ ] Membuat simulasi report preview dan export
+- [ ] Membuat halaman History
+- [ ] Membuat profile dan application settings
+
+### 1.9 Frontend Testing
+- [ ] Menguji navigasi seluruh halaman
+- [ ] Menguji responsive layout dan theme
+- [ ] Menguji komponen dan form
+- [ ] Menguji end-to-end dummy workflow
+- [ ] Memperbaiki bug frontend
+
+**Output:** Prototipe web lengkap dengan simulasi interaksi. Belum menggunakan autentikasi nyata, database, backend, atau LLM.
+
+- [ ] Phase 1 selesai
+
+---
+
+## Phase 2 — Foundation
+
+**Tujuan:** Membangun backend dan AI Agent pertama yang mampu mengolah dataset melalui tools.
+
+### 2.1 Backend Setup
+- [ ] Membuat Python virtual environment
+- [ ] Menginstal dependencies dan FastAPI
+- [ ] Menyiapkan environment variables
+- [ ] Menyusun struktur backend
+- [ ] Membuat health check dan konfigurasi CORS
+
+### 2.2 LangChain Foundation
+- [ ] Instalasi LangChain dan LangGraph
+- [ ] Konfigurasi Google Gemini API
+- [ ] Mempelajari Quickstart
+- [ ] Mempelajari Models
+- [ ] Mempelajari Messages
+- [ ] Mempelajari Agents
+- [ ] Mempelajari Tools dan Tool Calling
+- [ ] Membuat dan menguji agent pertama
+
+### 2.3 Data Management Tools
+- [ ] Load CSV
+- [ ] Load Excel
+- [ ] Dataset information
+- [ ] Dataset preview
+- [ ] Column information
+
+### 2.4 Data Preprocessing Tools
+- [ ] Detect missing values
+- [ ] Handle missing values
+- [ ] Detect duplicates
+- [ ] Remove duplicates
+- [ ] Change data type
+- [ ] Filter data
+- [ ] Sort data
+- [ ] Rename column
+- [ ] Drop column
+- [ ] Detect outliers
+- [ ] Menjaga dataset asli dan menggunakan working copy
+- [ ] Memvalidasi input tools dan hasil pengolahan
+
+### 2.5 Data Analysis Tools
+- [ ] Descriptive statistics
+- [ ] Aggregation
+- [ ] Grouping
+- [ ] Frequency analysis
+- [ ] Correlation analysis
+- [ ] Trend analysis
+- [ ] Comparative analysis
+- [ ] Top and bottom analysis
+- [ ] Percentage analysis
+
+### 2.6 Backend dan Frontend Integration
+- [ ] Membuat API upload dengan validasi file dan batas ukuran
+- [ ] Membuat API informasi dan preview dataset
+- [ ] Membuat API dataset management
+- [ ] Membuat API agent chat
+- [ ] Implementasi basic error handling
+- [ ] Menghubungkan frontend dengan backend
+- [ ] Mengganti dummy data sesuai fitur yang sudah tersedia
+- [ ] Menguji basic agent workflow dengan dataset yang diketahui hasilnya
+
+**Output:** Agent dapat membaca, mengolah, dan menganalisis dataset melalui aplikasi lokal. Akses masih terbatas untuk pengembangan; jangan membuka API privat ke publik sebelum autentikasi dan otorisasi tersedia. Perubahan data memerlukan konfirmasi eksplisit sejak awal.
+
+- [ ] Phase 2 selesai
+
+---
+
+## Phase 3 — Memory & State
+
+**Tujuan:** Menambahkan konteks percakapan, autentikasi, dan penyimpanan data.
+
+### 3.1 Agent Memory dan State
+- [ ] Short-term memory
+- [ ] Long-term memory dan preferensi pengguna
+- [ ] Conversation memory
+- [ ] Dataset context management
+- [ ] LangGraph State
+- [ ] Checkpoint dan persistence
+- [ ] Runtime
+- [ ] Context Engineering
+- [ ] Session management
+
+### 3.2 Database dan Supabase
+- [ ] Setup Supabase
+- [ ] Mendesain database schema
+- [ ] Membuat tabel profiles
+- [ ] Membuat tabel conversations dan messages
+- [ ] Membuat tabel datasets
+- [ ] Membuat tabel analysis_history dan reports
+- [ ] Membuat foreign keys dan indexes
+- [ ] Konfigurasi Row Level Security (RLS)
+- [ ] Konfigurasi Supabase Storage dan access policies
+
+### 3.3 Authentication
+- [ ] Integrasi registration dan login
+- [ ] Implementasi logout dan password recovery
+- [ ] Implementasi session management
+- [ ] Implementasi protected routes
+- [ ] Validasi autentikasi dan otorisasi pada backend
+
+### 3.4 Data Persistence
+- [ ] Menyimpan percakapan dan messages
+- [ ] Menyimpan dataset dan metadata
+- [ ] Menyimpan hasil analisis
+- [ ] Menyiapkan penyimpanan laporan
+- [ ] Memulihkan history setelah refresh
+- [ ] Menguji isolasi data antar pengguna
+- [ ] Menguji memory dan dataset context
+
+**Output:** Aplikasi memiliki autentikasi nyata, penyimpanan data, dan agent yang dapat mengingat konteks.
+
+- [ ] Phase 3 selesai
+
+---
+
+## Phase 4 — Advanced Interaction
+
+**Tujuan:** Menghasilkan interaksi real-time, visualisasi, insight, dan laporan.
+
+### 4.1 Agent Interaction
+- [ ] Streaming
+- [ ] Event streaming
+- [ ] Structured output dengan Pydantic
+- [ ] Human-in-the-loop dengan approval dan reject
+- [ ] Clarification
+- [ ] Follow-up analysis
+- [ ] Stop generation
+
+### 4.2 Data Visualization
+- [ ] Integrasi Plotly
+- [ ] Bar chart
+- [ ] Line chart
+- [ ] Pie chart
+- [ ] Scatter plot
+- [ ] Histogram
+- [ ] Box plot
+- [ ] Heatmap
+- [ ] Area chart
+- [ ] Automatic chart selection
+- [ ] Interactive chart configuration dan export
+
+### 4.3 AI Insight
+- [ ] Dataset summary
+- [ ] Automatic insight
+- [ ] Anomaly explanation
+- [ ] Trend explanation
+- [ ] Rekomendasi berdasarkan data
+- [ ] Validasi insight terhadap hasil tools
+
+### 4.4 Reporting
+- [ ] Generate report dan statistical summary
+- [ ] Menambahkan grafik dan insight ke laporan
+- [ ] Report preview
+- [ ] Export PDF
+- [ ] Export processed dataset CSV
+- [ ] Export processed dataset Excel
+- [ ] Report history
+
+### 4.5 Frontend Integration
+- [ ] Integrasi streaming chat dan tool execution status
+- [ ] Integrasi structured analysis result
+- [ ] Integrasi interactive charts dan insight panel
+- [ ] Integrasi approval dialog
+- [ ] Integrasi report preview dan export
+- [ ] Menguji alur interaksi secara menyeluruh
+
+**Output:** Agent interaktif dengan visualisasi aktual, persetujuan perubahan data, dan laporan yang dapat diunduh.
+
+- [ ] Phase 4 selesai
+
+---
+
+## Phase 5 — Agent Control
+
+**Tujuan:** Meningkatkan keamanan, keandalan, dan kontrol eksekusi agent.
+
+### 5.1 Middleware
+- [ ] Mempelajari middleware fundamentals
+- [ ] Implementasi prebuilt middleware
+- [ ] Implementasi custom middleware
+- [ ] Tool execution control
+- [ ] Model call dan tool call limits
+- [ ] Retry, timeout, dan error handling
+
+### 5.2 Guardrails
+- [ ] Input validation
+- [ ] Output validation
+- [ ] Tool input dan output validation
+- [ ] Prompt injection protection
+- [ ] Membatasi instruksi dan tools yang tidak didukung
+- [ ] Mencegah hasil perhitungan yang tidak berdasarkan data
+- [ ] Secure tool execution tanpa arbitrary code
+
+### 5.3 Security dan Data Protection
+- [ ] Memperkuat validasi tipe dan ukuran file
+- [ ] Memperkuat dataset access control dan data isolation
+- [ ] Menangani data sensitif
+- [ ] Mengamankan API dan environment variables
+- [ ] Implementasi rate limiting dan resource limits
+- [ ] Memverifikasi dataset asli tetap terlindungi
+- [ ] Memverifikasi working copy dan human approval
+- [ ] Implementasi change history dan activity logs
+- [ ] Menguji penolakan akses dan operasi tanpa persetujuan
+
+**Output:** Agent memiliki batasan tindakan dan mekanisme keamanan yang teruji. Kontrol keamanan dasar tetap diterapkan sejak phase sebelumnya.
+
+- [ ] Phase 5 selesai
+
+---
+
+## Phase 6 — Advanced Intelligence
+
+**Tujuan:** Memperluas kemampuan agent dengan sumber pengetahuan dan integrasi eksternal.
+
+### 6.1 Retrieval-Augmented Generation (RAG)
+- [ ] Mempelajari arsitektur RAG
+- [ ] Document loading
+- [ ] Text splitting
+- [ ] Embeddings
+- [ ] Vector store dengan pgvector
+- [ ] Retriever dan retrieval pipeline
+- [ ] Integrasi dokumentasi dataset dan data dictionary
+- [ ] Evaluasi hasil retrieval
+
+### 6.2 Model Context Protocol (MCP)
+- [ ] Mempelajari arsitektur MCP
+- [ ] Setup MCP client
+- [ ] Mempelajari dan membuat MCP server sederhana
+- [ ] Integrasi external tools
+- [ ] Menguji MCP tool calling dan izin akses
+
+### 6.3 Multi-Agent System
+- [ ] Mendesain multi-agent architecture
+- [ ] Membuat Supervisor Agent
+- [ ] Membuat Data Cleaning Agent
+- [ ] Membuat Data Analysis Agent
+- [ ] Membuat Visualization Agent
+- [ ] Membuat Reporting Agent
+- [ ] Implementasi routing dan delegation
+- [ ] Implementasi komunikasi dan state antar-agent
+- [ ] Menguji multi-agent workflow dan akurasi hasil
+
+### 6.4 External Integrations
+- [ ] Database integration
+- [ ] Read-only SQL tools dengan akses terbatas
+- [ ] External API integration
+- [ ] Multiple dataset analysis
+- [ ] Dataset merging
+- [ ] Dataset joining
+
+**Output:** Agent dapat memanfaatkan pengetahuan tambahan, tools eksternal, dan kolaborasi antar-agent. Fitur lanjutan ini bukan syarat MVP.
+
+- [ ] Phase 6 selesai
+
+---
+
+## Phase 7 — Testing & Monitoring
+
+**Tujuan:** Memastikan aplikasi berjalan sesuai requirements dan hasil analisis dapat dipercaya.
+
+### 7.1 LangSmith
+- [ ] Setup LangSmith
+- [ ] Menggunakan Studio
+- [ ] Agent tracing
+- [ ] Tool execution monitoring
+- [ ] Token usage dan latency monitoring
+- [ ] Memastikan tracing tidak membocorkan data sensitif
+
+### 7.2 Backend Testing
+- [ ] Unit testing dengan Pytest
+- [ ] API testing
+- [ ] Tool testing
+- [ ] Database dan RLS testing
+- [ ] Authentication dan authorization testing
+- [ ] File upload testing
+- [ ] Error handling testing
+
+### 7.3 Agent Evaluation
+- [ ] Menguji response dan tool selection
+- [ ] Menguji tool calling
+- [ ] Menguji akurasi data analysis
+- [ ] Menguji data preprocessing
+- [ ] Menguji memory dan structured output
+- [ ] Menguji human-in-the-loop dan guardrails
+- [ ] Menguji RAG dan multi-agent workflow
+
+### 7.4 Frontend Testing
+- [ ] Component testing
+- [ ] Responsive dan navigation testing
+- [ ] API integration testing
+- [ ] Chat dan dataset workflow testing
+- [ ] Chart dan report export testing
+- [ ] End-to-end testing dengan Playwright
+
+### 7.5 Observability dan Validation
+- [ ] Error monitoring
+- [ ] Performance monitoring
+- [ ] Activity logs
+- [ ] Evaluation report
+- [ ] Regression testing
+- [ ] Memperbaiki bug dan memvalidasi acceptance criteria
+
+**Output:** Aplikasi telah diuji dengan hasil evaluasi terdokumentasi. Pengujian dasar dilakukan juga pada setiap phase, bukan hanya di akhir.
+
+- [ ] Phase 7 selesai
+
+---
+
+## Phase 8 — Production
+
+**Tujuan:** Menyiapkan aplikasi untuk deployment dan portofolio.
+
+### 8.1 Optimization
+- [ ] Prompt optimization
+- [ ] Tool execution optimization
+- [ ] Token usage optimization
+- [ ] Response time optimization
+- [ ] Database optimization
+- [ ] Frontend performance optimization
+
+### 8.2 Deployment
+- [ ] Menyiapkan production environment dan secrets
+- [ ] Deploy frontend
+- [ ] Deploy backend
+- [ ] Konfigurasi production database dan storage
+- [ ] Konfigurasi production authentication dan security
+- [ ] Konfigurasi monitoring dan batas penggunaan
+
+### 8.3 Final Validation
+- [ ] Smoke testing
+- [ ] Final end-to-end testing
+- [ ] Final feature validation
+- [ ] Security dan performance validation
+- [ ] Final bug fixing
+
+### 8.4 Portfolio Documentation
+- [ ] Memperbarui README.md
+- [ ] Finalisasi system architecture dan agent workflow
+- [ ] Membuat API dan database documentation
+- [ ] Membuat panduan instalasi dan penggunaan
+- [ ] Menambahkan screenshot aplikasi
+- [ ] Membuat demo video
+- [ ] Merapikan GitHub repository
+- [ ] Membuat final project report
+
+**Output:** Aplikasi siap digunakan sesuai cakupan yang telah diuji, dengan dokumentasi dan demo portofolio.
+
+- [ ] Phase 8 selesai
+
+---
+
+## 3. Development Milestones
+
+| Milestone | Phase | Target |
+|---|---|---|
+| M1 | 0–1 | Dokumentasi dan prototipe web |
+| M2 | 2–3 | AI Agent fungsional, memory, dan persistence |
+| M3 | 4–5 | Agent interaktif, visualisasi, laporan, dan kontrol keamanan |
+| M4 | 6 | RAG, MCP, dan multi-agent |
+| M5 | 7–8 | Aplikasi tervalidasi dan siap deployment |
+
+## 4. Release Plan
+
+| Versi | Cakupan |
+|---|---|
+| V1 — Basic Data Analyst | Single agent, CSV/Excel, preview, preprocessing dan analisis dasar, chat, autentikasi, memory dasar, persistence |
+| V2 — Intelligent Data Analyst | Visualisasi interaktif, streaming, structured output, human-in-the-loop, insight, laporan, middleware, guardrails |
+| V3 — Advanced Data Analyst | RAG, MCP, multi-agent, database eksternal, API, monitoring, deployment |
+
+V1 ditargetkan setelah Phase 3 sebagai MVP internal. Rilis publik memerlukan validasi keamanan dan pengujian yang memadai.
+
+## 5. Estimasi Timeline
+
+| Phase | Durasi |
+|---|---:|
+| 0 — Planning | 1 minggu |
+| 1 — Frontend | 3 minggu |
+| 2 — Foundation | 4 minggu |
+| 3 — Memory & State | 2 minggu |
+| 4 — Advanced Interaction | 3 minggu |
+| 5 — Agent Control | 2 minggu |
+| 6 — Advanced Intelligence | 2 minggu |
+| 7 — Testing & Monitoring | 2 minggu |
+| 8 — Production | 1 minggu |
+| **Total** | **20 minggu** |
+
+Estimasi sekitar lima bulan untuk pembelajaran dan pengembangan individu. Durasi fleksibel, bukan deadline wajib.
+
+## 6. Definition of Done
+
+- [ ] Pengguna dapat login dan mengelola dataset miliknya.
+- [ ] Pengguna dapat menganalisis data melalui bahasa natural.
+- [ ] Agent menghasilkan perhitungan aktual, grafik, dan insight yang tervalidasi.
+- [ ] Dataset asli terlindungi dan perubahan memerlukan persetujuan.
+- [ ] Pengguna dapat mengunduh hasil pengolahan dan laporan.
+- [ ] Memory, keamanan, dan penanganan error telah diuji.
+- [ ] Fitur lanjutan sesuai cakupan rilis telah diuji.
+- [ ] Dokumentasi, deployment, dan demo tersedia.
+
+## 7. Fokus Saat Ini
+
+**Phase 0 — Project Planning & Design**
+
+Langkah berikutnya: simpan README.md versi ringkas dan ROADMAP.md, review konsistensi dokumentasi, finalisasi blueprint, lalu mulai Phase 1. Checklist yang sudah dicentang menunjukkan penyusunan konsep dan penyimpanan dokumen berdasarkan konfirmasi pengguna, bukan verifikasi langsung terhadap repository.
+
+## 8. Dokumentasi Terkait
+
+- [README.md](README.md)
+- [Functional Requirements](docs/REQUIREMENTS.md)
+- [User Flow](docs/USER_FLOW.md)
+- [UI/UX Design](docs/UI_DESIGN.md)
