@@ -102,45 +102,6 @@ flowchart TD
 | Testing | Pytest, Playwright |
 | Version Control | Git, GitHub |
 
-## Roadmap Pengembangan
-
-Proyek ini menggunakan pendekatan Frontend First, yaitu membangun
-antarmuka aplikasi terlebih dahulu sebelum mengembangkan backend
-dan mengintegrasikan AI Agent.
-
-| Phase | Tahapan | Status |
-|---|---|---|
-| Phase 0 | Project Planning & Design | Dalam Proses |
-| Phase 1 | Frontend Development | Belum Dimulai |
-| Phase 2 | Foundation | Belum Dimulai |
-| Phase 3 | Memory & State | Belum Dimulai |
-| Phase 4 | Advanced Interaction | Belum Dimulai |
-| Phase 5 | Agent Control | Belum Dimulai |
-| Phase 6 | Advanced Intelligence | Belum Dimulai |
-| Phase 7 | Testing & Monitoring | Belum Dimulai |
-| Phase 8 | Production | Belum Dimulai |
-
-Detail tahapan pengembangan dan checklist pengerjaan dapat
-dilihat pada [ROADMAP.md](ROADMAP.md).
-
-## Struktur Proyek
-
-```text
-datapilot-ai/
-├── frontend/       # Aplikasi frontend
-├── backend/        # Backend API dan AI Agent
-├── data/           # Dataset untuk pengujian
-├── docs/           # Dokumentasi proyek
-│   ├── REQUIREMENTS.md
-│   ├── USER_FLOW.md
-│   └── UI_DESIGN.md
-├── README.md
-└── ROADMAP.md
-```
-
-Struktur tersebut merupakan rancangan awal dan akan dikembangkan
-secara bertahap sesuai kebutuhan setiap phase.
-
 ## Dokumentasi
 
 | Dokumen | Deskripsi |
@@ -149,20 +110,6 @@ secara bertahap sesuai kebutuhan setiap phase.
 | [REQUIREMENTS.md](docs/REQUIREMENTS.md) | Kebutuhan fungsional dan non-fungsional aplikasi. |
 | [USER_FLOW.md](docs/USER_FLOW.md) | Alur interaksi pengguna dengan aplikasi. |
 | [UI_DESIGN.md](docs/UI_DESIGN.md) | Design system, layout, dan wireframe aplikasi. |
-
-## Instalasi dan Penggunaan
-
-Panduan instalasi, konfigurasi environment, dan cara menjalankan
-aplikasi akan ditambahkan setelah tahap implementasi dimulai.
-
-## Status Proyek
-
-Proyek sedang berada pada tahap perencanaan dan desain
-(Project Planning & Design).
-
-Seluruh fitur dan arsitektur yang tercantum dalam dokumentasi
-ini merupakan rancangan pengembangan dan belum sepenuhnya
-diimplementasikan.
 
 ---
 
