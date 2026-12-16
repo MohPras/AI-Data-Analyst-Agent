@@ -1,0 +1,16 @@
+# Virtual Environment
+bin/
+lib/
+include/
+pyvenv.cfg
+AI Data Analyst Agent/
+
+# Environment Variables
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
