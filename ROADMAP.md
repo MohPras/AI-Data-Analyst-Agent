@@ -82,55 +82,55 @@ flowchart TD
 
 ### 1.2 UI/UX dan Layout
 - [x] Implementasi design system, warna, dan typography
-- [ ] Membuat AppShell, header, dan sidebar
-- [ ] Membuat navigasi dan routing
-- [ ] Membuat responsive layout
-- [ ] Implementasi light mode dan dark mode
-- [ ] Membuat komponen loading, empty, dan error state
+- [x] Membuat AppShell, header, dan sidebar
+- [x] Membuat navigasi dan routing
+- [x] Membuat responsive layout
+- [x] Implementasi light mode dan dark mode
+- [x] Membuat komponen loading, empty, dan error state
 
 ### 1.3 Authentication UI
-- [ ] Membuat halaman Login
-- [ ] Membuat halaman Register
-- [ ] Membuat halaman Forgot Password dan Reset Password
-- [ ] Membuat validasi form dan simulasi autentikasi
+- [x] Membuat halaman Login
+- [x] Membuat halaman Register
+- [x] Membuat halaman Forgot Password dan Reset Password
+- [x] Membuat validasi form dan simulasi autentikasi
 
 ### 1.4 Dashboard
-- [ ] Membuat dashboard overview
-- [ ] Membuat summary cards
-- [ ] Menampilkan recent datasets
-- [ ] Menampilkan recent analysis dan conversations
-- [ ] Membuat quick actions
+- [x] Membuat dashboard overview
+- [x] Membuat summary cards
+- [x] Menampilkan recent datasets
+- [x] Menampilkan recent analysis dan conversations
+- [x] Membuat quick actions
 
 ### 1.5 AI Chat
-- [ ] Membuat new conversation
-- [ ] Membuat chat history dan conversation actions
-- [ ] Membuat message input dan send button
-- [ ] Membuat user message dan assistant message
-- [ ] Membuat file attachment dan dataset selector
-- [ ] Membuat loading indicator dan Markdown renderer
-- [ ] Membuat suggested prompts dan dummy response
+- [x] Membuat new conversation
+- [x] Membuat chat history dan conversation actions
+- [x] Membuat message input dan send button
+- [x] Membuat user message dan assistant message
+- [x] Membuat file attachment dan dataset selector
+- [x] Membuat loading indicator dan Markdown renderer
+- [x] Membuat suggested prompts dan dummy response
 
 ### 1.6 Dataset Management
-- [ ] Membuat upload CSV dan Excel UI
-- [ ] Membuat dataset list, search, filter, dan sort
-- [ ] Membuat halaman Dataset Detail
-- [ ] Membuat dataset preview dan pagination
-- [ ] Menampilkan informasi kolom dan kualitas data
-- [ ] Membuat simulasi rename dan delete dataset
+- [x] Membuat upload CSV dan Excel UI
+- [x] Membuat dataset list, search, filter, dan sort
+- [x] Membuat halaman Dataset Detail
+- [x] Membuat dataset preview dan pagination
+- [x] Menampilkan informasi kolom dan kualitas data
+- [x] Membuat simulasi rename dan delete dataset
 
 ### 1.7 Analysis Workspace
-- [ ] Membuat interactive data table
-- [ ] Membuat statistical summary
-- [ ] Membuat dummy chart visualization
-- [ ] Membuat AI insight panel
-- [ ] Membuat tampilan hasil analisis
-- [ ] Membuat simulasi approval dialog
+- [x] Membuat interactive data table
+- [x] Membuat statistical summary
+- [x] Membuat dummy chart visualization
+- [x] Membuat AI insight panel
+- [x] Membuat tampilan hasil analisis
+- [x] Membuat simulasi approval dialog
 
 ### 1.8 Reports, History, dan Settings
-- [ ] Membuat halaman Reports dan Report Detail
-- [ ] Membuat simulasi report preview dan export
-- [ ] Membuat halaman History
-- [ ] Membuat profile dan application settings
+- [x] Membuat halaman Reports dan Report Detail
+- [x] Membuat simulasi report preview dan export
+- [x] Membuat halaman History
+- [x] Membuat profile dan application settings
 
 ### 1.9 Frontend Testing
 - [ ] Menguji navigasi seluruh halaman

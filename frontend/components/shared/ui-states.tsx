@@ -1,0 +1,5 @@
+import { AlertCircle, Inbox, LoaderCircle } from "lucide-react";
+
+export function EmptyState({ title = "Belum ada data", description = "Data akan muncul di sini setelah tersedia." }: { title?: string; description?: string }) { return <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center"><Inbox className="mx-auto size-8 text-muted-foreground" /><h3 className="mt-3 font-semibold">{title}</h3><p className="mt-1 text-sm text-muted-foreground">{description}</p></div>; }
+export function LoadingState({ label = "Memuat data..." }: { label?: string }) { return <div className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card p-10 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin" />{label}</div>; }
+export function ErrorState({ message = "Data gagal dimuat. Silakan coba lagi." }: { message?: string }) { return <div className="flex items-center gap-3 rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"><AlertCircle className="size-5" />{message}</div>; }
