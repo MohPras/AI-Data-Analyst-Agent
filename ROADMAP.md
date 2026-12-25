@@ -9,7 +9,7 @@ Roadmap ini menjadi panduan pengembangan DataPilot AI secara bertahap, menggunak
 | Phase | Tahapan | Status |
 |---|---|---|
 | 0 | Project Planning & Design | Dalam proses |
-| 1 | Frontend Development | Belum dimulai |
+| 1 | Frontend Development | Dalam proses |
 | 2 | Foundation | Belum dimulai |
 | 3 | Memory & State | Belum dimulai |
 | 4 | Advanced Interaction | Belum dimulai |
@@ -74,14 +74,14 @@ flowchart TD
 **Tujuan:** Membangun prototipe aplikasi web yang interaktif menggunakan dummy data.
 
 ### 1.1 Project Setup
-- [ ] Inisialisasi Next.js dengan TypeScript
-- [ ] Konfigurasi Tailwind CSS
-- [ ] Setup shadcn/ui dan Lucide React
-- [ ] Menyusun struktur folder frontend
-- [ ] Menyiapkan konfigurasi environment
+- [x] Inisialisasi Next.js dengan TypeScript
+- [x] Konfigurasi Tailwind CSS
+- [x] Setup shadcn/ui dan Lucide React
+- [x] Menyusun struktur folder frontend
+- [x] Menyiapkan konfigurasi environment
 
 ### 1.2 UI/UX dan Layout
-- [ ] Implementasi design system, warna, dan typography
+- [x] Implementasi design system, warna, dan typography
 - [ ] Membuat AppShell, header, dan sidebar
 - [ ] Membuat navigasi dan routing
 - [ ] Membuat responsive layout
