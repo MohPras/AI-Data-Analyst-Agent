@@ -1,5 +1,7 @@
 # DataPilot AI — Functional Requirements
 
+> **Concept revision:** Product scope diperluas menjadi AI-Powered Data Analysis & Visual Workflow Platform. Functional requirements utama mencakup AI-generated workflow, workflow validation/approval, visual canvas, execution status, interactive dashboard, dan export. Authentication tetap opsional untuk multi-user masa depan.
+
 ## 1. Document Information
 
 | Information | Description |

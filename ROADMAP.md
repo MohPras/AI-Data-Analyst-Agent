@@ -9,7 +9,7 @@ Roadmap ini menjadi panduan pengembangan DataPilot AI secara bertahap, menggunak
 | Phase | Tahapan | Status |
 |---|---|---|
 | 0 | Project Planning & Design | Dalam proses |
-| 1 | Frontend Development | Completed (Mock/Demo) |
+| 1 | Frontend Development & Workflow Redesign | In Progress (Mock/Demo) |
 | 2 | Foundation | In Progress |
 | 3 | Memory & State | Belum dimulai |
 | 4 | Advanced Interaction | Belum dimulai |
@@ -69,9 +69,20 @@ flowchart TD
 
 ---
 
-## Phase 1 — Frontend Development
+## Phase 1 — Frontend Development & Workflow Redesign
 
-**Tujuan:** Membangun prototipe aplikasi web yang interaktif menggunakan dummy data.
+**Tujuan:** Membangun platform AI-generated workflow untuk analisis data, visualisasi, dashboard, dan report menggunakan dummy data.
+
+**Status:** Frontend redesign menggunakan mock data. Single-user workspace tanpa authentication.
+
+### Phase 1 Redesign Deliverables
+- [x] AI Workflow Canvas berbasis React Flow
+- [x] AI Assistant panel terintegrasi
+- [x] Node inspector dan execution logs
+- [x] Mock workflow approval dan execution
+- [x] AI-generated dashboard berbasis Plotly
+- [x] Workflow, visualization, dan dashboard documentation
+- [ ] Final visual validation untuk redesign baru
 
 ### 1.1 Project Setup
 - [x] Inisialisasi Next.js dengan TypeScript
@@ -140,7 +151,7 @@ flowchart TD
 
 **Output:** Prototipe web lengkap dengan simulasi interaksi. Belum menggunakan autentikasi nyata, database, backend, atau LLM.
 
-- [x] Phase 1 selesai — Completed (Mock/Demo)
+- [ ] Phase 1 selesai — menunggu validasi redesign workflow dan dashboard
 
 ---
 
@@ -208,6 +219,25 @@ flowchart TD
 - [ ] Menghubungkan frontend dengan backend
 - [ ] Mengganti dummy data sesuai fitur yang sudah tersedia
 - [ ] Menguji basic agent workflow dengan dataset yang diketahui hasilnya
+
+### 2.6.9 LangChain Preprocessing Tools
+- [x] 2.6.9.1 Preprocessing Context Setup
+- [x] 2.6.9.2 Data Cleaning Tools
+- [x] 2.6.9.3 Data Type & Column Tools
+- [x] 2.6.9.4 Filtering & Sorting Tools
+- [x] 2.6.9.5 Save Dataset Tool
+- [x] 2.6.9.6 Tool Registration & Testing
+
+### 2.6.10 Testing & Validation
+- [x] Regression testing preprocessing dan tool regression suite
+- [x] Edge-case, isolation, serialization, dan original dataset protection testing
+- [x] Validasi FastAPI root, health, dan OpenAPI smoke test
+- [ ] Validasi integration dengan workflow executor (belum tersedia pada scope ini)
+
+**Status 2.6:** Completed untuk Data Preprocessing Tools. Seluruh tool telah
+diuji melalui direct invocation dan belum diberikan kepada active Data Analyst
+Agent. Workflow executor dan API integration tetap menjadi pekerjaan phase
+berikutnya.
 
 **Output:** Agent dapat membaca, mengolah, dan menganalisis dataset melalui aplikasi lokal. Akses masih terbatas untuk pengembangan; jangan membuka API privat ke publik sebelum autentikasi dan otorisasi tersedia. Perubahan data memerlukan konfirmasi eksplisit sejak awal.
 

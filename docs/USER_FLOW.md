@@ -1,5 +1,7 @@
 # DataPilot AI — User Flow
 
+> **Concept revision:** Flow aktif adalah upload/select dataset -> profiling -> prompt -> AI workflow planning -> validation -> visual canvas -> approval -> execution -> dashboard, insight, report, dan export. Flow authentication dan halaman chat terpisah adalah legacy reference.
+
 ## 1. Document Information
 
 | Information | Description |

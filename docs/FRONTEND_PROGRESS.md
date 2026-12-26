@@ -2,68 +2,57 @@
 
 ## Status
 
-Phase 1 frontend telah selesai dalam mode Mock/Demo dan telah divalidasi secara manual oleh pengguna. Phase 2 — Foundation berstatus In Progress, tetapi belum diimplementasikan dalam sesi ini.
+Phase 1 sedang direvisi menjadi **Intelligent AI-Powered Data Analysis & Visual Workflow Platform**. Implementasi frontend redesign menggunakan mock/demo data dan single-user workspace. Backend existing dipertahankan.
 
-## Halaman dan fitur
+## Implemented
 
-- Single-user workspace tanpa authentication; aplikasi langsung membuka `/dashboard`.
-- Application shell responsive dengan sidebar, header, breadcrumb, dan theme toggle.
-- Dashboard overview dengan stat cards, quick actions, activity, dataset, conversation, dan overview chart.
-- AI Chat dengan conversation list, dataset selector, suggested prompts, mock response, typing state, stop, copy, regenerate, dan feedback actions.
-- Dataset listing, pencarian, upload demo, detail dataset, preview table, metadata, kualitas data, dan delete confirmation.
-- Analysis Workspace dengan statistik demo, filter, preprocessing controls, chart selector, insight, dan run analysis feedback.
-- Reports listing/detail, search, delete confirmation, preview, dan export simulation.
-- History timeline dengan search/filter.
-- Settings appearance Light/Dark/System, informasi aplikasi, dan save feedback.
-- `/design-system` dipertahankan; `/` mengarahkan ke `/dashboard`.
+- Navigation baru: Overview, AI Workflow, Datasets, Dashboards, Reports, Execution History, Settings.
+- AI Workflow page dengan React Flow canvas, sequential nodes, edges, zoom/pan, minimap, fit view, node selection, dan node inspector.
+- AI Assistant panel dengan suggested prompts, workflow explanation, dan simulated refinement.
+- Workflow toolbar: dataset selector, save, export JSON, approve, run/stop.
+- Node status: pending, awaiting, running, success, failed.
+- Simulated execution logs dan approval state.
+- AI-generated dashboard dengan KPI cards, Plotly revenue chart, insights, dan workflow context.
+- `/chat` dan `/workspace` dipertahankan sebagai redirect kompatibilitas menuju `/workflow`.
+- Existing dataset, reports, history, settings, theme, dan design system dipertahankan.
+- Plotly dimuat client-only untuk menghindari SSR `self is not defined`.
 
-## Arsitektur
+## Dependencies
 
-- Mock data terpusat di `frontend/lib/mock-data.ts`.
-- Reusable layout components di `frontend/components/layout/`.
-- Shared page header, stat card, UI states, dan confirmation dialog di `frontend/components/shared/`.
-- Tidak ada backend, database, API key, LLM, authentication, atau user account management production.
+- `@xyflow/react`
+- `plotly.js`
+- `react-plotly.js`
+- `@types/plotly.js`
+- `@types/react-plotly.js`
 
 ## Testing
 
 - `npx eslint .` — lulus.
 - `npx tsc --noEmit` — lulus.
-- `npm run build` — gagal pada Turbopack karena environment melarang proses binding port (`EPERM` saat memproses CSS).
-- `npx next build --webpack` — lulus.
-- HTTP smoke test semua route utama dan detail — berhasil; root `307`, route lain `200`.
+- `npm run build` — lulus dengan Turbopack setelah Plotly dimuat client-only.
+- Smoke test route setelah redesign belum dilakukan pada sesi ini.
 
-## Final validation
+## Mock/demo limitations
 
-Validasi manual frontend telah dilakukan dan diterima oleh pengguna.
-Phase 1 ditandai **Completed (Mock/Demo)**. Tidak ada source code frontend
-yang diubah pada tahap finalisasi dokumentasi ini.
+- Workflow generation, validation, approval enforcement, dan execution masih simulasi frontend.
+- Node belum menjalankan backend tools secara nyata.
+- Chart, KPI, insight, report, export, persistence, dan execution history memakai data ilustratif.
+- Manual node editing hanya visual; branching workflow dan hybrid builder belum tersedia.
+- Backend FastAPI, LangChain, LangGraph, dataset service, tools, tests, dan virtual environment tidak diubah.
+- Authentication, account management, dan notification system tetap di luar scope single-user.
 
-## Keterbatasan dan sisa pekerjaan
+## Next steps
 
-- Markdown chat masih berupa mock text dengan formatting visual sederhana; dependency markdown renderer belum diperlukan untuk demo ini.
-- Chart menggunakan CSS bars agar ringan; integrasi chart library nyata disiapkan untuk kebutuhan data aktual di phase berikutnya.
-- Upload, export, dan persistence masih simulasi frontend.
-- Authentication dan user account management berada di luar scope single-user; dapat menjadi fitur opsional multi-user.
-- Belum ada integrasi FastAPI, database, Supabase, LangChain, LangGraph, Gemini, atau provider LLM.
-- Chart dan hasil analisis masih dummy/CSS-based, bukan hasil kalkulasi dataset aktual.
-- Build Turbopack masih memiliki keterbatasan environment: `EPERM` saat proses mencoba melakukan binding port ketika memproses CSS. Build Webpack berhasil.
-- Setelah penghapusan authentication, route `/login`, `/register`, `/forgot-password`, dan `/reset-password` mengembalikan `404` sesuai scope baru.
-- Tidak ada klaim keamanan authentication karena seluruh flow masih simulasi frontend.
+- Implementasikan workflow schema dan validator dengan Pydantic.
+- Bangun tool registry serta sequential executor di backend.
+- Hubungkan planner ke existing LangChain agent tanpa menjalankan arbitrary code.
+- Tambahkan persistence workflow, execution history, dan generated dashboard setelah instruksi berikutnya.
 
-## Checklist validasi manual
+## Workflow Canvas UI Refinement
 
-- [x] Buka semua route pada desktop.
-- [x] Uji sidebar collapsed dan mobile drawer.
-- [x] Uji Light, Dark, dan System Mode.
-- [x] Uji kirim/stop/copy/regenerate pada AI Chat.
-- [x] Uji upload demo, pencarian, detail, dan delete dataset.
-- [x] Uji workspace chart selector dan run analysis.
-- [x] Uji report delete/export simulation dan settings save.
-- [x] Uji keyboard focus dan tidak ada horizontal overflow pada mobile.
-
-## Phase 2 preparation
-
-Phase 2 berstatus **In Progress** pada roadmap. Langkah berikutnya adalah
-menyiapkan backend FastAPI, konfigurasi environment, CORS, dan fondasi
-AI Agent secara terpisah. Tidak ada implementasi Phase 2 yang termasuk
-dalam perubahan finalisasi ini.
+- Compact square nodes berukuran konsisten dengan category icon, status indicator, tooltip, dan label maksimal dua baris.
+- Category colors dibedakan untuk Input, Data Quality, Preprocessing, Analysis, Visualization, dan Output.
+- Edge menggunakan smoothstep dan arrow marker dengan warna status yang lebih terlihat.
+- Deterministic horizontal auto-layout, drag state, zoom, pan, minimap, fit view, dan Auto Layout control tersedia.
+- Node Inspector memuat description, status, input, parameters, output, duration, dan execution logs.
+- Validasi: `npx eslint .`, `npx tsc --noEmit`, dan `npm run build` lulus setelah refinement.

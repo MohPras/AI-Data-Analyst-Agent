@@ -1,5 +1,7 @@
 # DataPilot AI — UI/UX Design
 
+> **Concept revision:** DataPilot AI sekarang merupakan Intelligent AI-Powered Data Analysis & Visual Workflow Platform. Layout aktif berpusat pada AI Workflow Canvas yang menggabungkan assistant panel, node inspector, execution logs, dan AI-generated dashboard. Wireframe authentication/chat lama yang tidak relevan dianggap legacy reference.
+
 ## 1. Document Information
 
 | Information | Description |

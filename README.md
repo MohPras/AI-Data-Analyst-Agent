@@ -1,6 +1,6 @@
-# DataPilot AI
+# DataPilot AI — Intelligent AI-Powered Data Analysis & Visual Workflow Platform
 
-> Intelligent Conversational Data Analyst Agent
+> AI-generated workflows for data analysis, visualization, dashboards, and insights.
 
 ![Status](https://img.shields.io/badge/Status-Phase%201%20Completed%20(Mock%2FDemo)-green)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
@@ -17,11 +17,15 @@ data melalui percakapan menggunakan bahasa natural.
 
 ## Status Pengembangan
 
-Phase 1 — Frontend Development telah selesai dalam bentuk prototipe
-Mock/Demo dan telah divalidasi secara manual oleh pengguna. Frontend
-memiliki dashboard, AI Chat, dataset
-management, analysis workspace, reports, history, settings, responsive
-navigation, serta light/dark/system theme.
+DataPilot AI menggabungkan natural language interaction, visual workflow
+canvas, dan interactive analytics dashboard. Pengguna memilih dataset,
+memberikan instruksi, lalu AI Agent merencanakan workflow analisis yang
+dapat diperiksa, disetujui, dan dijalankan.
+
+Frontend redesign Phase 1 tersedia sebagai prototipe Mock/Demo dengan
+AI Workflow Canvas, node inspector, AI assistant panel, execution logs,
+dataset management, AI-generated dashboard, reports, execution history,
+dan settings.
 
 Phase 2 — Foundation saat ini berstatus **In Progress**. Implementasi
 backend, database, dan AI Agent belum dimulai
