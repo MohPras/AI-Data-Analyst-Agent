@@ -36,6 +36,10 @@ frontend, backend, dan AI Agent.
 
 ## 4. Application Navigation
 
+> **Scope revision:** User flow aktif dimulai langsung dari single-user
+> workspace. Login, register, password recovery, logout, dan session guard
+> tidak digunakan. Authentication hanya opsi untuk pengembangan multi-user.
+
 ```mermaid
 flowchart TD
     A[DataPilot AI] --> B[Public Pages]
@@ -57,7 +61,7 @@ flowchart TD
     C5 --> E[Report Detail]
 ```
 
-### Sidebar Navigation
+### Sidebar Navigation — Single-user Workspace
 
 - Dashboard
 - AI Chat
@@ -66,7 +70,6 @@ flowchart TD
 - Reports
 - History
 - Settings
-- Logout
 
 ---
 
@@ -112,7 +115,10 @@ flowchart TD
 
 ---
 
-## 6. Authentication Flow
+## 6. Authentication Flow (Opsional Multi-user)
+
+Bagian authentication pada dokumen lama hanya menjadi referensi opsi
+pengembangan multi-user. Flow aktif Phase 1 tidak menggunakan bagian ini.
 
 ### 6.1 Registration Flow
 

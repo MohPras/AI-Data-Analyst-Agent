@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LogOut, Sparkles, X } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navigationItems } from "@/components/layout/navigation";
 
@@ -29,7 +29,6 @@ export function Sidebar({ collapsed, mobileOpen, onClose, pathname }: SidebarPro
             return <Link key={href} href={href} onClick={onClose} aria-current={active ? "page" : undefined} title={collapsed ? label : undefined} className={cn("flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/75 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring", active && "bg-sidebar-primary/10 text-sidebar-primary", collapsed && "justify-center px-0")}><Icon className="size-4 shrink-0" /><span className={cn(collapsed && "lg:hidden")}>{label}</span></Link>;
           })}
         </nav>
-        <div className="border-t border-sidebar-border p-3"><button type="button" title={collapsed ? "Keluar" : undefined} className={cn("flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/75 outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring", collapsed && "justify-center px-0")} onClick={() => window.alert("Logout simulasi berhasil.")}><LogOut className="size-4 shrink-0" /><span className={cn(collapsed && "lg:hidden")}>Logout</span></button></div>
       </aside>
     </>
   );

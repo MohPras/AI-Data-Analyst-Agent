@@ -141,6 +141,10 @@ status, file types, dan feedback.
 
 ## 5. Application Layout
 
+> **Scope revision:** DataPilot AI menggunakan single-user workspace.
+> Header tidak menampilkan user profile, avatar, notification, atau logout.
+> Authentication screens dan account management berada di luar scope saat ini.
+
 ### 5.1 Desktop Layout
 
 ```text
@@ -200,6 +204,10 @@ Mobile:
 ---
 
 ## 6. Navigation
+
+Navigation utama langsung tersedia setelah aplikasi dibuka; tidak ada login
+atau authentication guard. Authentication dapat ditambahkan sebagai opsi
+ketika aplikasi dikembangkan menjadi produk multi-user.
 
 ### Main Navigation
 
@@ -948,6 +956,11 @@ response pada phase berikutnya.
 ---
 
 ## 17. Design Validation
+
+> **Single-user scope override:** The legacy authentication wireframes,
+> profile/account controls, notification placeholder, and logout items are
+> deferred. The active shell consists of sidebar navigation, breadcrumb,
+> theme toggle, and main content area.
 
 - [ ] Color palette approved
 - [ ] Typography approved

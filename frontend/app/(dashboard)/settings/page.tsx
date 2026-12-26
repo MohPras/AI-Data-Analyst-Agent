@@ -1,7 +1,33 @@
 "use client";
-import { Bell, CheckCircle2, LogOut, Moon, Save, Shield, Sun } from "lucide-react";
-import { useState } from "react";
+
+import { CheckCircle2, Info, Moon, Save, Sun } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
-export default function SettingsPage() { const { theme, setTheme } = useTheme(); const [saved, setSaved] = useState(false); return <div className="mx-auto max-w-4xl space-y-6"><PageHeader title="Settings" description="Kelola profil dan preferensi aplikasi kamu." /><section className="rounded-xl border border-border bg-card p-5 sm:p-6"><h3 className="font-semibold">Profile settings</h3><div className="mt-5 grid gap-4 sm:grid-cols-2"><label className="text-sm font-medium">Nama lengkap<input defaultValue="Ari Ramadhan" className="mt-2 h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring" /></label><label className="text-sm font-medium">Email<input defaultValue="ari@datapilot.ai" type="email" className="mt-2 h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring" /></label></div></section><section className="rounded-xl border border-border bg-card p-5 sm:p-6"><h3 className="font-semibold">Appearance</h3><p className="mt-1 text-sm text-muted-foreground">Pilih tampilan yang paling nyaman untuk bekerja.</p><div className="mt-4 grid gap-3 sm:grid-cols-3">{[["light", "Light Mode", Sun], ["dark", "Dark Mode", Moon], ["system", "System Mode", Shield]].map(([value, label, Icon]) => <button key={String(value)} onClick={() => setTheme(String(value))} className={`flex items-center gap-3 rounded-xl border p-4 text-left ${theme === value ? "border-primary bg-primary/10" : "border-border hover:bg-muted"}`}><Icon className="size-5" /><span className="text-sm font-medium">{typeof label === "string" ? label : ""}</span>{theme === value && <CheckCircle2 className="ml-auto size-4 text-primary" />}</button>)}</div></section><section className="rounded-xl border border-border bg-card p-5 sm:p-6"><h3 className="font-semibold">Notifications</h3><div className="mt-4 space-y-4"><label className="flex items-center justify-between gap-4 text-sm"><span><span className="block font-medium">Insight analisis selesai</span><span className="text-xs text-muted-foreground">Terima notifikasi saat analisis selesai.</span></span><input type="checkbox" defaultChecked className="size-4 accent-primary" /></label><label className="flex items-center justify-between gap-4 text-sm"><span><span className="block font-medium">Laporan siap diunduh</span><span className="text-xs text-muted-foreground">Dapatkan update laporan demo.</span></span><input type="checkbox" defaultChecked className="size-4 accent-primary" /></label><Bell className="size-4 text-muted-foreground" /></div></section><div className="flex flex-wrap items-center justify-between gap-3"><Button onClick={() => { setSaved(true); window.setTimeout(() => setSaved(false), 2000); }}><Save /> Simpan perubahan</Button><Button variant="destructive" onClick={() => window.alert("Logout simulasi berhasil.")}><LogOut /> Logout</Button>{saved && <span className="text-sm text-success">Perubahan tersimpan dalam mode demo.</span>}</div></div>; }
+
+const themes = [
+  ["light", "Light Mode", Sun],
+  ["dark", "Dark Mode", Moon],
+  ["system", "System Mode", Info],
+] as const;
+
+export default function SettingsPage() {
+  const { theme, setTheme } = useTheme();
+  const [saved, setSaved] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false,
+  );
+  return <div className="mx-auto max-w-4xl space-y-6">
+    <PageHeader title="Settings" description="Atur preferensi tampilan workspace DataPilot AI." />
+    <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+      <h3 className="font-semibold">Appearance</h3>
+      <p className="mt-1 text-sm text-muted-foreground">Pilih tampilan yang paling nyaman untuk bekerja.</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">{themes.map(([value, label, Icon]) => { const active = mounted && theme === value; return <button key={value} onClick={() => setTheme(value)} className={`flex items-center gap-3 rounded-xl border p-4 text-left ${active ? "border-primary bg-primary/10" : "border-border hover:bg-muted"}`}><Icon className="size-5" /><span className="text-sm font-medium">{label}</span>{active && <CheckCircle2 className="ml-auto size-4 text-primary" />}</button>; })}</div>
+    </section>
+    <section className="rounded-xl border border-border bg-card p-5 sm:p-6"><div className="flex items-start gap-3"><Info className="mt-0.5 size-5 text-primary" /><div><h3 className="font-semibold">Tentang DataPilot AI</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">DataPilot AI adalah workspace single-user untuk mengeksplorasi dataset, menjalankan analisis, dan berinteraksi dengan AI Data Analyst Agent. Semua data pada versi ini adalah mock/demo dan belum terhubung ke backend atau model AI production.</p></div></div></section>
+    <div className="flex items-center gap-3"><Button onClick={() => { setSaved(true); window.setTimeout(() => setSaved(false), 2000); }}><Save /> Simpan preferensi</Button>{saved && <span className="text-sm text-success">Preferensi tersimpan dalam mode demo.</span>}</div>
+  </div>;
+}

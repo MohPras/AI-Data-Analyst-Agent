@@ -2,19 +2,19 @@
 
 ## Status
 
-Phase 1 frontend telah diimplementasikan dalam mode mock/demo. Final Phase 1 belum ditandai selesai karena masih menunggu validasi visual dan UX dari pengguna.
+Phase 1 frontend telah selesai dalam mode Mock/Demo dan telah divalidasi secara manual oleh pengguna. Phase 2 — Foundation berstatus In Progress, tetapi belum diimplementasikan dalam sesi ini.
 
 ## Halaman dan fitur
 
-- Authentication demo: `/login`, `/register`, `/forgot-password`, `/reset-password`.
-- Application shell responsive dengan sidebar, header, breadcrumb, theme, dan profile menu.
+- Single-user workspace tanpa authentication; aplikasi langsung membuka `/dashboard`.
+- Application shell responsive dengan sidebar, header, breadcrumb, dan theme toggle.
 - Dashboard overview dengan stat cards, quick actions, activity, dataset, conversation, dan overview chart.
 - AI Chat dengan conversation list, dataset selector, suggested prompts, mock response, typing state, stop, copy, regenerate, dan feedback actions.
 - Dataset listing, pencarian, upload demo, detail dataset, preview table, metadata, kualitas data, dan delete confirmation.
 - Analysis Workspace dengan statistik demo, filter, preprocessing controls, chart selector, insight, dan run analysis feedback.
 - Reports listing/detail, search, delete confirmation, preview, dan export simulation.
 - History timeline dengan search/filter.
-- Settings profile, appearance Light/Dark/System, notification preferences, save feedback, dan logout simulation.
+- Settings appearance Light/Dark/System, informasi aplikasi, dan save feedback.
 - `/design-system` dipertahankan; `/` mengarahkan ke `/dashboard`.
 
 ## Arsitektur
@@ -22,8 +22,7 @@ Phase 1 frontend telah diimplementasikan dalam mode mock/demo. Final Phase 1 bel
 - Mock data terpusat di `frontend/lib/mock-data.ts`.
 - Reusable layout components di `frontend/components/layout/`.
 - Shared page header, stat card, UI states, dan confirmation dialog di `frontend/components/shared/`.
-- Authentication form reusable di `frontend/components/auth/`.
-- Tidak ada backend, database, API key, LLM, atau authentication production.
+- Tidak ada backend, database, API key, LLM, authentication, atau user account management production.
 
 ## Testing
 
@@ -33,21 +32,38 @@ Phase 1 frontend telah diimplementasikan dalam mode mock/demo. Final Phase 1 bel
 - `npx next build --webpack` — lulus.
 - HTTP smoke test semua route utama dan detail — berhasil; root `307`, route lain `200`.
 
+## Final validation
+
+Validasi manual frontend telah dilakukan dan diterima oleh pengguna.
+Phase 1 ditandai **Completed (Mock/Demo)**. Tidak ada source code frontend
+yang diubah pada tahap finalisasi dokumentasi ini.
+
 ## Keterbatasan dan sisa pekerjaan
 
 - Markdown chat masih berupa mock text dengan formatting visual sederhana; dependency markdown renderer belum diperlukan untuk demo ini.
 - Chart menggunakan CSS bars agar ringan; integrasi chart library nyata disiapkan untuk kebutuhan data aktual di phase berikutnya.
-- Upload, export, login, logout, dan persistence masih simulasi frontend.
-- Final validasi visual responsive, theme, keyboard navigation, dan browser console oleh pengguna masih diperlukan sebelum Phase 1 ditandai selesai.
+- Upload, export, dan persistence masih simulasi frontend.
+- Authentication dan user account management berada di luar scope single-user; dapat menjadi fitur opsional multi-user.
+- Belum ada integrasi FastAPI, database, Supabase, LangChain, LangGraph, Gemini, atau provider LLM.
+- Chart dan hasil analisis masih dummy/CSS-based, bukan hasil kalkulasi dataset aktual.
+- Build Turbopack masih memiliki keterbatasan environment: `EPERM` saat proses mencoba melakukan binding port ketika memproses CSS. Build Webpack berhasil.
+- Setelah penghapusan authentication, route `/login`, `/register`, `/forgot-password`, dan `/reset-password` mengembalikan `404` sesuai scope baru.
+- Tidak ada klaim keamanan authentication karena seluruh flow masih simulasi frontend.
 
 ## Checklist validasi manual
 
-- [ ] Buka semua route pada desktop.
-- [ ] Uji sidebar collapsed dan mobile drawer.
-- [ ] Uji Light, Dark, dan System Mode.
-- [ ] Uji validasi dan loading pada semua auth form.
-- [ ] Uji kirim/stop/copy/regenerate pada AI Chat.
-- [ ] Uji upload demo, pencarian, detail, dan delete dataset.
-- [ ] Uji workspace chart selector dan run analysis.
-- [ ] Uji report delete/export simulation dan settings save.
-- [ ] Uji keyboard focus dan tidak ada horizontal overflow pada mobile.
+- [x] Buka semua route pada desktop.
+- [x] Uji sidebar collapsed dan mobile drawer.
+- [x] Uji Light, Dark, dan System Mode.
+- [x] Uji kirim/stop/copy/regenerate pada AI Chat.
+- [x] Uji upload demo, pencarian, detail, dan delete dataset.
+- [x] Uji workspace chart selector dan run analysis.
+- [x] Uji report delete/export simulation dan settings save.
+- [x] Uji keyboard focus dan tidak ada horizontal overflow pada mobile.
+
+## Phase 2 preparation
+
+Phase 2 berstatus **In Progress** pada roadmap. Langkah berikutnya adalah
+menyiapkan backend FastAPI, konfigurasi environment, CORS, dan fondasi
+AI Agent secara terpisah. Tidak ada implementasi Phase 2 yang termasuk
+dalam perubahan finalisasi ini.

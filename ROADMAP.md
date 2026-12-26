@@ -9,8 +9,8 @@ Roadmap ini menjadi panduan pengembangan DataPilot AI secara bertahap, menggunak
 | Phase | Tahapan | Status |
 |---|---|---|
 | 0 | Project Planning & Design | Dalam proses |
-| 1 | Frontend Development | Dalam proses |
-| 2 | Foundation | Belum dimulai |
+| 1 | Frontend Development | Completed (Mock/Demo) |
+| 2 | Foundation | In Progress |
 | 3 | Memory & State | Belum dimulai |
 | 4 | Advanced Interaction | Belum dimulai |
 | 5 | Agent Control | Belum dimulai |
@@ -88,11 +88,10 @@ flowchart TD
 - [x] Implementasi light mode dan dark mode
 - [x] Membuat komponen loading, empty, dan error state
 
-### 1.3 Authentication UI
-- [x] Membuat halaman Login
-- [x] Membuat halaman Register
-- [x] Membuat halaman Forgot Password dan Reset Password
-- [x] Membuat validasi form dan simulasi autentikasi
+### 1.3 Single-user Workspace
+- [x] Menetapkan workspace tanpa authentication
+- [x] Akses langsung ke dashboard
+- [x] Menghapus user account management dari scope Phase 1
 
 ### 1.4 Dashboard
 - [x] Membuat dashboard overview
@@ -133,21 +132,23 @@ flowchart TD
 - [x] Membuat profile dan application settings
 
 ### 1.9 Frontend Testing
-- [ ] Menguji navigasi seluruh halaman
-- [ ] Menguji responsive layout dan theme
-- [ ] Menguji komponen dan form
-- [ ] Menguji end-to-end dummy workflow
-- [ ] Memperbaiki bug frontend
+- [x] Menguji navigasi seluruh halaman
+- [x] Menguji responsive layout dan theme
+- [x] Menguji komponen dan form
+- [x] Menguji end-to-end dummy workflow
+- [x] Memperbaiki bug frontend
 
 **Output:** Prototipe web lengkap dengan simulasi interaksi. Belum menggunakan autentikasi nyata, database, backend, atau LLM.
 
-- [ ] Phase 1 selesai
+- [x] Phase 1 selesai — Completed (Mock/Demo)
 
 ---
 
 ## Phase 2 — Foundation
 
 **Tujuan:** Membangun backend dan AI Agent pertama yang mampu mengolah dataset melalui tools.
+
+**Status:** In Progress — perencanaan dan persiapan menuju implementasi backend. Belum ada implementasi Phase 2 yang dilakukan dalam sesi finalisasi Phase 1 ini.
 
 ### 2.1 Backend Setup
 - [ ] Membuat Python virtual environment
@@ -240,12 +241,9 @@ flowchart TD
 - [ ] Konfigurasi Row Level Security (RLS)
 - [ ] Konfigurasi Supabase Storage dan access policies
 
-### 3.3 Authentication
-- [ ] Integrasi registration dan login
-- [ ] Implementasi logout dan password recovery
-- [ ] Implementasi session management
-- [ ] Implementasi protected routes
-- [ ] Validasi autentikasi dan otorisasi pada backend
+### 3.3 Authentication (Opsional Masa Depan)
+- [ ] Evaluasi kebutuhan authentication jika aplikasi berkembang menjadi multi-user
+- [ ] Integrasi registration, login, session, dan protected routes hanya jika scope multi-user disetujui
 
 ### 3.4 Data Persistence
 - [ ] Menyimpan percakapan dan messages
@@ -537,7 +535,7 @@ Estimasi sekitar lima bulan untuk pembelajaran dan pengembangan individu. Durasi
 
 ## 6. Definition of Done
 
-- [ ] Pengguna dapat login dan mengelola dataset miliknya.
+- [ ] (Opsional multi-user) Pengguna dapat login dan mengelola dataset miliknya.
 - [ ] Pengguna dapat menganalisis data melalui bahasa natural.
 - [ ] Agent menghasilkan perhitungan aktual, grafik, dan insight yang tervalidasi.
 - [ ] Dataset asli terlindungi dan perubahan memerlukan persetujuan.
@@ -548,9 +546,12 @@ Estimasi sekitar lima bulan untuk pembelajaran dan pengembangan individu. Durasi
 
 ## 7. Fokus Saat Ini
 
-**Phase 0 — Project Planning & Design**
+**Phase 2 — Foundation (In Progress)**
 
-Langkah berikutnya: simpan README.md versi ringkas dan ROADMAP.md, review konsistensi dokumentasi, finalisasi blueprint, lalu mulai Phase 1. Checklist yang sudah dicentang menunjukkan penyusunan konsep dan penyimpanan dokumen berdasarkan konfirmasi pengguna, bukan verifikasi langsung terhadap repository.
+Phase 1 Frontend Development telah selesai sebagai prototipe Mock/Demo
+dan divalidasi secara manual oleh pengguna. Fokus berikutnya adalah
+persiapan backend dan fondasi AI Agent sesuai scope Phase 2. Implementasi
+Phase 2 belum dilakukan dalam sesi finalisasi ini.
 
 ## 8. Dokumentasi Terkait
 

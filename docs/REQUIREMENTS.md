@@ -18,16 +18,19 @@ dalam proses desain, development, dan testing.
 
 ## 3. User Roles
 
+> **Scope revision:** DataPilot AI saat ini adalah single-user workspace.
+> Authentication dan account management tidak diperlukan untuk Phase 1 dan
+> tidak menjadi bagian dari Phase 2 saat ini. Keduanya opsional untuk mode
+> multi-user di masa depan.
+
 | Role | Description |
 |---|---|
-| Guest | Pengguna yang belum melakukan login |
-| User | Pengguna yang telah terautentikasi |
+| Workspace User | Satu pengguna yang mengoperasikan workspace lokal/demo |
 | AI Agent | Sistem yang menjalankan instruksi dan tools |
 
 ## 4. Feature Modules
 
-1. Authentication
-2. Data Management
+1. Data Management
 3. Data Preprocessing
 4. Data Analysis
 5. Data Visualization
@@ -48,7 +51,7 @@ dalam proses desain, development, dan testing.
 
 ## 6. Functional Requirements
 
-### 6.1 Authentication
+### 6.1 Authentication (Opsional Multi-user)
 
 | ID | Feature | Requirement | Priority |
 |---|---|---|---|
@@ -241,6 +244,12 @@ dalam proses desain, development, dan testing.
 ---
 
 ## 8. Business Rules
+
+> **Single-user scope override:** Rules and tables referring to login,
+> guest/user sessions, protected routes, account profiles, or logout are
+> deferred and do not apply to the current single-user Phase 1 workspace.
+> Dataset isolation, input validation, output validation, guardrails,
+> human approval, and agent security remain required for later backend work.
 
 - BR-01: Pengguna harus login untuk mengakses data privat.
 - BR-02: Pengguna hanya dapat mengakses dataset miliknya.

@@ -2,7 +2,7 @@
 
 > Intelligent Conversational Data Analyst Agent
 
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Status](https://img.shields.io/badge/Status-Phase%201%20Completed%20(Mock%2FDemo)-green)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs)
 ![LangChain](https://img.shields.io/badge/LangChain-AI%20Agent-green)
@@ -14,6 +14,18 @@
 DataPilot AI merupakan aplikasi berbasis AI Agent yang dirancang
 untuk membantu pengguna mengolah, menganalisis, dan memvisualisasikan
 data melalui percakapan menggunakan bahasa natural.
+
+## Status Pengembangan
+
+Phase 1 — Frontend Development telah selesai dalam bentuk prototipe
+Mock/Demo dan telah divalidasi secara manual oleh pengguna. Frontend
+memiliki dashboard, AI Chat, dataset
+management, analysis workspace, reports, history, settings, responsive
+navigation, serta light/dark/system theme.
+
+Phase 2 — Foundation saat ini berstatus **In Progress**. Implementasi
+backend, database, dan AI Agent belum dimulai
+sebagai bagian dari perubahan ini.
 
 Pengguna dapat mengunggah dataset dalam format CSV atau Excel,
 kemudian memberikan instruksi kepada AI Agent untuk melakukan
@@ -94,7 +106,7 @@ flowchart TD
 | Data Visualization | Plotly |
 | Data Validation | Pydantic |
 | Database | Supabase PostgreSQL |
-| Authentication | Supabase Auth |
+| Workspace Mode | Single-user local workspace |
 | File Storage | Supabase Storage |
 | Vector Database | Supabase pgvector |
 | External Integration | MCP |
@@ -110,6 +122,26 @@ flowchart TD
 | [REQUIREMENTS.md](docs/REQUIREMENTS.md) | Kebutuhan fungsional dan non-fungsional aplikasi. |
 | [USER_FLOW.md](docs/USER_FLOW.md) | Alur interaksi pengguna dengan aplikasi. |
 | [UI_DESIGN.md](docs/UI_DESIGN.md) | Design system, layout, dan wireframe aplikasi. |
+| [FRONTEND_PROGRESS.md](docs/FRONTEND_PROGRESS.md) | Status implementasi, pengujian, keterbatasan, dan validasi frontend. |
+
+## Catatan Mock/Demo
+
+Phase 1 belum terhubung ke FastAPI, database, Supabase, LLM, atau API
+eksternal. Upload dataset, analisis, export report, dan persistence masih
+berupa simulasi frontend dengan dummy data. Authentication dan user account
+management tidak termasuk scope single-user saat ini; dapat ditambahkan
+sebagai fitur opsional apabila aplikasi dikembangkan menjadi multi-user.
+Chart saat ini menggunakan visualisasi ringan berbasis CSS dan belum
+merepresentasikan hasil analisis data aktual.
+
+## Status Pengujian Frontend
+
+- `npx eslint .` — lulus.
+- `npx tsc --noEmit` — lulus.
+- `npx next build --webpack` — lulus.
+- `npm run build` dengan Turbopack — terbatas pada environment karena
+  gagal melakukan process binding ke port (`EPERM`) saat memproses CSS.
+- HTTP smoke test route utama dan detail — berhasil.
 
 ---
 
