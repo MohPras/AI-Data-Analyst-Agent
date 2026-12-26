@@ -1,0 +1,17 @@
+import type { PaginatedResponse, SuccessResponse } from "./api";
+export type DatasetListItem = { filename: string; format: "csv" | "xlsx"; file_size_bytes: number; modified_at: string };
+export type DatasetMetadata = { filename: string; original_filename: string; format: "csv" | "xlsx"; file_size_bytes: number; rows: number; columns: number; column_names: string[]; data_types: Record<string,string>; uploaded_at: string };
+export type DatasetDetail = { filename: string; format: "csv" | "xlsx"; file_size_bytes: number; rows: number; columns: number; column_names: string[]; data_types: Record<string,string>; modified_at: string };
+export type DatasetPreview = { filename: string; total_rows: number; preview_rows: number; column_names: string[]; records: Record<string, unknown>[] };
+export type DatasetColumns = { filename: string; total_columns: number; columns: { name: string; data_type: string }[] };
+export type DataQualityIssue = { issue_type: string; severity: string; affected_columns: string[]; affected_count: number; description: string };
+export type DatasetOverview = { filename: string; format: string; file_size_bytes: number; total_rows: number; total_columns: number; column_names: string[]; data_types: Record<string,string>; numeric_columns: string[]; categorical_columns: string[]; datetime_columns: string[]; boolean_columns: string[]; memory_usage_bytes: number };
+export type DatasetQuality = { total_rows: number; total_columns: number; total_cells: number; total_missing_values: number; missing_percentage: number; missing_values_per_column: Record<string,number>; duplicate_rows: number; duplicate_percentage: number; complete_rows: number; incomplete_rows: number; constant_columns: string[]; entirely_missing_columns: string[]; non_finite_values_per_column: Record<string,number>; issues: DataQualityIssue[] };
+export type ColumnProfile = { name: string; data_type: string; inferred_category: string; total_count: number; non_null_count: number; missing_count: number; missing_percentage: number; unique_count: number; unique_percentage: number; is_constant: boolean; is_entirely_missing: boolean; min?: unknown; max?: unknown; mean?: unknown; median?: unknown; standard_deviation?: unknown; zero_count?: number; negative_count?: number; non_finite_count?: number; most_frequent_values?: { value: unknown; frequency: number; percentage: number }[]; earliest?: unknown; latest?: unknown };
+export type DatasetStatistics = { statistics: Record<string, Record<string, unknown>> };
+export type DatasetProfile = { overview: DatasetOverview; quality: DatasetQuality; column_profiles: ColumnProfile[]; statistics: Record<string, Record<string, unknown>> };
+export type DatasetListResponse = PaginatedResponse<DatasetListItem>;
+export type DatasetDetailResponse = SuccessResponse<DatasetDetail>;
+export type DatasetPreviewResponse = SuccessResponse<DatasetPreview>;
+export type DatasetColumnsResponse = SuccessResponse<DatasetColumns>;
+export type DatasetProfileResponse = SuccessResponse<DatasetProfile>;

@@ -1,8 +1,7 @@
 
-import json
-
 from langchain_core.tools import tool
 from app.services import dataset_service
+from app.services import dataset_profiling_service
 
 
 @tool
@@ -16,18 +15,7 @@ def list_datasets() -> list[str]:
 def get_dataset_info(filename: str) -> dict:
     """Menampilkan informasi umum dataset berdasarkan nama file."""
 
-    df = dataset_service.load_dataset(filename)
-
-    return {
-        "filename": filename,
-        "rows": int(df.shape[0]),
-        "columns": int(df.shape[1]),
-        "column_names": df.columns.tolist(),
-        "data_types": {
-            str(column): str(dtype)
-            for column, dtype in df.dtypes.items()
-        },
-    }
+    return dataset_service.get_dataset_info(filename)
 
 
 @tool
@@ -37,41 +25,20 @@ def preview_dataset(filename: str, rows: int = 5) -> list[dict]:
     if not 1 <= rows <= 20:
         raise ValueError("Jumlah baris harus antara 1 dan 20.")
 
-    df = dataset_service.load_dataset(filename)
-
-    return json.loads(
-        df.head(rows).to_json(
-            orient="records",
-            date_format="iso",
-        )
-    )
+    return dataset_service.preview_dataset(filename, rows)
 
 
 @tool
 def get_dataset_columns(filename: str) -> list[str]:
     """Menampilkan seluruh nama kolom dalam dataset."""
 
-    df = dataset_service.load_dataset(filename)
-
-    return df.columns.tolist()
+    return dataset_service.get_dataset_columns(filename)
 
 
 @tool
 def get_dataset_quality(filename: str) -> dict:
     """Memeriksa missing values dan duplicate rows dalam dataset."""
-
-    df = dataset_service.load_dataset(filename)
-
-    return {
-        "filename": filename,
-        "total_rows": int(len(df)),
-        "total_missing_values": int(df.isna().sum().sum()),
-        "missing_values_per_column": {
-            str(column): int(count)
-            for column, count in df.isna().sum().items()
-        },
-        "duplicate_rows": int(df.duplicated().sum()),
-    }
+    return dataset_profiling_service.get_dataset_quality(filename)
 
 
 DATASET_TOOLS = [

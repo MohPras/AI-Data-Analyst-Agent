@@ -200,6 +200,68 @@ flowchart TD
 - [ ] Memvalidasi input tools dan hasil pengolahan
 
 ### 2.5 Data Analysis Tools
+- [x] 2.7.1 Data Analysis Project Setup
+- [x] 2.7.2 Data Analysis Service
+- [x] 2.7.3 Descriptive Statistics
+- [x] 2.7.4 Aggregation Analysis
+- [x] 2.7.5 Group By Analysis
+- [x] 2.7.6 Calculated Columns
+- [x] 2.7.7 Correlation Analysis
+- [x] 2.7.8 Trend Analysis
+- [x] 2.7.9 Outlier Detection
+- [x] 2.7.10 Ranking Analysis
+- [x] 2.7.11 Frequency Analysis
+- [x] 2.7.12 Pivot Table Analysis
+- [x] 2.7.13 LangChain Analysis Tools
+- [x] 2.7.14 Testing & Validation
+
+**Status:** Completed untuk Data Analysis Service dan offline LangChain tool
+registry. Final audit menghasilkan 87 passed tests. API integration, Workflow
+Executor, dan Data Visualization tetap berada di phase berikutnya.
+
+### 2.8 Data Visualization Tools
+- [x] 2.8.1 Data Visualization Project Setup
+- [x] 2.8.2 Visualization Service
+- [x] 2.8.3 Bar & Horizontal Bar Chart
+- [x] 2.8.4 Line & Area Chart
+- [x] 2.8.5 Pie & Donut Chart
+- [x] 2.8.6 Scatter Plot
+- [x] 2.8.7 Histogram
+- [x] 2.8.8 Box Plot
+- [x] 2.8.9 Heatmap
+- [x] 2.8.10 Chart Configuration & Customization
+- [x] 2.8.11 Chart Export (JSON)
+- [x] 2.8.12 LangChain Visualization Tools
+- [x] 2.8.11 Chart Export (PNG; validated on local user environment)
+- [x] 2.8.13 Testing & Validation, termasuk Workflow A-F dan local PNG export
+
+**Status:** Completed. PNG export berhasil divalidasi pada environment lokal
+pengguna melalui service dan LangChain tool. Dedicated sequential integration
+tests untuk Workflow A-E dan coverage Workflow F telah tersedia.
+
+### 2.9 API Development
+- [x] 2.9.1 API Architecture & Project Setup
+- [x] 2.9.2 Request & Response Schemas
+- [ ] 2.9.3 Dataset API
+- [ ] 2.9.4 Preprocessing API
+- [ ] 2.9.5 Analysis API
+- [ ] 2.9.6 Visualization API
+
+**Status 2.9.1:** Completed. Modular routing, `/api/v1` versioning, versioned
+health endpoint, existing endpoint compatibility, Swagger/OpenAPI, ReDoc, and
+CORS configuration passed 9 API setup tests. Tahap berikutnya adalah validasi
+Request & Response Schemas pada 2.9.2.
+
+**Status 2.9.2:** Completed. Request/response schemas, Pydantic validation,
+FastAPI response model integration, dan OpenAPI schema validation passed 17
+schema tests. Global error handling dan pagination metadata calculation belum
+diimplementasikan.
+
+**Status 2.9.3:** Completed. Dataset Upload API dan security validation telah
+diaudit. Dedicated upload suite memiliki 16 passed tests, seluruh API suite 42
+passed tests, dan combined non-PNG regression 152 passed tests. Parsing timeout,
+granular memory quota, dan compression-ratio policy ditunda ke Phase 5 — Agent
+Control & Security. Tahap 2.9.4 belum dimulai.
 - [ ] Descriptive statistics
 - [ ] Aggregation
 - [ ] Grouping
@@ -492,6 +554,51 @@ berikutnya.
 - [ ] Tool execution optimization
 - [ ] Token usage optimization
 - [ ] Response time optimization
+
+### 2.9.4 Dataset Management API
+- [x] 2.9.4.1 Review Existing Dataset Service
+- [x] 2.9.4.2 Dataset Management Schemas
+- [x] 2.9.4.3 Dataset List API
+- [x] 2.9.4.4 Dataset Detail API
+- [x] 2.9.4.5 Dataset Preview API
+- [x] 2.9.4.6 Dataset Columns API
+- [x] 2.9.4.7 Pagination Implementation
+- [x] 2.9.4.8 Testing & Validation
+- [x] 2.9.4.9 Documentation
+
+**Status 2.9.4:** Completed. Dataset Management API, extended validation,
+corrupted content handling, pagination, security checks, dan CSV/XLSX
+temporary-storage end-to-end workflows telah berhasil diuji.
+
+### 2.9.5 Dataset Profiling API
+- [x] Dataset Profiling Service baseline
+- [x] Dataset Overview
+- [x] Dataset Quality
+- [x] Column Profiling
+- [x] Statistical Profiling
+- [x] Profiling Pydantic Schemas
+- [x] Profiling API endpoints
+- [x] LangChain Dataset Tool refactor
+- [x] Comprehensive Testing & Validation
+- [x] Profiling Documentation
+
+**Status 2.9.5:** Completed. Profiling service, typed schemas, four endpoints,
+LangChain compatibility, comprehensive tests, dan E2E CSV/XLSX validation telah
+berhasil. Phase 2.9.6 belum dimulai.
+
+### 2.9.6 Data Preprocessing API
+
+- [x] Stateless preprocessing preview architecture
+- [x] Typed request and response schemas
+- [x] Sequential operation allowlist using existing preprocessing services
+- [x] Isolated `PreprocessingContext` per request
+- [x] Bounded preview and operation-count validation
+- [ ] Full CSV/XLSX end-to-end and regression validation
+
+**Status 2.9.6:** In Progress. Preview API and targeted tests are implemented;
+completion awaits the full acceptance and regression test suite. Persistent
+processed-dataset save remains deferred until backend-enforced workflow approval
+is available.
 - [ ] Database optimization
 - [ ] Frontend performance optimization
 

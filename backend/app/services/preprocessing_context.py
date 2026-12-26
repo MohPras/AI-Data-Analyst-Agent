@@ -23,6 +23,8 @@ class PreprocessingContext:
         )
 
         self._history: list[dict] = []
+        self._analysis_results: dict[str, object] = {}
+        self._chart_artifacts: dict[str, dict] = {}
 
     def get_dataframe(self) -> pd.DataFrame:
         """Mengambil salinan working DataFrame."""
@@ -91,3 +93,47 @@ class PreprocessingContext:
         )
 
         self._history.clear()
+
+    def save_analysis_result(self, name: str, result: object) -> None:
+        """Menyimpan hasil analisis bernama tanpa mengganti working DataFrame."""
+        if not name or not name.strip():
+            raise ValueError("Nama hasil analisis tidak boleh kosong.")
+        self._analysis_results[name] = result
+
+    def get_analysis_result(self, name: str) -> object:
+        """Mengambil hasil analisis bernama."""
+        if name not in self._analysis_results:
+            raise KeyError(f"Hasil analisis '{name}' tidak ditemukan.")
+        return self._analysis_results[name]
+
+    def get_analysis_results(self) -> dict[str, object]:
+        """Mengambil salinan registry hasil analisis."""
+        from copy import deepcopy
+        return deepcopy(self._analysis_results)
+
+    def save_chart_artifact(self, artifact: dict) -> None:
+        """Menyimpan chart artifact pada context workflow ini."""
+        chart_id = artifact.get("chart_id")
+        if not chart_id or chart_id in self._chart_artifacts:
+            raise ValueError("Chart ID tidak valid atau sudah tersedia.")
+        from copy import deepcopy
+        self._chart_artifacts[chart_id] = deepcopy(artifact)
+
+    def get_chart_artifact(self, chart_id: str) -> dict:
+        """Mengambil chart artifact dari context workflow ini."""
+        from copy import deepcopy
+        if chart_id not in self._chart_artifacts:
+            raise KeyError(f"Chart '{chart_id}' tidak ditemukan.")
+        return deepcopy(self._chart_artifacts[chart_id])
+
+    def update_chart_artifact(self, chart_id: str, artifact: dict) -> None:
+        """Memperbarui chart artifact yang sudah terdaftar."""
+        if chart_id not in self._chart_artifacts:
+            raise KeyError(f"Chart '{chart_id}' tidak ditemukan.")
+        from copy import deepcopy
+        self._chart_artifacts[chart_id] = deepcopy(artifact)
+
+    def get_chart_artifacts(self) -> dict[str, dict]:
+        """Mengambil seluruh chart artifacts secara terisolasi."""
+        from copy import deepcopy
+        return deepcopy(self._chart_artifacts)
