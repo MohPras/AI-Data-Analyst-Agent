@@ -18,9 +18,10 @@ data melalui percakapan menggunakan bahasa natural.
 ## Status Pengembangan
 
 DataPilot AI menggabungkan natural language interaction, visual workflow
-canvas, dan interactive analytics dashboard. Pengguna memilih dataset,
-memberikan instruksi, lalu AI Agent merencanakan workflow analisis yang
-dapat diperiksa, disetujui, dan dijalankan.
+canvas, dan interactive analytics dashboard. Pengguna memilih dataset dan
+memberikan instruksi; AI Agent merencanakan workflow analisis. Backend executor
+MVP tersedia untuk trusted isolated callers, sedangkan approval dan eksekusi
+user-facing belum terintegrasi.
 
 Frontend redesign Phase 1 tersedia sebagai prototipe Mock/Demo dengan
 AI Workflow Canvas, node inspector, AI assistant panel, execution logs,
@@ -28,8 +29,12 @@ dataset management, AI-generated dashboard, reports, execution history,
 dan settings.
 
 Phase 2 — Foundation (2.1–2.11) telah Completed. Regression non-PNG mencapai
-237 passed dan local PNG export 2 passed pada environment pengguna. Phase 3 —
-Workflow Intelligence, Memory & State siap dimulai, tetapi belum diimplementasikan.
+237 passed dan local PNG export 2 passed pada environment pengguna. Phase 3.1–3.11
+selesai untuk cakupan MVP implementation; Live Gemini regeneration 3.11 masih
+pending dan Phase 3.12 Evaluation & Tracing menjadi tahap berikutnya setelah
+gate verifikasi. Phase 3.7 telah menjalankan workflow secara
+sequential melalui existing registry dalam isolated backend integration tests;
+production approval dan frontend execution integration belum tersedia.
 
 Pengguna dapat mengunggah dataset dalam format CSV atau Excel,
 kemudian memberikan instruksi kepada AI Agent untuk melakukan
@@ -177,16 +182,27 @@ Finalisasi dokumentasi ini menggunakan evidence tersebut tanpa menjalankan pengu
 - Downstream configuration validation menampilkan Valid, Invalid, Incomplete, dan Pending Validation.
 - Configuration tersimpan dalam draft state selama workspace aktif.
 - Light/dark mode dan responsive workflow canvas telah divalidasi pengguna.
-- Actual workflow execution masih planned.
+- Backend AI Workflow Planner menghasilkan canonical sequential workflow plan tanpa menjalankan tools.
+- Backend Workflow Validator melakukan static validation untuk workflow draft.
+- User-facing workflow execution dan production backend approval masih planned;
+  backend MVP executor tersedia dengan fail-closed authorization.
 
-Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
-acceptance criteria frontend yang telah lulus.
+Pada saat frontend sign-off kemampuan ini masih direncanakan. Status backend
+terkini menambahkan executor MVP pada Phase 3.7, tetapi tidak membuka eksekusi
+melalui UI atau API.
 
-- Backend shared workflow schema dan centralized backend operator registry.
-- AI Workflow Planner dan Backend Workflow Validator.
-- Workflow State & Execution Context dan Sequential Workflow Executor.
-- LangGraph integration, Memory & Persistence.
-- Backend approval enforcement dan actual workflow execution.
-- Runtime validation untuk named analysis results yang schema-nya belum diketahui.
+- Memory & Persistence.
+- Production backend approval enforcement dan user-facing execution integration.
+- Runtime checks untuk data-dependent results yang schema-nya belum diketahui.
 
-Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.
+Phase 3.1–3.11 selesai untuk cakupan MVP implementation. LangGraph routes
+existing assistant, planner, dan validator, tetapi belum memanggil executor.
+Live Gemini regeneration Phase 3.11 masih pending; Phase 3.12 — Evaluation &
+Tracing adalah milestone berikutnya setelah verifikasi tersebut. Detail LangGraph ada di
+[docs/LANGGRAPH_AGENT_INTEGRATION.md](docs/LANGGRAPH_AGENT_INTEGRATION.md), executor ada di
+[docs/WORKFLOW_EXECUTOR.md](docs/WORKFLOW_EXECUTOR.md), dengan state/context di
+[docs/WORKFLOW_STATE_CONTEXT.md](docs/WORKFLOW_STATE_CONTEXT.md). Local Live
+Gemini routing dan proposal validation dikonfirmasi pengguna **9/9 passed**;
+Phase 3.11 offline regression **452 passed** dan live regeneration harness
+belum dijalankan. Ini tidak mengaktifkan execution, approval, persistence, atau
+frontend integration. Detail: [docs/WORKFLOW_REGENERATION.md](docs/WORKFLOW_REGENERATION.md).

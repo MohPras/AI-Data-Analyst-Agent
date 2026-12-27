@@ -1,8 +1,18 @@
 # Workflow Architecture
 
-Target flow: Dataset Source → Structured Workflow Draft → Validator → User
-Approval → Executor → Existing Services/Tools → Results. Workflow execution,
-backend approval, persistence, LangGraph, dan memory adalah planned Phase 3/4.
+Current backend flow: LangGraph intent routing → existing assistant or Workflow
+Planner → shared `WorkflowDefinition` → centralized Validator → proposal state
+`awaiting_approval`. A separate Phase 3.7 executor exists behind a trusted,
+fail-closed authorization verifier, but LangGraph does not invoke it. Production
+approval, public execution integration, persistence, and memory remain planned.
+
+Workflow modification and Workflow Regeneration share one Phase 3.11 pipeline.
+The pipeline binds a candidate to a supplied workflow snapshot/revision, adds
+bounded untrusted feedback/context, reuses `WorkflowPlanner`, assigns identity
+and revision in backend code, then calls the centralized validator. A valid
+candidate receives a fresh `awaiting_approval` proposal state. It does not call
+the executor or create artifacts. Exact contracts, limits, and test evidence are
+in [WORKFLOW_REGENERATION.md](WORKFLOW_REGENERATION.md).
 
 AI-generated dan manual draft menggunakan shared state yang mencakup dataset
 reference, nodes, edges, parameters, revision, validation, dan approval status.
@@ -11,12 +21,13 @@ Frontend state bukan authorization dan tidak boleh mengaktifkan execution.
 
 The current frontend provides an AI Workflow/Manual Builder shell, shared draft
 state, a five-category operator library, node configuration popup, dataset
-selection, and a read-only AI Assistant context. It deliberately stops before
-planner, validator, approval, executor, persistence, memory, and real execution.
+selection, and a read-only AI Assistant context. It does not yet call the backend
+Workflow Planner or Validator from the workspace and deliberately stops before
+approval, executor, persistence, memory, and real execution.
 
-The current canvas allows node connections for draft visualization. Sequential
-ordering and tool authorization remain planned Phase 3 backend responsibilities;
-they must not be inferred from the frontend canvas.
+The current canvas allows node connections for draft visualization. Backend
+validator/executor determine sequential ordering and enforce the authorization
+boundary; frontend canvas state itself is never authorization.
 
 ## Frontend sign-off Completed
 
@@ -26,17 +37,19 @@ Validasi konfigurasi menghitung status per node dan menampilkan alasan pada dial
 Draft menyimpan parameter dalam state workspace. Persistent storage masih planned.
 Manual browser testing 29/29 dan automated testing 20/20 mendukung frontend sign-off.
 
-Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
-acceptance criteria frontend yang telah lulus.
+Pada saat frontend sign-off, kemampuan backend berikut berada di luar
+acceptance criteria frontend yang telah lulus. Status backend terkini dicatat
+sesudah daftar ini.
 
-- Backend shared workflow schema dan centralized backend operator registry.
-- AI Workflow Planner dan Backend Workflow Validator.
-- Workflow State & Execution Context dan Sequential Workflow Executor.
+- User-facing state, executor, dan workflow execution integration.
 - LangGraph integration, Memory & Persistence.
-- Backend approval enforcement dan actual workflow execution.
-- Runtime validation untuk named analysis results yang schema-nya belum diketahui.
+- Production backend approval enforcement dan user-facing execution integration.
+- Runtime validation untuk data-dependent results yang schema-nya belum diketahui.
 
-Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.
+Pada saat frontend sign-off, backend workflow intelligence belum diimplementasikan.
+Backend kini memiliki planner, validator, state foundation, executor MVP, dan
+LangGraph orchestration (Phase 3.2–3.10). Frontend tetap tidak menjalankan
+workflow; LangGraph execution intent diblokir dan production approval belum ada.
 
 ## Phase 3.1 — Architecture & Project Setup — Completed
 
@@ -90,10 +103,9 @@ Semua path berikut adalah rencana. File dibuat saat memiliki implementasi yang d
 | workflows/context.py | Membungkus PreprocessingContext per execution, alias dan artifact ownership |
 | workflows/executor.py | Jalankan validated sequential plan, history, failure dan cancellation |
 | workflows/approval.py | Validasi approval terhadap revision dan snapshot yang tepat |
-| graphs/state.py | State serializable untuk orchestration LangGraph |
-| graphs/nodes.py | Adapter planner/validator/approval/executor |
-| graphs/routing.py | Intent conversational versus workflow serta jalur retry/refinement |
-| graphs/builder.py | Komposisi graph dan konfigurasi checkpoint |
+| graphs/types.py | Typed intent, invocation input/output, dan LangGraph TypedDict state |
+| graphs/intent_router.py | Structured LLM intent classification |
+| graphs/workflow_agent.py | Compiled StateGraph, conditional routes, dan adapters ke existing capabilities |
 | memory/ | Short-term dan long-term memory adapters sesuai tahap implementasi |
 
 ### Shared contract dan references
@@ -185,14 +197,22 @@ Public error mengikuti error handler existing tanpa internal path.
 ### LangGraph, memory dan persistence
 
 requirements.txt mencatat langchain 1.7.1, langgraph 1.3.6,
-langgraph-checkpoint 4.4.2 dan langgraph-prebuilt 1.2.0. Review ini memakai
-dependency manifest, tanpa upgrade atau klaim pengujian runtime baru.
+langgraph-checkpoint 4.4.2 dan langgraph-prebuilt 1.2.0. LangGraph 1.3.6 telah
+digunakan dari environment existing tanpa dependency upgrade. Focused graph
+tests 13 passed, workflow tests 200 passed, backend non-PNG regression 437
+passed; pengguna mengonfirmasi local Live Gemini routing 9/9 passed.
 
-LangGraph direncanakan mengatur intent routing, planning, validation, approval
-interrupt/resume, state dan execution orchestration. Graph nodes mendelegasikan
-domain logic ke workflows modules. Resume harus mengecek revision dan approval lagi.
-Short-term memory menyimpan conversation/task state per workflow.
-Long-term memory menyimpan preferensi dan ringkasan dengan scope serta provenance.
+LangGraph Phase 3.8–3.10 mengatur intent routing, reuse planning/validation,
+dan proposal state. Graph nodes mendelegasikan domain logic ke workflow modules.
+Execution intent diblokir; workflow valid menghasilkan state `awaiting_approval`
+dan tidak memanggil executor. Belum ada approval interrupt/resume, execution
+orchestration, checkpointer, atau durable runtime context. Kelanjutan setelah
+trusted approval harus mengecek ulang revision dan approval. Current graph
+stateless dan belum menyimpan short-term conversation memory. Session/checkpoint
+state dan storage prerequisites ditempatkan pada Phase 3.14; long-term memory
+tetap di Phase 3.15 dan harus scoped serta provenance-aware. Context engineering
+untuk workflow regeneration dibatasi pada Phase 3.11; broader conversational
+context engineering masih planned.
 Supabase nantinya menyimpan metadata workflow, checkpoint references, dataset,
 artifact, history dan memory sesuai ownership. Storage failure tidak boleh menghasilkan
 status success. Persisted context direhidrasi dari trusted references atau replay
@@ -203,10 +223,10 @@ terkendali, tanpa menganggap JSON checkpoint memuat DataFrame aktif.
 3.1 selesai ketika review reuse, mapping 32 operations, module ownership, contract
 gaps, state boundaries dan approval decisions terdokumentasi. Selanjutnya 3.2
 menetapkan shared schema serta acceptance tests untuk kedua mode. Registry/planner/
-validator dibangun setelah contract, state/context sebelum executor. Approval dan
-runtime validation diperlukan sebelum actual execution dibuka.
+validator telah dibangun setelah contract. State/context dan executor tersedia
+sebagai backend MVP; actual production execution tetap fail-closed sampai ada
+trusted approval boundary.
 Evidence frontend sebelumnya 29/29 manual dan 20/20 automated tetap historical.
-Tidak ada test run baru dalam finalisasi architecture ini.
 
 ## Phase 3.4 planner
 
@@ -219,8 +239,66 @@ operands, upstream column propagation, dan canonical result/artifact references.
 
 Phase 3.4 final sign-off: MVP planner tervalidasi melalui final user Live Gemini
 architectural retest 1 PASS/0 FAIL. Ini tidak berarti seluruh historical live
-scenarios dijalankan ulang. Workflow Validator, approval, executor, persistence,
-dan runtime validation tetap berada di Phase 3.5 atau tahap berikutnya.
+scenarios dijalankan ulang. Workflow Validator selesai pada Phase 3.5; executor
+selesai pada Phase 3.7, sementara approval issuer, persistence, dan sebagian
+runtime-dependent validation tetap planned.
+
+## Phase 3.5 — Workflow Validator — Completed (MVP)
+
+`backend/app/workflows/validator.py` is the deterministic shared backend
+validation entry point for canonical `WorkflowDefinition`. Structural/dataset,
+operator/parameter, upstream schema/type, named result/chart references, output,
+and readiness checks are implemented. It reuses registry metadata and existing
+service validators, never executes tools, and does not grant human approval.
+Named result schemas distinguish DataFrame results from structured results;
+data-dependent pivot schemas return pending instead of invented columns.
+Implementation and exact testing evidence are documented in
+[WORKFLOW_VALIDATOR.md](WORKFLOW_VALIDATOR.md).
+
+Focused validator/schema/planner/registry tests at the 3.5 sign-off: 132 passed.
+Full backend non-PNG regression at that sign-off: 384 passed. `pip check`,
+`compileall app`, and 41 dataset-file SHA-256 comparison passed.
+
+## Phase 3.6 — Workflow State & Execution Context — Completed (MVP)
+
+`backend/app/workflows/execution_state.py` defines serializable workflow/node
+states, validation and approval references, progress, structured errors, and
+execution-scoped result/artifact references. `state_transitions.py` enforces
+metadata-only lifecycle and sequential node transitions. `execution_context.py`
+initializes a fresh existing `PreprocessingContext` per proposal, binds it to
+the exact workflow revision and dataset metadata fingerprint, and keeps runtime
+objects outside serializable output state. Initialization ends at
+`awaiting_approval`; the separate Phase 3.7 executor consumes only a trusted
+approved state, and LangGraph does not call that executor.
+
+Focused state/context plus workflow regression: 175 passed. Full backend non-PNG
+regression: 412 passed, 0 failed, 0 skipped. `pip check`, `compileall app`, and
+SHA-256 comparison of all 41 dataset files passed. Details and limitations are
+in [WORKFLOW_STATE_CONTEXT.md](WORKFLOW_STATE_CONTEXT.md).
+
+## Phase 3.7 — Sequential Workflow Executor — Completed (MVP)
+
+`backend/app/workflows/executor.py` dispatches canonical nodes through the
+central registry, uses graph-derived order, binds the exact validator result,
+workflow revision and current dataset metadata, and uses the isolated context
+from Phase 3.6. It executes existing tools, manages named result and runtime
+chart IDs, registers processed/exported file references, updates node state, and
+fails fast with downstream nodes skipped. AI-origin and Manual-origin workflows
+use the same executor.
+
+Authorization is fail-closed: the default verifier denies, and only an injected
+trusted verifier can claim an already-approved state. The repository has no
+production approval issuer, HTTP execution API, or user approval UI. Test-only
+authorization exists only in workflow tests. The executor contains no arbitrary
+code execution, retries, resume, parallel path, or rollback. Files/artifacts
+created before a later failure can remain.
+
+Actual isolated E2E ran preprocessing, calculated revenue, group-by, named-result
+bar chart, JSON chart export, and processed CSV save. A separate multi-chart
+case verifies unique artifacts, targeted updates/exports, and DataFrame
+immutability. Both AI/manual origins matched independent expected values;
+details are in [WORKFLOW_EXECUTOR.md](WORKFLOW_EXECUTOR.md). LangGraph 3.8–3.10
+integration details are in [LANGGRAPH_AGENT_INTEGRATION.md](LANGGRAPH_AGENT_INTEGRATION.md).
 
 ## Phase 3.2 shared contract
 

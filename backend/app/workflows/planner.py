@@ -17,7 +17,10 @@ from app.schemas.workflow import (
     WorkflowNode,
 )
 from app.services import dataset_profiling_service
+from app.services.analysis_service import SUPPORTED_AGGREGATIONS
 from app.workflows.registry import get_operator, planner_catalog, has_operator
+from app.workflows.validator import validate_workflow
+from app.workflows.regeneration import WorkflowChangeContract
 
 
 class PlannerNode(BaseModel):
@@ -37,6 +40,7 @@ class PlannerDraft(BaseModel):
     explanation: str = ""
     assumptions: list[str] = Field(default_factory=list)
     clarification: str | None = None
+    change_contract: WorkflowChangeContract | None = None
 
 
 class PlanningResult(BaseModel):
@@ -46,6 +50,7 @@ class PlanningResult(BaseModel):
     explanation: str | None = None
     assumptions: list[str] = Field(default_factory=list)
     error: str | None = None
+    change_contract: WorkflowChangeContract | None = None
 
 
 PLANNER_SYSTEM_PROMPT = """You are the DataPilot AI Workflow Planner.
@@ -62,7 +67,7 @@ the user describes a derived metric formula, create that calculated column befor
 aggregating it; never aggregate one source operand and label it as the derived metric.
 For `aggregate_dataset` and `group_by_analysis`, each `aggregations` item must be
 an object with required `column` and canonical `operation` keys, plus optional
-`alias`; supported operations are sum, mean, median, min, max, count, std, and var.
+`alias`; supported operations are sum, count, size, mean, median, min, max, std, var, nunique, first, and last.
 """
 
 
@@ -91,9 +96,21 @@ class WorkflowPlanner:
         message = re.sub(r"(?i)(api[_ -]?key|authorization|bearer)\s*[:=]\s*\S+", r"\1=[redacted]", str(exc))
         return f"{type(exc).__name__}: {message[:1000]}"
 
-    def _prompt(self, instruction: str, context: dict[str, Any], feedback: str = "") -> str:
+    def _prompt(self, instruction: str, context: dict[str, Any], feedback: str = "", *, regeneration: bool = False) -> str:
+        regeneration_contract = ""
+        if regeneration:
+            regeneration_contract = """
+Regeneration change contract requirements:
+- Return a typed change_contract alongside the complete candidate workflow.
+- Classify the requested work as add, modify, remove, replace, regenerate, or a mixed list of these operations.
+- Resolve targets to existing base node IDs. Declare requested additions with canonical registered operator IDs and exact counts.
+- For additive requests, declare every unrelated existing node ID, chart ID, and named result name in preservation constraints.
+- For targeted changes, declare only the intended targets modifiable/removable; preserve all unrelated nodes, chart identities/configurations, and named results.
+- Do not edit the contract to excuse a candidate that failed its stated constraints. Ask for clarification when target/change intent is ambiguous.
+- New charts require distinct node IDs and chart IDs, including when operator IDs match existing charts. Keep sequential graph topology.
+"""
         return (
-            f"{PLANNER_SYSTEM_PROMPT}\n\nOperator catalog:\n{planner_catalog()}\n\n"
+            f"{PLANNER_SYSTEM_PROMPT}\n\n{regeneration_contract}\nOperator catalog:\n{planner_catalog()}\n\n"
             f"Dataset context:\n{context}\n\nUser instruction:\n{instruction}\n\n"
             f"Correction feedback from previous attempt:\n{feedback}"
         )
@@ -142,9 +159,8 @@ class WorkflowPlanner:
         return expected
 
     @staticmethod
-    def _normalize_parameters(node: PlannerNode, columns: set[str]) -> dict[str, Any]:
+    def _normalize_parameters(node: PlannerNode) -> dict[str, Any]:
         parameters = dict(node.parameters)
-        definition = get_operator(node.operator_id)
         if node.operator_id in {"aggregate_dataset", "group_by_analysis"}:
             aggregations = parameters.get("aggregations")
             if isinstance(aggregations, list):
@@ -160,24 +176,17 @@ class WorkflowPlanner:
                     if not aliases:
                         raise ValueError(f"node {node.id} operator {node.operator_id} parameter aggregations[{index}].operation: required; expected one of sum, mean, median, min, max, count, std, var.")
                     operation = item[aliases[0]]
-                    if not isinstance(operation, str) or operation not in {"sum", "mean", "median", "min", "max", "count", "std", "var"}:
-                        raise ValueError(f"node {node.id} operator {node.operator_id} parameter aggregations[{index}].operation: unsupported value {operation!r}; expected sum, mean, median, min, max, count, std, or var.")
+                    if not isinstance(operation, str) or operation not in SUPPORTED_AGGREGATIONS:
+                        supported_display = ", ".join(sorted(SUPPORTED_AGGREGATIONS))
+                        raise ValueError(f"node {node.id} operator {node.operator_id} parameter aggregations[{index}].operation: unsupported value {operation!r}; expected one of {supported_display}.")
                     canonical = {key: value for key, value in item.items() if key not in {"agg", "agg_func"}}
                     normalized.append({**canonical, "operation": operation})
                 parameters["aggregations"] = normalized
         if node.operator_id == "create_calculated_column":
             for name in ("left", "right"):
                 value = parameters.get(name)
-                if isinstance(value, str) and value in columns:
+                if isinstance(value, str):
                     parameters[name] = {"type": "column", "value": value}
-        for parameter in definition.parameters:
-            value = parameters.get(parameter.name)
-            if parameter.type == "array[string]" and isinstance(value, list):
-                missing = [item for item in value if isinstance(item, str) and item not in columns]
-                if missing:
-                    raise ValueError(f"Column(s) not available in dataset: {', '.join(missing)}")
-            elif parameter.name in {"column", "x_column", "y_column", "date_column", "value_column", "names_column", "values_column", "value_column", "group_column"} and isinstance(value, str) and value not in columns:
-                raise ValueError(f"Column not available in dataset: {value}")
         return parameters
 
     @classmethod
@@ -185,27 +194,14 @@ class WorkflowPlanner:
         unknown = [node.operator_id for node in draft.nodes if not has_operator(node.operator_id)]
         if unknown:
             raise ValueError(f"Unknown workflow operator: {unknown[0]}")
-        if sum(node.operator_id == "load_dataset" for node in draft.nodes) != 1:
-            raise ValueError("A plan must contain exactly one load_dataset node.")
         edges = cls._build_sequential_edges(draft)
-        columns = set(context["overview"].get("column_names", []))
-        named_schemas: dict[str, set[str]] = {}
         canonical_nodes = []
         for node in draft.nodes:
-            raw_source = node.parameters.get("source_reference")
-            available_columns = named_schemas.get(raw_source, columns) if isinstance(raw_source, str) else columns
-            parameters = cls._normalize_parameters(node, available_columns)
+            parameters = cls._normalize_parameters(node)
+            if node.operator_id == "load_dataset":
+                parameters.setdefault("filename", filename)
             definition = get_operator(node.operator_id)
             result_name = node.result_name or (f"{node.id}_result" if definition.produces_named_result else None)
-            source_reference = parameters.get("source_reference")
-            if isinstance(source_reference, str):
-                if source_reference not in named_schemas:
-                    raise ValueError(f"Unknown named result reference: {source_reference}")
-                result_columns = named_schemas[source_reference]
-                for key in ("x_column", "y_column", "names_column", "values_column", "column", "value_column"):
-                    value = parameters.get(key)
-                    if isinstance(value, str) and value not in result_columns:
-                        raise ValueError(f"Column '{value}' is not available in named result '{source_reference}'.")
             chart_name = f"{node.id}_chart" if definition.produces_chart_artifact else None
             canonical_nodes.append(WorkflowNode(
                 id=node.id,
@@ -216,24 +212,6 @@ class WorkflowPlanner:
                 chart_name=chart_name,
                 chart_reference={"producer_node_id": node.id, "chart_id": chart_name} if chart_name else None,
             ))
-            if definition.produces_named_result:
-                result_columns = set(parameters.get("group_columns", []))
-                for aggregation in parameters.get("aggregations", []):
-                    if isinstance(aggregation, dict):
-                        alias = aggregation.get("alias") or f"{aggregation.get('column')}_{aggregation.get('operation', aggregation.get('agg'))}"
-                        if alias:
-                            result_columns.add(str(alias))
-                named_schemas[result_name] = result_columns
-            if node.operator_id == "create_calculated_column" and isinstance(parameters.get("new_column"), str):
-                columns.add(parameters["new_column"])
-            elif node.operator_id == "rename_columns" and isinstance(parameters.get("mapping"), dict):
-                mapping = parameters["mapping"]
-                columns.difference_update(str(key) for key in mapping)
-                columns.update(str(value) for value in mapping.values())
-            elif node.operator_id == "select_columns" and isinstance(parameters.get("columns"), list):
-                columns = set(parameters["columns"])
-            elif node.operator_id == "drop_columns" and isinstance(parameters.get("columns"), list):
-                columns.difference_update(parameters["columns"])
         return WorkflowDefinition(
             schema_version="1.0",
             workflow_id=f"wf_{uuid4().hex}",
@@ -245,7 +223,7 @@ class WorkflowPlanner:
             edges=edges,
         )
 
-    def plan(self, instruction: str, dataset_filename: str) -> PlanningResult:
+    def plan(self, instruction: str, dataset_filename: str, *, require_change_contract: bool = False) -> PlanningResult:
         if not instruction.strip():
             return PlanningResult(status="clarification_required", error="Instruksi workflow tidak boleh kosong.")
         if any(term in instruction.lower() for term in ("python code", "kode python", "execute arbitrary", "scrape website")):
@@ -258,13 +236,19 @@ class WorkflowPlanner:
         last_error = "Planner tidak menghasilkan structured response yang valid."
         for _ in range(self.max_attempts):
             try:
-                prompt = self._prompt(instruction, context, feedback)
+                prompt = self._prompt(instruction, context, feedback, regeneration=require_change_contract)
                 response = self._model().invoke(prompt)
                 draft = response if isinstance(response, PlannerDraft) else PlannerDraft.model_validate(response)
                 if draft.clarification:
                     return PlanningResult(status="clarification_required", explanation=draft.clarification, assumptions=draft.assumptions)
+                if require_change_contract and draft.change_contract is None:
+                    raise ValueError("Regeneration change contract is required.")
                 workflow = self._canonical(draft, dataset_filename, context)
-                return PlanningResult(status="plan_generated", workflow=workflow, explanation=draft.explanation, assumptions=draft.assumptions)
+                validation = validate_workflow(workflow)
+                if validation.status in {"invalid", "incomplete", "pending"}:
+                    details = "; ".join(f"{issue.code}: {issue.message}" for issue in [*validation.errors, *validation.warnings])
+                    raise ValueError(f"Central workflow validation {validation.status}: {details}")
+                return PlanningResult(status="plan_generated", workflow=workflow, explanation=draft.explanation, assumptions=draft.assumptions, change_contract=draft.change_contract)
             except Exception as exc:  # provider and structured parsing errors are returned safely
                 last_error = self._safe_diagnostic(exc) or last_error
                 feedback = f"Previous plan was rejected: {last_error}. Return a corrected sequential plan; do not explain the error instead of returning structured output."

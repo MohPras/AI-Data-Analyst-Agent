@@ -332,3 +332,99 @@ E2E, request isolation, dan original dataset protection telah divalidasi.
 Dedicated final tests: 4 passed; full non-PNG regression: 237 passed; `pip
 check` dan `compileall app` berhasil. PNG dan live Gemini memakai historical
 evidence dan tidak diulang.
+
+## Phase 3.6 — Workflow State & Execution Context
+
+Status: **Completed untuk fondasi MVP (3.6.1–3.6.8)**. Typed workflow and node
+execution state, workflow snapshot/revision binding, dataset metadata fingerprint,
+validation and approval references, progress, safe structured errors, deterministic
+metadata transitions, and isolated execution context have been implemented.
+Runtime state reuses one `PreprocessingContext` per explicit initialization;
+DataFrames and runtime artifact objects remain outside JSON state. Context starts
+at `awaiting_approval`; at the Phase 3.6 sign-off there was no approval issuance,
+executor, workflow operator, artifact creation, API, persistence, or LangGraph integration.
+
+Focused state/context plus validator/planner/registry/schema tests: **175 passed**.
+Full backend non-PNG regression: **412 passed, 0 failed, 0 skipped**. `pip check`
+and `compileall app` passed. SHA-256 comparison confirmed **41 dataset files
+unchanged**. Details: [WORKFLOW_STATE_CONTEXT.md](WORKFLOW_STATE_CONTEXT.md).
+Phase 3.7 Sequential Workflow Executor and Phase 3.8–3.10 LangGraph Agent
+Integration are Completed untuk MVP.
+
+## Phase 3.7 — Sequential Workflow Executor
+
+Status: **Completed untuk backend MVP**. `backend/app/workflows/executor.py`
+menjalankan seluruh 32 registered operations melalui generic registry-backed
+adapter, menggunakan topology order dari validator, isolated `PreprocessingContext`,
+dan state transitions. Execution ditolak secara default; hanya trusted injected
+authorization verifier yang dapat mengizinkan state approved. Tidak ada approval
+issuer, public execution API, atau frontend run integration.
+
+Actual isolated AI-origin dan Manual-origin E2E masing-masing menyelesaikan
+workflow 8 node dengan actual preprocessing, median imputation, calculated
+revenue, group-by named result, bar chart, chart JSON export, dan processed CSV.
+Dedicated multi-chart E2E menghasilkan tiga chart berbeda (dua jenis Bar Chart
+dan satu Horizontal Bar Chart) dari named result, lalu memverifikasi update dan
+export mengarah ke chart tertentu serta working DataFrame tidak berubah.
+Expected values dihitung independen. Focused executor tests: 12 passed;
+workflow/state/validator/planner/registry/schema suite: 187 passed. Full backend
+non-PNG regression: 424 passed, 0 failed, 0 skipped. `pip check`, `compileall app`,
+`git diff --check`, dan SHA-256 41 storage files passed. Detail:
+[WORKFLOW_EXECUTOR.md](WORKFLOW_EXECUTOR.md).
+
+## Phase 3.8–3.10 — LangGraph Agent Integration — Completed & Live Verified
+
+Status: **Completed & Live Verified untuk orchestration MVP**. LangGraph 1.3.6
+sudah tersedia di requirements dan existing virtual environment; tidak ada
+dependency update. Typed state dan invocation contracts, structured intent
+classifier, compiled StateGraph, dan conditional routes berada di `app/graphs/`.
+General conversation, dataset information, dan read-only analysis menggunakan
+existing Agent Chat. Workflow generation/modification memakai existing Planner
+dan centralized Validator; modification menjaga workflow ID dan menaikkan
+revision. Valid proposal menghasilkan `awaiting_approval` state. Execution
+request diblokir dan LangGraph tidak memanggil executor.
+
+Automated evidence: focused LangGraph tests **13 passed**, seluruh workflow tests
+**200 passed**, full backend non-PNG regression **437 passed, 0 failed, 0
+skipped**. `pip check`, `compileall app`, dan `git diff --check` passed. SHA-256
+seluruh 41 dataset storage files identik sebelum/sesudah.
+
+Pengguna mengonfirmasi manual local Live Gemini **9 passed, 0 failed**: General
+conversation, Dataset discovery, Read-only analysis, Workflow generation,
+Workflow modification, Workflow validation, Workflow execution blocked,
+Clarification, dan Unsupported request. Safety confirmation: executor tidak
+dipanggil; workflow tidak di-approve atau dipersist; valid proposal tetap
+`awaiting_approval`; modification mempertahankan workflow ID dan menaikkan
+revision. Evidence live ini terpisah dari regression offline. Gemini tidak
+dijalankan ulang saat finalisasi dokumentasi.
+
+Remaining limitations: metadata workflow dan clarification dapat berbahasa
+Inggris; terdapat formatting minor; tool execution metadata dapat berstatus
+`requested` pada live output dan bukan bukti keberhasilan tool. LLM routing dapat
+salah klasifikasi. Belum ada checkpointer, persistent context, memory, streaming,
+tracing, approval issuer, public execution API, atau frontend integration.
+Detail: [LANGGRAPH_AGENT_INTEGRATION.md](LANGGRAPH_AGENT_INTEGRATION.md).
+
+Phase 3.11 Workflow Regeneration MVP implementation selesai; local Live Gemini
+verification masih pending. Phase 3.12 Evaluation & Tracing tetap menjadi tahap
+berikutnya setelah gate verifikasi tersebut.
+
+## Phase 3.11 — Workflow Regeneration (MVP implementation)
+
+Implemented `app/workflows/regeneration.py` and integrated an explicit
+regeneration route with legacy workflow modification. It reuses the existing
+planner and centralized validator, binds candidates to the base identity and
+revision, creates a fresh awaiting-approval proposal state, and never invokes
+the executor. Context is schema-only and bounded; feedback is typed and redacted.
+
+Current offline evidence: 28 focused regeneration + LangGraph tests passed;
+full non-PNG backend regression 452 passed, 0 failed, 0 skipped; `pip check`,
+`compileall app`, live-harness syntax compilation, and `git diff --check` passed.
+All 41 dataset-storage SHA-256 values were unchanged. Local Live Gemini
+verification is not run and is not claimed; run from `backend` with
+`python -m tests.workflows.live_test_workflow_regeneration`.
+
+Limitations: no persisted authoritative revision store, distributed stale-write
+protection, checkpointer, memory, approval issuer, public workflow API, or
+frontend integration. Feedback redaction is best-effort and is not a complete
+prompt-injection defense. Details: [WORKFLOW_REGENERATION.md](WORKFLOW_REGENERATION.md).

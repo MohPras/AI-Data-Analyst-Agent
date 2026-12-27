@@ -1,9 +1,20 @@
 from unittest.mock import Mock
+import pandas as pd
+import pytest
 
 from app.workflows.planner import PlannerDraft, WorkflowPlanner
 
 
 PROFILE = {"overview": {"filename": "sales.csv", "column_names": ["date", "quantity", "price"]}, "quality": {"total_rows": 3}, "column_profiles": []}
+
+
+@pytest.fixture(autouse=True)
+def isolated_dataset(monkeypatch, tmp_path):
+    path = tmp_path / "sales.csv"
+    path.write_text("quantity,price,date\n1,2,2025-01-01\n", encoding="utf-8")
+    monkeypatch.setattr("app.services.dataset_service.get_dataset_path", lambda _: path)
+    monkeypatch.setattr("app.services.dataset_service.get_dataset_metadata", lambda _: {"format": "csv"})
+    monkeypatch.setattr("app.services.dataset_service.load_dataset", lambda _: pd.DataFrame({"quantity": [1], "price": [2], "date": ["2025-01-01"]}))
 
 
 def draft(*nodes):
@@ -141,7 +152,15 @@ def test_missing_aggregation_operation_reports_precise_contract_path(monkeypatch
 
 def test_ordered_nodes_build_deterministic_sequential_edges(monkeypatch):
     monkeypatch.setattr("app.workflows.planner.dataset_profiling_service.get_dataset_profile", lambda _: PROFILE)
-    response = PlannerDraft.model_validate({"workflow_name": "ordered", "nodes": [{"id": "load", "operator_id": "load_dataset"}, {"id": "calc", "operator_id": "create_calculated_column"}, {"id": "save", "operator_id": "save_processed_dataset"}], "edges": []})
+    response = PlannerDraft.model_validate({"workflow_name": "ordered", "nodes": [
+        {"id": "load", "operator_id": "load_dataset"},
+        {"id": "calc", "operator_id": "create_calculated_column", "parameters": {
+            "new_column": "revenue", "operation": "multiply",
+            "left": {"type": "column", "value": "quantity"},
+            "right": {"type": "column", "value": "price"},
+        }},
+        {"id": "save", "operator_id": "save_processed_dataset", "parameters": {"filename": "sales_processed.csv"}},
+    ], "edges": []})
     result = WorkflowPlanner(make_llm(response)).plan("buat workflow", "sales.csv")
     assert [(edge.source, edge.target) for edge in result.workflow.edges] == [("load", "calc"), ("calc", "save")]
 

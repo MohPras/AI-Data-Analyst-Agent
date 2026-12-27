@@ -25,14 +25,14 @@ Frontend acceptance criteria Passed berdasarkan manual testing 29/29 dan automat
 
 ## Pengembangan lanjutan
 
-Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
-acceptance criteria frontend yang telah lulus.
+Pada saat frontend sign-off, kemampuan berikut masih direncanakan. Sejak itu,
+shared schema, centralized registry, planner, dan deterministic static validator
+telah selesai pada Phase 3.2–3.5.
 
-- Backend shared workflow schema dan centralized backend operator registry.
-- AI Workflow Planner dan Backend Workflow Validator.
 - Workflow State & Execution Context dan Sequential Workflow Executor.
 - LangGraph integration, Memory & Persistence.
 - Backend approval enforcement dan actual workflow execution.
 - Runtime validation untuk named analysis results yang schema-nya belum diketahui.
 
-Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.
+Phase 3.6 Workflow State & Execution Context telah selesai sebagai fondasi MVP.
+Phase 3.7 Sequential Workflow Executor adalah tahap berikutnya dan belum dimulai.

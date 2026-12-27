@@ -99,9 +99,9 @@ quantity dan price, lalu buat bar chart revenue per product.` Script menggunakan
 Gemini yang terkonfigurasi dan hanya mencetak plan JSON. Live Gemini belum
 dijalankan oleh audit ini.
 
-Full topology validation, parameter compatibility, approval, execution context,
-executor, persistence, dan runtime named-result validation merupakan scope
-Phase 3.5 dan sesudahnya.
+Centralized structural, parameter, schema, and reference validation is now
+implemented in Phase 3.5. Approval, execution context, executor, persistence,
+and runtime-dependent result validation remain later milestones.
 
 ## Architectural audit
 
@@ -115,9 +115,9 @@ branching, parallel, cycle, disconnected, atau reorder tetap ditolak dan tidak
 dikonversi diam-diam.
 
 Canonical `WorkflowDefinition` tetap digunakan sehingga Manual Builder dan AI
-Planner memiliki contract yang sama. Named result dan chart references tetap
-divalidasi; edge builder hanya menangani topology dan tidak menggantikan semantic
-validation Phase 3.5.
+Planner memiliki contract yang sama. Validator pusat kini menjadi authority
+untuk semantic validation setelah canonical construction. Planner retains only
+planning-specific normalization and deterministic edge handling.
 
 Automated focused tests: **23 passed**. Full backend regression non-PNG:
 **275 passed**. `pip check` dan `compileall app` passed. Live Gemini tidak
@@ -143,7 +143,7 @@ Inggris; invalid-column clarification belum selalu eksplisit; live LLM generatio
 tidak deterministik; full workflow validation dan actual execution belum tersedia.
 
 Status: **Phase 3.4 Completed untuk cakupan MVP plan generation**. Phase 3.5
-Workflow Validator menjadi tahap berikutnya dan belum diimplementasikan.
+Workflow Validator kini Completed untuk cakupan MVP static validation.
 
 ## Targeted Regression Bug Fix
 
@@ -163,3 +163,41 @@ Live testing tidak dijalankan ulang oleh audit ini. Automated focused tests:
 ```bash
 python -m tests.workflows.live_test_workflow_planner --scenario "Targeted Sequential Revenue Workflow"
 ```
+
+## Phase 3.5 integration follow-up
+
+The canonical planner now forms `WorkflowDefinition` before it invokes the
+central validator. Existing planner-side column and named-result validation was
+removed to avoid conflicting working-frame vs named-result decisions. The
+central validator checks chart columns against the explicit named result schema
+and never falls back to the working dataset for an invalid or opaque source.
+Group By result columns are predicted from `group_columns` and aggregation
+aliases; structured analysis outputs are rejected as chart DataFrame sources;
+data-dependent pivot schemas remain pending.
+
+The deterministic edge regression's first fixture had empty required calculated
+column and save parameters. It now supplies valid formula operands and output
+filename, so the test measures edge generation while keeping validator rules
+strict. Existing explicit branching/parallel rejection remains covered.
+
+Final current-tree test evidence: focused planner/registry/validator/schema suite
+132 passed; full backend non-PNG regression 384 passed, 0 failed, 0 skipped;
+`pip check` and `compileall app` passed. No live Gemini test ran as part of Phase
+3.5 validation.
+
+## Phase 3.11 — Workflow Regeneration integration
+
+Regeneration uses this planner rather than adding a second planning pipeline.
+The regeneration service passes a bounded, explicitly untrusted base workflow,
+schema-only dataset metadata, user instruction, and normalized feedback to
+`WorkflowPlanner.plan()`. The planner retains its bounded correction retry and
+the centralized validator remains authoritative. Backend code replaces the
+candidate identity with the supplied workflow ID and `base_revision + 1`, then
+validates it again before creating a fresh `awaiting_approval` proposal state.
+Neither planner nor LangGraph regeneration executes workflow tools.
+
+Current full non-PNG evidence: 452 passed, 0 failed, 0 skipped. A real Gemini
+regeneration harness is available at
+`backend/tests/workflows/live_test_workflow_regeneration.py`; it was compiled
+but not run in this session. See [WORKFLOW_REGENERATION.md](WORKFLOW_REGENERATION.md)
+for context limits and stale-state boundaries.

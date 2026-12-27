@@ -4,6 +4,9 @@ import pytest
 
 from app.agents.data_analyst import create_data_analyst_agent
 from app.services.preprocessing_context import PreprocessingContext
+from app.tools.analysis import create_analysis_tool_registry
+from app.tools.preprocessing import create_preprocessing_tool_registry
+from app.tools.visualization import create_visualization_tool_registry
 from app.workflows.registry import (
     get_operator,
     get_operator_metadata,
@@ -52,6 +55,23 @@ def test_actual_contracts_for_calculation_and_chart_types():
     assert {item["name"] for item in get_parameter_schema("create_pie_chart")} >= {"names_column", "values_column"}
     assert next(item for item in get_parameter_schema("create_histogram") if item["name"] == "column")["required"]
     assert next(item for item in get_parameter_schema("create_heatmap") if item["name"] == "mode")["allowed_values"] == ["correlation", "matrix"]
+
+
+def test_registry_parameter_names_and_required_flags_match_actual_tool_schemas():
+    context = object.__new__(PreprocessingContext)
+    tools = {
+        **create_preprocessing_tool_registry(context),
+        **create_analysis_tool_registry(context),
+        **create_visualization_tool_registry(context),
+    }
+    for definition in list_operators():
+        if definition.operator_id == "load_dataset":
+            actual_fields = {"filename": True}
+        else:
+            model_fields = tools[definition.binding].get_input_schema().model_fields
+            actual_fields = {name: field.is_required() for name, field in model_fields.items()}
+        registered_fields = {parameter.name: parameter.required for parameter in definition.parameters}
+        assert registered_fields == actual_fields, definition.operator_id
 
 
 def test_context_bound_resolution_and_isolation(monkeypatch):

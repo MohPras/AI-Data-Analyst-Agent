@@ -11,7 +11,7 @@ Roadmap ini menjadi panduan pengembangan DataPilot AI secara bertahap, menggunak
 | 0 | Project Planning & Design | Dalam proses |
 | 1 | Frontend Development & Workflow Redesign | In Progress (Mock/Demo) |
 | 2 | Foundation | Completed |
-| 3 | Memory & State | Belum dimulai |
+| 3 | Workflow Intelligence, Memory & State | In Progress (3.1–3.11 MVP implemented; 3.11 live verification pending; 3.12 next) |
 | 4 | Advanced Interaction | Belum dimulai |
 | 5 | Agent Control | Belum dimulai |
 | 6 | Advanced Intelligence | Belum dimulai |
@@ -308,6 +308,13 @@ berikutnya.
 ---
 
 ## Phase 3 — Memory & State
+
+> **Historical initial planning snapshot.** This original outline predates the
+> shared workflow schema and execution milestones and is not the current Phase 3
+> sequence. Use the current ordered milestone table and acceptance design in
+> [docs/PHASE_3_ROADMAP.md](docs/PHASE_3_ROADMAP.md), plus the current status
+> section later in this file. This note preserves the original plan without
+> changing current milestone sequencing.
 
 **Tujuan:** Menambahkan konteks percakapan, autentikasi, dan penyimpanan data.
 
@@ -865,17 +872,18 @@ terdiri dari Schema Prediction 9/9 dan Configuration Validation 11/11.
 ESLint passed dengan 0 warning, TypeScript passed, dan Webpack production build passed.
 Finalisasi dokumentasi ini menggunakan evidence tersebut tanpa menjalankan pengujian tambahan.
 
-Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
-acceptance criteria frontend yang telah lulus.
+Pada saat frontend sign-off, kemampuan berikut masih direncanakan. Sejak itu,
+shared schema, operator registry, planner, static validator, state foundation,
+dengan sequential executor dan LangGraph orchestration selesai pada Phase 3.2–3.10.
 
-- Backend shared workflow schema dan centralized backend operator registry.
-- AI Workflow Planner dan Backend Workflow Validator.
-- Workflow State & Execution Context dan Sequential Workflow Executor.
-- LangGraph integration, Memory & Persistence.
-- Backend approval enforcement dan actual workflow execution.
+- Memory & Persistence.
+- Production backend approval enforcement dan user-facing execution integration.
 - Runtime validation untuk named analysis results yang schema-nya belum diketahui.
 
-Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.
+Phase 3.6–3.10 telah selesai dan LangGraph orchestration Live Verified 9/9
+untuk cakupan MVP. Phase 3.11 Workflow Regeneration MVP implementation selesai;
+local Live Gemini verification masih pending. Phase 3.12 Evaluation & Tracing
+menjadi milestone berikutnya setelah gate verifikasi.
 
 ### 2.11 — Final Foundation Testing & Validation
 
@@ -902,11 +910,12 @@ Workflow Intelligence, Memory & State.
 - [x] LangGraph readiness dan dependencies review
 - [x] Dokumentasi architecture dan acceptance criteria
 
-Status Phase 3.1 Completed. Phase 3 In Progress. Phase 3.2 Shared Workflow Schema
-Ready, belum dimulai. Urutan terbaru mengikuti docs/PHASE_3_ROADMAP.md dan menggantikan
-penamaan 3.1 Agent Memory/State pada roadmap awal. Detail review dan contract gaps
-tersedia pada docs/WORKFLOW_ARCHITECTURE.md. Tidak ada pengujian tambahan pada tahap
-architecture ini.
+Status Phase 3.1–3.11 Completed untuk cakupan MVP implementation; live
+verification 3.11 masih pending. Phase 3.12 menjadi tahap berikutnya setelah
+gate verifikasi. Urutan ini mengikuti
+docs/PHASE_3_ROADMAP.md dan menggantikan penamaan 3.1 Agent Memory/State pada
+roadmap awal. Detail review dan contract gaps tersedia pada
+docs/WORKFLOW_ARCHITECTURE.md.
 
 ### Phase 3.2 — Shared Structured Workflow Schema
 
@@ -914,8 +923,9 @@ architecture ini.
 - [x] Structural validation, JSON round-trip, references dan presentation separation
 - [x] Focused tests 15 passed, combined non-PNG regression 252 passed
 
-Status: Completed. Phase 3.3 centralized operator registry Ready. Detail kontrak
-tersedia pada docs/WORKFLOW_SCHEMA.md.
+Status: Completed. Centralized operator registry dan AI Workflow Planner juga
+sudah selesai pada Phase 3.3–3.4. Detail kontrak tersedia pada
+docs/WORKFLOW_SCHEMA.md.
 
 ### Phase 3.4 — AI Workflow Planner
 
@@ -925,14 +935,20 @@ tersedia pada docs/WORKFLOW_SCHEMA.md.
 - [x] Unknown operator dan safety boundary checks
 - [x] Focused planner tests dan manual Gemini test script
 
-Status: Completed untuk plan generation dan refinement otomatis. Initial live
-evidence 3 passed/5 partial; live Gemini retesting masih pending. Validation,
-approval, execution, persistence, dan runtime result validation belum dimulai.
+Status: Completed untuk MVP plan generation dan refinement. Historical Live
+Gemini evidence tetap dicatat terpisah; final architectural improvement retest
+oleh pengguna adalah 1 PASS/0 FAIL. Workflow Validator selesai pada Phase 3.5;
+state dan executor MVP selesai pada 3.6–3.7, lalu LangGraph orchestration MVP
+selesai pada 3.8–3.10. Production approval, persistence, dan runtime-dependent
+validation tetap planned.
 
 Final sign-off berdasarkan evidence pengguna: Phase 3.4 MVP Completed. Final
 architectural improvement retest 1 PASS/0 FAIL, dengan historical Live Gemini V3
 7 PASS/1 FAIL dan targeted regression 2 PASS/1 FAIL tetap dicatat terpisah.
-Phase 3.5 Workflow Validator — Next.
+Phase 3.5 Workflow Validator, Phase 3.6 Workflow State & Execution Context, dan
+Phase 3.7 Sequential Workflow Executor dan Phase 3.8–3.10 LangGraph Agent
+Integration telah selesai untuk cakupan MVP. Phase 3.11 Workflow Regeneration
+MVP implementation telah selesai; local live verification masih pending.
 
 ### Phase 3.3 — Centralized Operator & Tool Registry
 
@@ -944,4 +960,107 @@ Phase 3.5 Workflow Validator — Next.
 - [x] Focused registry tests 8 passed
 
 Status: Completed. Registry contract tersedia pada docs/OPERATOR_REGISTRY.md.
-Phase 3.4 Planner & Validator belum dimulai.
+Phase 3.4 AI Workflow Planner juga Completed untuk cakupan MVP.
+
+### Phase 3.5 — Workflow Validator
+
+- [x] 3.5.1 Architecture Audit & Validation Design
+- [x] 3.5.2 Validation Result Schema
+- [x] 3.5.3 Structural & Dataset Validation
+- [x] 3.5.4 Operator & Parameter Validation
+- [x] 3.5.5 Upstream Schema & Data Type Validation
+- [x] 3.5.6 Named Result & Chart Reference Validation
+- [x] 3.5.7 Output & Execution Readiness Validation
+- [x] 3.5.8 AI Planner Integration
+- [x] 3.5.9 Testing & Regression Validation
+- [x] 3.5.10 Documentation & Final Sign-off
+
+Status: **Completed untuk MVP deterministic static validation**. Workflow
+Validator memeriksa seluruh 32 registered operations, existing dataset policies,
+working/named-result schemas, chart references, outputs, serta execution
+readiness boundary tanpa menjalankan operators atau menghasilkan artifacts.
+Focused workflow/schema/planner/registry tests 132 passed; full backend non-PNG
+regression 384 passed, 0 failed, 0 skipped; `pip check`, `compileall app`, dan
+SHA-256 seluruh 41 dataset files passed. Detail implementation dan keterbatasan
+ada di docs/WORKFLOW_VALIDATOR.md.
+
+`valid` berarti static validation lulus dan workflow dapat diajukan ke future
+approval. Ini bukan human approval, execution authorization, runtime guarantee,
+atau production security. Full read-only dataset parsing masih menggunakan
+loader existing; parsing timeout dan granular memory quota belum tersedia.
+
+### Phase 3.6 — Workflow State & Execution Context — Completed (MVP)
+
+- [x] Workflow execution dan node state schemas, timestamps, structured errors, dan progress.
+- [x] Workflow snapshot, revision, validation, dan dataset metadata identity binding.
+- [x] Explicit per-execution context initialization memakai `PreprocessingContext`.
+- [x] Runtime result/artifact references terpisah dari serializable state.
+- [x] Deterministic lifecycle dan sequential node metadata transitions.
+- [x] Focused state/context + workflow tests: 175 passed.
+- [x] Backend regression non-PNG: 412 passed, 0 failed, 0 skipped.
+- [x] `pip check`, `compileall app`, dan SHA-256: 41 dataset files unchanged.
+
+Context initialization tidak menjalankan operator dan selalu berhenti pada
+`awaiting_approval`. Approval reference adalah kontrak untuk trusted boundary,
+bukan approval mechanism atau production security control. Pada saat Phase 3.6
+sign-off, persistence dan LangGraph belum diimplementasikan; LangGraph MVP
+diselesaikan kemudian pada Phase 3.8–3.10. Detail: docs/WORKFLOW_STATE_CONTEXT.md.
+
+### Phase 3.7 — Sequential Workflow Executor — Completed (MVP)
+
+- [x] Registry-backed adapter untuk seluruh 32 operations
+- [x] Sequential execution berdasarkan graph, state transitions, fail-fast, dan downstream skip
+- [x] Validation/revision/dataset fingerprint checks dengan default deny authorization
+- [x] Actual preprocessing, calculated column, group-by named result, chart, JSON export, dan processed CSV E2E
+- [x] AI-origin dan Manual-origin execution pada temporary isolated storage
+- [x] Focused state/executor/validator/planner/registry/schema tests: 186 passed
+- [x] Full backend regression non-PNG: 412 passed, 0 failed, 0 skipped
+- [x] `pip check`, `compileall app`, `git diff --check`, dan SHA-256 41 files unchanged
+
+**Status:** Completed untuk backend MVP executor. Tanpa trusted authorization
+verifier, run ditolak. Belum ada production approval issuer, public execution
+API, frontend integration, retry, resume, atau transactional rollback. Actual
+PNG export melalui executor tidak diuji pada environment ini; JSON export
+berhasil. Detail: docs/WORKFLOW_EXECUTOR.md.
+
+### Phase 3.8–3.10 — LangGraph Agent Integration — Completed & Live Verified (MVP)
+
+- [x] 3.8 Reuse LangGraph 1.3.6, typed graph state, StateGraph dan compiled graph
+- [x] 3.9 Structured intent routing untuk chat, dataset, read-only analysis, workflow, validation, execution-blocked, clarification, dan unsupported
+- [x] 3.10 Integrasi existing assistant, planner, centralized validator, dan proposal `awaiting_approval`
+- [x] Workflow modification mempertahankan workflow ID dan menaikkan revision
+- [x] Execution intent diblokir; graph tidak memanggil executor atau menerbitkan approval
+- [x] Focused LangGraph tests: 13 passed; workflow tests: 200 passed
+- [x] Full backend non-PNG regression: 437 passed, 0 failed, 0 skipped
+- [x] `pip check`, `compileall app`, `git diff --check`, dan SHA-256 41 dataset files unchanged
+- [x] Manual local Live Gemini: 9 passed, 0 failed (user-confirmed)
+
+Manual live scenarios passed: General conversation, Dataset discovery, Read-only
+analysis, Workflow generation, Workflow modification, Workflow validation,
+Workflow execution blocked, Clarification, dan Unsupported request. User
+confirmed that no executor was called, no workflow was approved or persisted,
+valid proposal stayed `awaiting_approval`, and modification preserved workflow ID
+while incrementing revision. This live evidence is separate from automated
+offline counts; Gemini was not called during final documentation. Details and
+remaining limitations are in docs/LANGGRAPH_AGENT_INTEGRATION.md.
+
+No checkpointer, memory, persistence, streaming, tracing, approval issuer, public
+execution API, or frontend integration. Phase 3.11 regeneration implementation
+is complete for MVP; its local live semantic verification remains pending.
+
+### Remaining Phase 3 milestones — current order
+
+| Milestone | Current status | Planned scope |
+|---|---|---|
+| 3.11 Workflow Regeneration | Completed (MVP implementation); Live Gemini pending | Refine canonical workflow proposals using explicit user changes and safe validation/runtime feedback. |
+| 3.12 Evaluation & Tracing | Next after 3.11 live sign-off | Planner/workflow evaluation and tracing. |
+| 3.13 Agent Control & Security | Planned | Guardrails, prompt/data boundaries, execution limits and security. |
+| 3.14 Supabase Integration | Planned | Workflow/context/history persistence and short-term session/checkpoint storage design. |
+| 3.15 Long-term Memory | Planned | Scoped, provenance-aware long-term memory. |
+
+Phase 3.11 has 28 focused tests and the current backend non-PNG regression has
+452 passed, 0 failed, 0 skipped. `pip check`, `compileall app`, and diff checks
+passed; all 41 dataset storage hashes are unchanged. Live Gemini regeneration
+was not run; the local harness command and safety boundaries are documented in
+docs/WORKFLOW_REGENERATION.md. Subphase gates and memory/context placement are
+in docs/PHASE_3_ROADMAP.md. No milestone order is changed here.

@@ -5,8 +5,8 @@
 Frontend validation: ESLint passed, TypeScript passed, dan Webpack production
 build passed. Historical production browser validation 21/21 tetap valid dan
 tidak diulang. Turbopack/Chrome limitations dicatat sebagai environment
-limitations; workflow canvas dan execution masih demo. Phase 2.11 Completed;
-Phase 3 siap dimulai tetapi belum diimplementasikan.
+limitations; workflow canvas dan execution masih demo. Phase 2.11 Completed.
+Backend Phase 3.1–3.6 kemudian diselesaikan; 3.7 adalah tahap berikutnya.
 
 ## Hybrid Workflow Enhancement — Completed
 
@@ -31,17 +31,17 @@ Finalisasi dokumentasi ini menggunakan evidence tersebut tanpa menjalankan pengu
 - Light/dark mode dan responsive workflow canvas telah divalidasi pengguna.
 - Actual workflow execution masih planned.
 
-Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
-acceptance criteria frontend yang telah lulus.
+Pada saat frontend sign-off, kemampuan berikut masih direncanakan. Backend
+shared schema, registry, planner, dan static validator kemudian selesai pada
+Phase 3.2–3.5.
 
-- Backend shared workflow schema dan centralized backend operator registry.
-- AI Workflow Planner dan Backend Workflow Validator.
 - Workflow State & Execution Context dan Sequential Workflow Executor.
 - LangGraph integration, Memory & Persistence.
 - Backend approval enforcement dan actual workflow execution.
 - Runtime validation untuk named analysis results yang schema-nya belum diketahui.
 
-Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.
+Phase 3.6 Workflow State & Execution Context telah selesai sebagai fondasi MVP.
+Phase 3.7 Sequential Workflow Executor adalah tahap berikutnya dan belum dimulai.
 
 ## Final Phase 2.10 Validation
 
