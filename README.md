@@ -128,7 +128,7 @@ flowchart TD
 | [UI_DESIGN.md](docs/UI_DESIGN.md) | Design system, layout, dan wireframe aplikasi. |
 | [FRONTEND_PROGRESS.md](docs/FRONTEND_PROGRESS.md) | Status implementasi, pengujian, keterbatasan, dan validasi frontend. |
 
-## Catatan Mock/Demo
+## Catatan historis Phase 1 Mock/Demo
 
 Phase 1 belum terhubung ke FastAPI, database, Supabase, LLM, atau API
 eksternal. Upload dataset, analisis, export report, dan persistence masih
@@ -158,13 +158,35 @@ intelligent AI agents.
 Dokumentasi API terpusat tersedia di [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md), dengan panduan integrasi frontend pada [docs/API_INTEGRATION_GUIDE.md](docs/API_INTEGRATION_GUIDE.md).
 ## Hybrid Workflow status
 
-Frontend Hybrid Workflow menyediakan draft workspace dengan AI Workflow dan
-Manual Builder, dataset source dari API, five-category Node Library, 32 typed
-operations, configuration popup, dan AI Assistant dataset context. Manual
-Dataset Source validation pengguna berhasil 9/9. ESLint, TypeScript, dan
-Webpack production build berhasil.
+Hybrid Workflow Enhancement **Completed**. Frontend acceptance criteria **Passed**.
+Phase 3 Readiness **Ready**.
 
-Planner, validator, approval, executor, persistence, memory, dan actual workflow
-execution belum diimplementasikan. Hybrid Workflow Enhancement belum diberi
-full sign-off karena dynamic column selectors dan sequential enforcement masih
-menjadi pekerjaan lanjutan Phase 3.
+Manual browser testing dikonfirmasi langsung oleh pengguna sebanyak **29/29 passed**.
+Dataset Source Integration memiliki evidence sebelumnya **9/9 passed**.
+Automated testing sebelumnya mencatat **20 passed, 0 failed, 0 skipped**,
+terdiri dari Schema Prediction 9/9 dan Configuration Validation 11/11.
+ESLint passed dengan 0 warning, TypeScript passed, dan Webpack production build passed.
+Finalisasi dokumentasi ini menggunakan evidence tersebut tanpa menjalankan pengujian tambahan.
+
+- AI Workflow dan Manual Builder memakai shared workflow draft.
+- Dataset Source memakai API aktual dan meneruskan konteks ke AI Assistant.
+- Node Library expandable memiliki 5 kategori dan 32 workflow operations.
+- Drag-and-drop, node connections, dan dynamic Node Configuration Dialog tersedia.
+- Single-column dan multi-column selectors memakai metadata serta column type filtering.
+- Upstream schema prediction mengikuti edges dan saved parameters.
+- Downstream configuration validation menampilkan Valid, Invalid, Incomplete, dan Pending Validation.
+- Configuration tersimpan dalam draft state selama workspace aktif.
+- Light/dark mode dan responsive workflow canvas telah divalidasi pengguna.
+- Actual workflow execution masih planned.
+
+Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
+acceptance criteria frontend yang telah lulus.
+
+- Backend shared workflow schema dan centralized backend operator registry.
+- AI Workflow Planner dan Backend Workflow Validator.
+- Workflow State & Execution Context dan Sequential Workflow Executor.
+- LangGraph integration, Memory & Persistence.
+- Backend approval enforcement dan actual workflow execution.
+- Runtime validation untuk named analysis results yang schema-nya belum diketahui.
+
+Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.

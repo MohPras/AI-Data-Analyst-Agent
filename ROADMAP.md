@@ -841,21 +841,41 @@ Integration — Completed. Phase 2.11 remains outside the completed scope.
 
 ### Hybrid Workflow Enhancement
 
-- [x] Concept and architecture documentation
-- [x] Typed frontend operator catalog foundation
-- [x] Dataset-to-workflow source node integration
-- [x] AI Workflow and Manual Builder shared workspace
-- [x] Expandable five-category Node Library with 32 frontend operations
-- [x] Node configuration popup and shared draft persistence
-- [x] AI Assistant dataset context
-- [ ] Backend workflow schema and validator
-- [ ] Workflow executor and approval enforcement
+- [x] AI Workflow dan Manual Builder memakai shared workflow draft.
+- [x] Dataset Source memakai API aktual dan meneruskan konteks ke AI Assistant.
+- [x] Node Library expandable memiliki 5 kategori dan 32 workflow operations.
+- [x] Drag-and-drop, node connections, dan dynamic Node Configuration Dialog tersedia.
+- [x] Single-column dan multi-column selectors memakai metadata serta column type filtering.
+- [x] Upstream schema prediction mengikuti edges dan saved parameters.
+- [x] Downstream configuration validation menampilkan Valid, Invalid, Incomplete, dan Pending Validation.
+- [x] Configuration tersimpan dalam draft state selama workspace aktif.
+- [x] Light/dark mode dan responsive workflow canvas telah divalidasi pengguna.
 
-**Status:** Dataset Source Integration was manually validated 9/9. Frontend
-draft/canvas capabilities are implemented, but full Hybrid Workflow
-Enhancement sign-off remains **In Progress** because dynamic column selectors
-and sequential workflow enforcement are not complete. Workflow intelligence
-remains planned for Phase 3; no actual workflow execution is enabled.
+- [x] Frontend acceptance criteria Passed
+- [x] Manual browser testing 29/29 passed
+- [x] Automated testing 20/20 passed
+
+Hybrid Workflow Enhancement **Completed**. Frontend acceptance criteria **Passed**.
+Phase 3 Readiness **Ready**.
+
+Manual browser testing dikonfirmasi langsung oleh pengguna sebanyak **29/29 passed**.
+Dataset Source Integration memiliki evidence sebelumnya **9/9 passed**.
+Automated testing sebelumnya mencatat **20 passed, 0 failed, 0 skipped**,
+terdiri dari Schema Prediction 9/9 dan Configuration Validation 11/11.
+ESLint passed dengan 0 warning, TypeScript passed, dan Webpack production build passed.
+Finalisasi dokumentasi ini menggunakan evidence tersebut tanpa menjalankan pengujian tambahan.
+
+Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
+acceptance criteria frontend yang telah lulus.
+
+- Backend shared workflow schema dan centralized backend operator registry.
+- AI Workflow Planner dan Backend Workflow Validator.
+- Workflow State & Execution Context dan Sequential Workflow Executor.
+- LangGraph integration, Memory & Persistence.
+- Backend approval enforcement dan actual workflow execution.
+- Runtime validation untuk named analysis results yang schema-nya belum diketahui.
+
+Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.
 
 ### 2.11 — Final Foundation Testing & Validation
 
@@ -873,3 +893,38 @@ MacBook pengguna. Dua PNG tests sebelumnya gagal pada environment audit karena
 Chrome/Kaleido tidak dapat berjalan di sana; angka 239 adalah gabungan hasil
 lintas environment, bukan satu test run. Project siap memasuki Phase 3 —
 Workflow Intelligence, Memory & State.
+
+### Phase 3.1 — Hybrid Workflow Architecture & Project Setup
+
+- [x] Review actual services, context, registries, API dan frontend contracts
+- [x] Mapping 32 operations ke 31 tools dan dataset source resolver
+- [x] Proposed module structure, state boundaries, approval dan security decisions
+- [x] LangGraph readiness dan dependencies review
+- [x] Dokumentasi architecture dan acceptance criteria
+
+Status Phase 3.1 Completed. Phase 3 In Progress. Phase 3.2 Shared Workflow Schema
+Ready, belum dimulai. Urutan terbaru mengikuti docs/PHASE_3_ROADMAP.md dan menggantikan
+penamaan 3.1 Agent Memory/State pada roadmap awal. Detail review dan contract gaps
+tersedia pada docs/WORKFLOW_ARCHITECTURE.md. Tidak ada pengujian tambahan pada tahap
+architecture ini.
+
+### Phase 3.2 — Shared Structured Workflow Schema
+
+- [x] Shared Pydantic workflow definition untuk AI dan manual
+- [x] Structural validation, JSON round-trip, references dan presentation separation
+- [x] Focused tests 15 passed, combined non-PNG regression 252 passed
+
+Status: Completed. Phase 3.3 centralized operator registry Ready. Detail kontrak
+tersedia pada docs/WORKFLOW_SCHEMA.md.
+
+### Phase 3.3 — Centralized Operator & Tool Registry
+
+- [x] Registry metadata untuk seluruh 32 workflow operations
+- [x] Mapping 31 existing LangChain tools dan dataset source resolver
+- [x] Parameter schema, defaults, allowed values, mutation dan reference metadata
+- [x] Context-bound tool resolution tanpa global mutable context
+- [x] Unknown operator rejection dan JSON-safe planner catalog
+- [x] Focused registry tests 8 passed
+
+Status: Completed. Registry contract tersedia pada docs/OPERATOR_REGISTRY.md.
+Phase 3.4 Planner & Validator belum dimulai.

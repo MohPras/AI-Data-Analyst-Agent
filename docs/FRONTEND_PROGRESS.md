@@ -8,37 +8,40 @@ tidak diulang. Turbopack/Chrome limitations dicatat sebagai environment
 limitations; workflow canvas dan execution masih demo. Phase 2.11 Completed;
 Phase 3 siap dimulai tetapi belum diimplementasikan.
 
-## Hybrid Workflow Enhancement — Frontend Implementation
+## Hybrid Workflow Enhancement — Completed
 
-- Shared typed workflow draft state digunakan oleh Workflow Workspace.
-- Tab AI Workflow dan Manual Builder mempertahankan draft yang sama.
-- Node Library mendukung search, click-to-add, dan drag operator ke canvas.
+Hybrid Workflow Enhancement **Completed**. Frontend acceptance criteria **Passed**.
+Phase 3 Readiness **Ready**.
 
-### Final audit
+Manual browser testing dikonfirmasi langsung oleh pengguna sebanyak **29/29 passed**.
+Dataset Source Integration memiliki evidence sebelumnya **9/9 passed**.
+Automated testing sebelumnya mencatat **20 passed, 0 failed, 0 skipped**,
+terdiri dari Schema Prediction 9/9 dan Configuration Validation 11/11.
+ESLint passed dengan 0 warning, TypeScript passed, dan Webpack production build passed.
+Finalisasi dokumentasi ini menggunakan evidence tersebut tanpa menjalankan pengujian tambahan.
 
-- Dataset Source Integration manual validation: 9/9 passed berdasarkan
-  konfirmasi pengguna.
-- AI Workflow dan Manual Builder tabs, shared draft state, dataset selector,
-  configuration persistence, dan AI Assistant dataset context tersedia.
-- 32 frontend operations tersedia dalam lima kategori; backend 41 tools tidak
-  diubah.
-- Metadata kolom dari Dataset Source dimuat sebagai dasar dynamic selector.
-- ESLint, TypeScript, dan `next build --webpack` passed.
-- Full sign-off masih pending karena dynamic selector belum dirender pada
-  seluruh parameter dan sequential workflow enforcement belum tersedia;
-  workflow execution tetap demo.
-- React Flow canvas mendukung move, connect sequential nodes, delete, zoom,
-  pan, fit view, dan controls tanpa MiniMap.
-- Single click node membuka compact configuration popup; save/cancel mengelola
-  temporary form state dan configuration status.
-- Dataset dari `?dataset=<stored_filename>` diverifikasi melalui Dataset API dan
-  dibuat sebagai Dataset Source Node tanpa upload ulang.
-- AI Assistant tetap memakai Agent Chat API, dataset context, Markdown, metadata,
-  loading, dan error handling.
-- Validate, approve, run, stop, persistence, dan execution results tetap
-  disabled/planned karena backend workflow validator/executor belum tersedia.
+- AI Workflow dan Manual Builder memakai shared workflow draft.
+- Dataset Source memakai API aktual dan meneruskan konteks ke AI Assistant.
+- Node Library expandable memiliki 5 kategori dan 32 workflow operations.
+- Drag-and-drop, node connections, dan dynamic Node Configuration Dialog tersedia.
+- Single-column dan multi-column selectors memakai metadata serta column type filtering.
+- Upstream schema prediction mengikuti edges dan saved parameters.
+- Downstream configuration validation menampilkan Valid, Invalid, Incomplete, dan Pending Validation.
+- Configuration tersimpan dalam draft state selama workspace aktif.
+- Light/dark mode dan responsive workflow canvas telah divalidasi pengguna.
+- Actual workflow execution masih planned.
 
-Status: **Frontend Prototype / Implemented sebagian; belum divalidasi browser**.
+Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
+acceptance criteria frontend yang telah lulus.
+
+- Backend shared workflow schema dan centralized backend operator registry.
+- AI Workflow Planner dan Backend Workflow Validator.
+- Workflow State & Execution Context dan Sequential Workflow Executor.
+- LangGraph integration, Memory & Persistence.
+- Backend approval enforcement dan actual workflow execution.
+- Runtime validation untuk named analysis results yang schema-nya belum diketahui.
+
+Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.
 
 ## Final Phase 2.10 Validation
 
@@ -54,7 +57,11 @@ Status: **Frontend Prototype / Implemented sebagian; belum divalidasi browser**.
   integration aktual ditunda sampai Workflow Intelligence tersedia.
 - Production security tidak diklaim.
 
-## Status
+## Riwayat redesign Phase 1
+
+Bagian hingga Dataset Backend Integration mencatat implementasi prototipe sebelum
+Hybrid Workflow Enhancement. Status terbaru tercantum pada sign-off di atas.
+
 
 Phase 1 sedang direvisi menjadi **Intelligent AI-Powered Data Analysis & Visual Workflow Platform**. Implementasi frontend redesign menggunakan mock/demo data dan single-user workspace. Backend existing dipertahankan.
 

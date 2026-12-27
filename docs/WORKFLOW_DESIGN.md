@@ -2,7 +2,9 @@
 
 ## MVP
 
-MVP menggunakan AI-generated sequential workflow. Pengguna membuat atau memperbaiki workflow melalui prompt. Node dapat dipindahkan secara visual, tetapi logika, parameter, dan koneksi harus berasal dari workflow tervalidasi. Dataset Detail hanya digunakan untuk management dan exploration; processing user-facing dilakukan melalui workflow intelligence, bukan manual preview UI.
+AI-generated dan Manual Builder menghasilkan shared workflow draft dengan satu
+dataset source dan sequential edges. Backend contract dan approval akan mengatur
+execution. Frontend draft configuration telah tersedia.
 
 ## Node Categories
 
@@ -33,3 +35,10 @@ Schema validation dan execution backend adalah planned work. Frontend saat ini m
 AI-generated workflow dan Manual Builder menggunakan satu shared draft state.
 MVP bersifat sequential dan satu dataset source. Node configuration dirancang
 sebagai dialog compact; tidak ada arbitrary code atau raw JSON execution UI.
+
+## Phase 3.1 decisions
+
+Stable IDs, typed parameters, result aliases, chart references, revision invalidation,
+error propagation dan runtime checks mengikuti [WORKFLOW_ARCHITECTURE.md](WORKFLOW_ARCHITECTURE.md).
+Daftar kategori di atas adalah target awal. Inventory MVP aktual adalah 1 Dataset
+Source, 8 Preprocessing, 10 Analysis, 11 Visualization dan 2 Output operations.

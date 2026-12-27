@@ -1,39 +1,42 @@
 # Hybrid Workflow Testing
 
-Required manual validation: dataset-to-workflow entry point, source node
-reference, AI/Manual tab state preservation, sequential node connections,
-configuration save/cancel, actual dataset selector, chat context, responsive
-canvas, light/dark mode, dan demo boundary labeling.
+## Final sign-off
 
-Backend executor, approval enforcement, and live workflow execution belum diuji
-karena belum tersedia.
+Hybrid Workflow Enhancement **Completed**. Frontend acceptance criteria **Passed**.
+Phase 3 Readiness **Ready**.
 
-Automated validation setelah implementasi: ESLint passed dengan dua warning
-non-blocking, TypeScript passed, dan Webpack production build passed. Browser
-validation belum dilakukan pada sesi ini.
+Manual browser testing dikonfirmasi langsung oleh pengguna sebanyak **29/29 passed**.
+Dataset Source Integration memiliki evidence sebelumnya **9/9 passed**.
+Automated testing sebelumnya mencatat **20 passed, 0 failed, 0 skipped**,
+terdiri dari Schema Prediction 9/9 dan Configuration Validation 11/11.
+ESLint passed dengan 0 warning, TypeScript passed, dan Webpack production build passed.
+Finalisasi dokumentasi ini menggunakan evidence tersebut tanpa menjalankan pengujian tambahan.
 
-Catalog validation: 32 frontend workflow operations terdaftar dengan mapping
-kategori lengkap. Backend 41-tool inventory tetap dipertahankan. Automated
-catalog unit test framework belum tersedia; validasi saat ini dilakukan melalui
-typed catalog dan TypeScript build.
+| Manual browser testing | Hasil |
+|---|---|
+| Workflow Builder | 5/5 passed |
+| Dynamic Column Selector | 5/5 passed |
+| Upstream Schema Awareness | 5/5 passed |
+| Downstream Configuration Validation | 9/9 passed |
+| Regression Testing | 5/5 passed |
+| Total konfirmasi terbaru | 29/29 passed |
 
-## Final audit — 27 Desember 2026
+Dataset Source Integration 9/9 merupakan evidence sebelumnya dan dicatat terpisah dari total 29/29.
 
-- Manual Dataset Source Integration: **9/9 passed** berdasarkan konfirmasi
-  pengguna.
-- ESLint: passed dengan warning non-blocking yang sudah ada.
-- TypeScript: passed.
-- Webpack production build: passed.
-- Browser validation untuk fitur lain tidak diklaim sebagai pengujian baru.
+Automated evidence berasal dari `frontend/tests/workflow-schema.test.mjs` dan
+`frontend/tests/workflow-config-validation.test.mjs`. Klaim browser testing
+bersumber dari konfirmasi pengguna. Build yang tervalidasi menggunakan Webpack.
 
-Metadata kolom dataset kini dimuat saat Dataset Source dipilih, tetapi form
-operator yang ada belum merender seluruh metadata tersebut sebagai dynamic
-dropdown/multi-select. Koneksi canvas juga belum menegakkan sequential workflow
-secara backend. Karena itu sign-off frontend penuh masih ditahan.
+## Batas scope
 
-## Manual checklist tersisa
+Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
+acceptance criteria frontend yang telah lulus.
 
-- Uji selector numeric, datetime, categorical, dan multi-column dengan CSV/XLSX.
-- Ubah source dataset dan pastikan pilihan kolom diperbarui.
-- Uji rename/select/drop/calculated-column dan invalid downstream configuration.
-- Uji AI Assistant context, light/dark mode, responsive canvas, dan save/cancel.
+- Backend shared workflow schema dan centralized backend operator registry.
+- AI Workflow Planner dan Backend Workflow Validator.
+- Workflow State & Execution Context dan Sequential Workflow Executor.
+- LangGraph integration, Memory & Persistence.
+- Backend approval enforcement dan actual workflow execution.
+- Runtime validation untuk named analysis results yang schema-nya belum diketahui.
+
+Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.

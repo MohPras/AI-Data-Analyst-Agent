@@ -1,28 +1,38 @@
 # Hybrid Workflow Design
 
-DataPilot AI menggabungkan Ask Your Data, AI-generated workflow, dan Manual
-Builder dalam satu shared workflow draft. AI Workflow dan Manual Builder tidak
-membuat workflow engine terpisah; keduanya menyiapkan draft yang nantinya akan
-divalidasi dan dieksekusi oleh backend.
+## Frontend Completed
 
-Dataset Source menyimpan stored filename sebagai reference, bukan isi dataset.
-Draft bersifat sequential untuk MVP: satu source, operator berurutan, tanpa
-branching, cycle, atau parallel execution. Original dataset tetap immutable.
+- AI Workflow dan Manual Builder memakai shared workflow draft.
+- Dataset Source memakai API aktual dan meneruskan konteks ke AI Assistant.
+- Node Library expandable memiliki 5 kategori dan 32 workflow operations.
+- Drag-and-drop, node connections, dan dynamic Node Configuration Dialog tersedia.
+- Single-column dan multi-column selectors memakai metadata serta column type filtering.
+- Upstream schema prediction mengikuti edges dan saved parameters.
+- Downstream configuration validation menampilkan Valid, Invalid, Incomplete, dan Pending Validation.
+- Configuration tersimpan dalam draft state selama workspace aktif.
+- Light/dark mode dan responsive workflow canvas telah divalidasi pengguna.
+- Actual workflow execution masih planned.
 
-Frontend dapat menampilkan draft dan configuration dialog, tetapi validation,
-approval, authorization, dan execution backend belum tersedia.
-## Current frontend implementation
+Operator ditampilkan di bawah kategori Dataset Source (1), Preprocessing (8),
+Analysis (10), Visualization (11), dan Output (2). Setiap node mewakili satu operator.
+Dataset Source menyimpan stored filename. Predicted schema mengikuti koneksi,
+terpisah dari posisi visual. Perubahan form berlaku setelah Save dan Cancel
+mempertahankan konfigurasi tersimpan. Parameter yang menjadi invalid tetap disimpan.
+Schema yang belum diketahui ditampilkan sebagai Pending Validation.
 
-Workflow Workspace sekarang memiliki shared draft state, tab AI Workflow dan
-Manual Builder, Node Library dengan click-to-add/drag source, controlled React
-Flow canvas, sequential connection guard, active dataset reference dari query
-parameter/API, AI Assistant context, bounded chat panel, collapsible planned
-results panel, dan compact configuration popup. Save/validate/run tetap
-disabled sampai backend workflow support tersedia.
+Frontend acceptance criteria Passed berdasarkan manual testing 29/29 dan automated
+20/20. Evidence lengkap tersedia pada [HYBRID_WORKFLOW_TESTING.md](HYBRID_WORKFLOW_TESTING.md).
 
-Node Library menggunakan lima category nodes: Dataset Source, Preprocessing,
-Analysis, Visualization, dan Output. Operator dipilih di Node Configuration
-popup; operator tidak ditampilkan sebagai item draggable terpisah.
+## Pengembangan lanjutan
 
-Operator Library sekarang menampilkan operator actual di bawah masing-masing
-category dan menggunakan operator ID dari typed catalog saat node ditambahkan.
+Kemampuan berikut masih direncanakan dalam Phase 3/4 dan berada di luar
+acceptance criteria frontend yang telah lulus.
+
+- Backend shared workflow schema dan centralized backend operator registry.
+- AI Workflow Planner dan Backend Workflow Validator.
+- Workflow State & Execution Context dan Sequential Workflow Executor.
+- LangGraph integration, Memory & Persistence.
+- Backend approval enforcement dan actual workflow execution.
+- Runtime validation untuk named analysis results yang schema-nya belum diketahui.
+
+Phase 3 siap dimulai setelah instruksi pengembangan berikutnya.

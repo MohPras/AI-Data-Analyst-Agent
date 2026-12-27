@@ -22,3 +22,14 @@ and AI Assistant request context.
 
 The catalog is a frontend configuration surface only. It does not authorize
 tool execution, validate workflows on the backend, or mutate datasets.
+
+## Frontend sign-off
+
+Hybrid Workflow Enhancement Completed. Frontend acceptance criteria Passed.
+32 operations tersebar pada 5 kategori. Inventory existing berjumlah 41 backend tools.
+Single/multi-column selectors, column type filtering, upstream schema prediction,
+dan downstream configuration validation telah diselesaikan dalam scope frontend.
+Named result dengan schema belum diketahui memakai Pending Validation sampai
+runtime validation tersedia.
+
+Evidence tercatat pada [HYBRID_WORKFLOW_TESTING.md](HYBRID_WORKFLOW_TESTING.md).
