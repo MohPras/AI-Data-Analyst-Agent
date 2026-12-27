@@ -2,6 +2,8 @@
 
 > **Concept revision:** Product scope diperluas menjadi AI-Powered Data Analysis & Visual Workflow Platform. Functional requirements utama mencakup AI-generated workflow, workflow validation/approval, visual canvas, execution status, interactive dashboard, dan export. Authentication tetap opsional untuk multi-user masa depan.
 
+> **Frontend boundary:** Dataset Detail digunakan untuk dataset management dan exploration. Preprocessing/analysis/visualization API clients tersedia sebagai integration contracts, tetapi manual processing UI ditunda sampai Workflow Planner, Validator, Approval, dan Executor tersedia.
+
 ## 1. Document Information
 
 | Information | Description |
@@ -490,3 +492,8 @@ Pada Phase 1:
 
 Create USER_FLOW.md to define how users interact
 with the DataPilot AI application.
+## Hybrid Workflow Enhancement
+
+Product mendukung conversational Ask Your Data dan draft workflow AI atau
+manual. Keduanya diarahkan ke shared workflow schema; frontend transformation
+tidak mengaktifkan execution atau approval backend.

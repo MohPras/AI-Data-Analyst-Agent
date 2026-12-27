@@ -1,5 +1,17 @@
 # DataPilot AI — Backend Progress
 
+## Phase 2.11 — Foundation Validation
+
+Audit foundation dijalankan dengan virtual environment existing. Regression
+non-PNG menghasilkan 237 passed; `pip check` dan `compileall app` passed.
+FastAPI import, health, OpenAPI, tool registries, dan API contracts tercakup
+oleh suite yang ada. Dua PNG export tests gagal pada environment audit karena
+Chrome/Kaleido menutup proses; historical local validation tetap 2 passed.
+Phase 2.11 Completed setelah local PNG export dijalankan pengguna: 2 passed
+dalam 10.49s. Dua kegagalan PNG sebelumnya pada environment audit tetap
+didokumentasikan sebagai environment limitation, bukan sebagai bug yang telah
+diperbaiki. Phase 2 — Foundation Completed dan siap menjadi dependency Phase 3.
+
 ## 2.6.9 LangChain Preprocessing Tools
 
 Completed:
@@ -257,9 +269,66 @@ Bug fixes: `get_dataset_quality` tool diarahkan ke shared profiling service;
 metadata datetime dan NumPy boolean dinormalisasi agar strict JSON-safe.
 ## 2.9.6 — Data Preprocessing API
 
-Status: **In Progress**. Stateless preprocessing preview endpoint, typed request/
-response schemas, operation allowlist, isolated context per request, bounded
-preview, and dedicated API tests telah ditambahkan. Targeted tests: 5 passed;
-API setup regression: 9 passed; compileall berhasil. Full regression, CSV/XLSX
-end-to-end, and complete acceptance validation belum dijalankan sehingga tahap
-ini belum ditandai Completed.
+Status: **Completed** untuk scope stateless preprocessing preview API. Typed
+request/response schemas, explicit operation/parameter allowlist, isolated
+context per request, bounded preview, and sequential execution telah divalidasi.
+Dedicated E2E CSV/XLSX: 2 passed; API suite: 76 passed; full non-PNG backend
+regression: 186 passed; `pip check` dan `compileall app` berhasil. Persistent
+save tetap deferred sampai workflow executor dan backend-enforced approval
+tersedia.
+## 2.9.7 — Data Analysis API
+
+Status: **Completed**. Endpoint `POST /api/v1/analysis/preview` mendukung 10
+analysis operations existing dengan isolated context, optional preprocessing,
+sequential execution, calculated-column dependency, named result preview,
+explicit parameter allowlist, dan bounded response. Dedicated API tests: 13
+passed; CSV/XLSX E2E: 2 passed; full non-PNG regression: 201 passed. Persistent
+analysis results dan workflow executor tetap deferred.
+## 2.9.8 — Data Visualization API
+
+Status: **Completed** untuk scope stateless visualization preview. Endpoint
+`POST /api/v1/visualization/preview` mendukung 10 chart types, optional
+preprocessing/analysis, named source references, request-scoped chart artifacts,
+Plotly-compatible JSON, dan configuration allowlist. Dedicated API tests: 12
+passed; CSV/XLSX E2E: 2 passed; full non-PNG regression: 215 passed. Persistent
+chart export/download tetap deferred.
+## 2.9.9 — File Download API
+
+Status: **Completed** untuk secure original dataset download. Endpoint
+`GET /api/v1/downloads/datasets/{filename}` mendukung CSV/XLSX, binary equality,
+safe attachment headers, path/symlink/storage-boundary validation, dan tidak
+membuat file baru. Dedicated API tests: 5 passed; CSV/XLSX E2E: 2 passed; full
+non-PNG regression: 222 passed. Processed, analysis, chart, report, dan workflow
+artifact downloads tetap deferred.
+## 2.9.10 — Agent Chat API
+
+Status: **Completed**. Endpoint
+`POST /api/v1/agent/chat` telah terintegrasi dengan existing LangChain agent
+secara lazy, typed request/response, optional validated dataset context, safe
+tool metadata, dan stateless request handling. Automated offline tests: 5
+passed; full non-PNG regression: 227 passed; failed: 0; skipped: 0. Lima
+skenario manual Live Gemini melalui Swagger UI telah dikonfirmasi Passed oleh
+pengguna: General Chat, Statistical Tool Calling, Dataset Discovery, Dataset
+Quality, dan Dataset Context. Conversation memory, streaming, workflow
+planner/executor, persistence, dan production security tetap menjadi limitation.
+## 2.9.11 — API Error Handling
+
+Status: **Completed**. Centralized handlers, standard error envelope dengan
+stable code dan request ID, validation sanitization, safe unexpected errors,
+provider error redaction, dan compatibility `detail` field telah diterapkan.
+Dedicated error tests: 6 passed; full non-PNG regression: 233 passed; `pip
+check` dan `compileall app` berhasil. PNG/live Gemini tidak diulang.
+## 2.9.12 — API Documentation
+
+Status: **Completed**. Centralized API index, endpoint inventory berbasis
+OpenAPI aktual, frontend integration guide, capability matrix, examples, dan
+cross-document links telah ditambahkan. Documentation phase tidak mengubah
+business logic, frontend source, dependency, atau API success contracts.
+## 2.9.13 — Final API Testing & Validation
+
+Status: **Completed**. OpenAPI inventory, API contracts, dataset/preprocessing/
+analysis/visualization/download/agent/error handling, dedicated CSV/XLSX final
+E2E, request isolation, dan original dataset protection telah divalidasi.
+Dedicated final tests: 4 passed; full non-PNG regression: 237 passed; `pip
+check` dan `compileall app` berhasil. PNG dan live Gemini memakai historical
+evidence dan tidak diulang.

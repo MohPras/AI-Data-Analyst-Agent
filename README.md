@@ -27,9 +27,9 @@ AI Workflow Canvas, node inspector, AI assistant panel, execution logs,
 dataset management, AI-generated dashboard, reports, execution history,
 dan settings.
 
-Phase 2 — Foundation saat ini berstatus **In Progress**. Implementasi
-backend, database, dan AI Agent belum dimulai
-sebagai bagian dari perubahan ini.
+Phase 2 — Foundation (2.1–2.11) telah Completed. Regression non-PNG mencapai
+237 passed dan local PNG export 2 passed pada environment pengguna. Phase 3 —
+Workflow Intelligence, Memory & State siap dimulai, tetapi belum diimplementasikan.
 
 Pengguna dapat mengunggah dataset dalam format CSV atau Excel,
 kemudian memberikan instruksi kepada AI Agent untuk melakukan
@@ -153,3 +153,18 @@ merepresentasikan hasil analisis data aktual.
 
 Transforming raw data into meaningful insights through
 intelligent AI agents.
+## Backend API
+
+Dokumentasi API terpusat tersedia di [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md), dengan panduan integrasi frontend pada [docs/API_INTEGRATION_GUIDE.md](docs/API_INTEGRATION_GUIDE.md).
+## Hybrid Workflow status
+
+Frontend Hybrid Workflow menyediakan draft workspace dengan AI Workflow dan
+Manual Builder, dataset source dari API, five-category Node Library, 32 typed
+operations, configuration popup, dan AI Assistant dataset context. Manual
+Dataset Source validation pengguna berhasil 9/9. ESLint, TypeScript, dan
+Webpack production build berhasil.
+
+Planner, validator, approval, executor, persistence, memory, dan actual workflow
+execution belum diimplementasikan. Hybrid Workflow Enhancement belum diberi
+full sign-off karena dynamic column selectors dan sequential enforcement masih
+menjadi pekerjaan lanjutan Phase 3.

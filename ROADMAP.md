@@ -10,7 +10,7 @@ Roadmap ini menjadi panduan pengembangan DataPilot AI secara bertahap, menggunak
 |---|---|---|
 | 0 | Project Planning & Design | Dalam proses |
 | 1 | Frontend Development & Workflow Redesign | In Progress (Mock/Demo) |
-| 2 | Foundation | In Progress |
+| 2 | Foundation | Completed |
 | 3 | Memory & State | Belum dimulai |
 | 4 | Advanced Interaction | Belum dimulai |
 | 5 | Agent Control | Belum dimulai |
@@ -159,7 +159,7 @@ flowchart TD
 
 **Tujuan:** Membangun backend dan AI Agent pertama yang mampu mengolah dataset melalui tools.
 
-**Status:** In Progress — perencanaan dan persiapan menuju implementasi backend. Belum ada implementasi Phase 2 yang dilakukan dalam sesi finalisasi Phase 1 ini.
+**Status:** Completed setelah final Foundation Testing & Validation Phase 2.11.
 
 ### 2.1 Backend Setup
 - [ ] Membuat Python virtual environment
@@ -593,10 +593,11 @@ berhasil. Phase 2.9.6 belum dimulai.
 - [x] Sequential operation allowlist using existing preprocessing services
 - [x] Isolated `PreprocessingContext` per request
 - [x] Bounded preview and operation-count validation
-- [ ] Full CSV/XLSX end-to-end and regression validation
+- [x] Dedicated CSV/XLSX upload-to-preview end-to-end validation
 
-**Status 2.9.6:** In Progress. Preview API and targeted tests are implemented;
-completion awaits the full acceptance and regression test suite. Persistent
+**Status 2.9.6:** Completed for stateless preprocessing preview API. Preview API,
+parameter hardening, dedicated CSV/XLSX E2E, and full non-PNG regression are
+passing. Persistent
 processed-dataset save remains deferred until backend-enforced workflow approval
 is available.
 - [ ] Database optimization
@@ -696,3 +697,179 @@ Phase 2 belum dilakukan dalam sesi finalisasi ini.
 - [Functional Requirements](docs/REQUIREMENTS.md)
 - [User Flow](docs/USER_FLOW.md)
 - [UI/UX Design](docs/UI_DESIGN.md)
+### 2.9.7 Data Analysis API
+
+- [x] Analysis preview endpoint
+- [x] Typed request/response schemas
+- [x] Ten existing analysis operations
+- [x] Optional sequential preprocessing
+- [x] Calculated-column dependencies
+- [x] Named request-scoped results
+- [x] CSV/XLSX E2E validation
+- [x] Regression testing and documentation
+
+**Status 2.9.7:** Completed. Analysis preview is stateless and uses existing
+analysis services. Persistent results, workflow executor, approval enforcement,
+and visualization integration remain deferred.
+### 2.9.8 Data Visualization API
+
+- [x] Stateless visualization preview endpoint
+- [x] Ten chart types
+- [x] Optional preprocessing and analysis integration
+- [x] Named source references
+- [x] Request-scoped chart artifact registry
+- [x] Chart configuration allowlist
+- [x] CSV/XLSX E2E validation
+- [x] Regression testing and documentation
+
+**Status 2.9.8:** Completed for stateless visualization preview API. Persistent
+export/download, workflow executor, and approval enforcement remain deferred.
+### 2.9.9 File Download API
+
+- [x] Secure original dataset download endpoint
+- [x] CSV and XLSX binary response
+- [x] MIME type and attachment headers
+- [x] Path traversal and symlink protection
+- [x] CSV/XLSX E2E validation
+- [x] Regression testing and documentation
+- [ ] Processed/analysis/chart/report/workflow artifact downloads
+
+**Status 2.9.9:** Completed for original dataset download. Future artifact
+downloads require trusted artifact registry, workflow approval, and authorization
+scope.
+### 2.9.10 Agent Chat API
+
+- [x] Lazy existing agent integration
+- [x] Typed chat request/response
+- [x] Dataset context validation
+- [x] Safe bounded tool metadata
+- [x] Offline deterministic API tests
+- [x] Regression testing and documentation
+- [x] Live Gemini smoke validation (manual Swagger UI)
+
+**Status 2.9.10:** Completed. Automated offline tests and full regression passed;
+manual Live Gemini Validation melalui Swagger UI juga telah dikonfirmasi Passed
+untuk General Chat, Statistical Tool Calling, Dataset Discovery, Dataset Quality,
+dan Dataset Context. Conversation memory, streaming, workflow planner/executor,
+persistence, dan production security masih deferred.
+### 2.9.11 API Error Handling
+
+- [x] Centralized exception handlers
+- [x] Standard error response and stable codes
+- [x] Request ID header and body correlation
+- [x] Validation and secret/path sanitization
+- [x] Agent provider error handling
+- [x] Offline error tests and full regression
+- [x] Documentation
+
+**Status 2.9.11:** Completed. Successful API contracts and binary downloads
+remain compatible; production-grade observability and security hardening remain
+future work.
+### 2.9.12 API Documentation
+
+- [x] Centralized API documentation
+- [x] Actual OpenAPI endpoint inventory
+- [x] Error and request ID contract documentation
+- [x] Usage examples and sequential API flow
+- [x] Frontend integration guide
+- [x] Capability matrix
+- [x] Documentation validation and regression
+
+**Status 2.9.12:** Completed. API documentation reflects current implementation;
+deferred workflow, persistence, authorization, and production-security features
+are explicitly marked.
+### 2.9.13 Final API Testing & Validation
+
+- [x] OpenAPI endpoint and contract validation
+- [x] Dataset/preprocessing/analysis/visualization/download validation
+- [x] Agent offline tool validation
+- [x] Centralized error and request ID validation
+- [x] CSV/XLSX final E2E validation
+- [x] Security and integrity audit
+- [x] Full regression and documentation
+
+**Status 2.9.13:** Completed. **Phase 2.9 — API Development:** Completed.
+Phase 2.10 frontend/backend integration remains the next phase; workflow
+execution, persistence, authorization, and production security remain deferred.
+### 2.10 — Frontend & Backend Integration: AI Assistant
+
+- [x] Centralized frontend Agent API client
+- [x] Typed Agent Chat contracts
+- [x] Real Assistant request flow
+- [x] Dataset context integration
+- [x] Tool metadata rendering
+- [x] Loading, validation, and safe error handling
+- [x] Workflow demo separation
+- [x] Manual browser/live frontend validation (production mode, 21/21)
+
+**Status:** Completed. Backend Agent Chat integration and frontend production
+validation are available; conversation remains stateless.
+### 2.10 — File Download Integration
+
+- [x] Dataset List download integration
+- [x] Dataset Detail download integration
+- [x] Binary Blob handling and Content-Disposition filename
+- [x] Loading and duplicate request prevention
+- [x] Safe error and Request ID handling
+- [x] Manual browser validation (tercakup dalam validasi production 21/21)
+
+**Status:** Completed dalam scope original dataset download. Processed dataset
+dan artifact downloads remain outside current scope.
+### 2.10.9–2.10.11 — Data Processing API Integration
+
+- [x] Typed preprocessing preview client
+- [x] Typed analysis preview client
+- [x] Typed visualization preview client
+- [x] Processing API clients and TypeScript contracts
+- [x] Manual Dataset Detail Processing Preview UI removed to align with AI-generated workflow concept
+- [x] Stateless request context and safe error handling
+- [x] Manual browser validation (production mode, 21/21)
+
+**Status:** API clients implemented; user-facing processing integration deferred
+until workflow intelligence is available. Phase 2.10 remains in progress;
+workflow execution and persistence are not implemented.
+### 2.10.12–2.10.15 — Final Frontend & Backend Integration
+
+- [x] Integration audit and API contract review
+- [x] Loading/error/empty state review
+- [x] Font strategy and Webpack production build
+- [x] Final documentation and manual validation checklist
+- [x] Latest browser manual validation (production mode, 21/21)
+
+**Status:** 2.10.12–2.10.15 Completed. Phase 2.10 — Frontend & Backend
+Integration — Completed. Phase 2.11 remains outside the completed scope.
+
+### Hybrid Workflow Enhancement
+
+- [x] Concept and architecture documentation
+- [x] Typed frontend operator catalog foundation
+- [x] Dataset-to-workflow source node integration
+- [x] AI Workflow and Manual Builder shared workspace
+- [x] Expandable five-category Node Library with 32 frontend operations
+- [x] Node configuration popup and shared draft persistence
+- [x] AI Assistant dataset context
+- [ ] Backend workflow schema and validator
+- [ ] Workflow executor and approval enforcement
+
+**Status:** Dataset Source Integration was manually validated 9/9. Frontend
+draft/canvas capabilities are implemented, but full Hybrid Workflow
+Enhancement sign-off remains **In Progress** because dynamic column selectors
+and sequential workflow enforcement are not complete. Workflow intelligence
+remains planned for Phase 3; no actual workflow execution is enabled.
+
+### 2.11 — Final Foundation Testing & Validation
+
+- [x] 2.11.1 Foundation Architecture Review
+- [x] 2.11.2 LLM & Agent Validation
+- [x] 2.11.3 Data Services Validation
+- [x] 2.11.4 API & Frontend Validation
+- [x] 2.11.5 Security & Data Integrity Review
+- [x] 2.11.6 Full Regression Testing
+- [x] 2.11.7 Documentation & Foundation Sign-off
+
+**Status:** Completed. Phase 2 — Foundation is Completed. Regression non-PNG
+berhasil 237 passed dan local PNG export berhasil 2 passed pada environment
+MacBook pengguna. Dua PNG tests sebelumnya gagal pada environment audit karena
+Chrome/Kaleido tidak dapat berjalan di sana; angka 239 adalah gabungan hasil
+lintas environment, bukan satu test run. Project siap memasuki Phase 3 —
+Workflow Intelligence, Memory & State.

@@ -18,6 +18,19 @@ router = APIRouter(prefix="/preprocessing", tags=["Preprocessing"])
 def _safe_parameters(operation: PreprocessingOperation) -> dict[str, Any]:
     params = dict(operation.parameters)
     name = operation.operation
+    allowed: dict[str, set[str]] = {
+        "handle_missing_values": {"columns", "strategy", "fill_value"},
+        "remove_duplicates": {"columns", "keep"},
+        "convert_data_type": {"column", "target_type", "errors", "date_format"},
+        "rename_columns": {"mapping"},
+        "select_columns": {"columns"},
+        "drop_columns": {"columns"},
+        "filter_dataset": {"column", "operator", "value"},
+        "sort_dataset": {"columns", "ascending", "na_position"},
+    }
+    unexpected = sorted(set(params) - allowed[name])
+    if unexpected:
+        raise ValueError(f"Parameter tidak dikenal: {', '.join(unexpected)}.")
     required: dict[str, tuple[str, ...]] = {
         "handle_missing_values": ("columns", "strategy"),
         "remove_duplicates": (),
@@ -31,6 +44,22 @@ def _safe_parameters(operation: PreprocessingOperation) -> dict[str, Any]:
     missing = [key for key in required[name] if key not in params]
     if missing:
         raise ValueError(f"Parameter operasi tidak lengkap: {', '.join(missing)}.")
+    list_parameters = {"columns"}
+    for key in list_parameters & set(params):
+        if not isinstance(params[key], list) or not all(isinstance(item, str) for item in params[key]):
+            raise ValueError(f"Parameter '{key}' harus berupa daftar nama kolom.")
+    if name == "rename_columns" and (
+        not isinstance(params["mapping"], dict)
+        or not all(isinstance(key, str) and isinstance(value, str) for key, value in params["mapping"].items())
+    ):
+        raise ValueError("Parameter 'mapping' harus berupa object string ke string.")
+    if name in {"handle_missing_values", "filter_dataset", "sort_dataset"}:
+        if name == "handle_missing_values" and not isinstance(params["strategy"], str):
+            raise ValueError("Parameter 'strategy' tidak valid.")
+        if name == "filter_dataset" and not isinstance(params["operator"], str):
+            raise ValueError("Parameter 'operator' tidak valid.")
+        if name == "sort_dataset" and "ascending" in params and not isinstance(params["ascending"], (bool, list)):
+            raise ValueError("Parameter 'ascending' tidak valid.")
     return params
 
 

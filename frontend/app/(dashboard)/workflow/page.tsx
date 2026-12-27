@@ -1,2 +1,5 @@
-import { WorkflowWorkspace } from "@/components/workflow/workflow-workspace";
-export default function WorkflowPage() { return <WorkflowWorkspace />; }
+import { redirect } from "next/navigation";
+
+export default function WorkflowPage() {
+  redirect("/workflow-editor");
+}

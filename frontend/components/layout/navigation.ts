@@ -10,7 +10,7 @@ import {
 
 export const navigationItems = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { label: "AI Workflow", href: "/workflow", icon: Bot },
+  { label: "AI Workflow", href: "/workflow-editor", icon: Bot },
   { label: "Datasets", href: "/datasets", icon: Database },
   { label: "Dashboards", href: "/dashboards", icon: BarChart3 },
   { label: "Reports", href: "/reports", icon: FileText },

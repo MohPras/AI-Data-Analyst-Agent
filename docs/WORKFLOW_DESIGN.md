@@ -2,7 +2,7 @@
 
 ## MVP
 
-MVP menggunakan AI-generated sequential workflow. Pengguna membuat atau memperbaiki workflow melalui prompt. Node dapat dipindahkan secara visual, tetapi logika, parameter, dan koneksi harus berasal dari workflow tervalidasi.
+MVP menggunakan AI-generated sequential workflow. Pengguna membuat atau memperbaiki workflow melalui prompt. Node dapat dipindahkan secara visual, tetapi logika, parameter, dan koneksi harus berasal dari workflow tervalidasi. Dataset Detail hanya digunakan untuk management dan exploration; processing user-facing dilakukan melalui workflow intelligence, bukan manual preview UI.
 
 ## Node Categories
 
@@ -28,3 +28,8 @@ MVP menggunakan AI-generated sequential workflow. Pengguna membuat atau memperba
 ```
 
 Schema validation dan execution backend adalah planned work. Frontend saat ini menggunakan mock workflow yang ditandai demo.
+## Hybrid Workflow Enhancement
+
+AI-generated workflow dan Manual Builder menggunakan satu shared draft state.
+MVP bersifat sequential dan satu dataset source. Node configuration dirancang
+sebagai dialog compact; tidak ada arbitrary code atau raw JSON execution UI.

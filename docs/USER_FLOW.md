@@ -2,6 +2,8 @@
 
 > **Concept revision:** Flow aktif adalah upload/select dataset -> profiling -> prompt -> AI workflow planning -> validation -> visual canvas -> approval -> execution -> dashboard, insight, report, dan export. Flow authentication dan halaman chat terpisah adalah legacy reference.
 
+> **Implementation boundary:** Dataset exploration selesai pada Dataset Detail. User-facing preprocessing, analysis, dan visualization dijalankan melalui AI-generated workflow setelah planner/validator/executor tersedia; API preview clients tidak diekspos sebagai manual processing UI.
+
 ## 1. Document Information
 
 | Information | Description |
@@ -782,3 +784,9 @@ dan tidak boleh dianggap sebagai hasil analisis aktual.
 Create UI_DESIGN.md to define the design system,
 application layout, page wireframes, and UI components
 based on the approved user flow.
+## Hybrid Workflow Flow
+
+Pengguna dapat bertanya melalui AI Assistant, membuat draft melalui AI Workflow,
+atau menyusun draft melalui Manual Builder. Dataset Source menggunakan stored
+filename yang sudah tersedia. Draft dapat ditinjau dan diedit, sedangkan
+validation, approval, dan execution tetap planned.

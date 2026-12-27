@@ -77,3 +77,31 @@ def test_preview_enforces_operation_and_preview_limits():
     too_many_rows = client.post("/api/v1/preprocessing/preview", json={"filename": "sales.csv", "preview_rows": 21, "operations": [{"operation": "remove_duplicates", "parameters": {}}]})
     assert too_many.status_code == 422
     assert too_many_rows.status_code == 422
+
+
+def test_preview_rejects_unexpected_parameters():
+    response = client.post(
+        "/api/v1/preprocessing/preview",
+        json={
+            "filename": "sales.csv",
+            "operations": [{"operation": "remove_duplicates", "parameters": {"arbitrary": "value"}}],
+        },
+    )
+    assert response.status_code == 400
+    assert "filesystem" not in response.text.lower()
+
+
+def test_preview_supports_empty_result_without_persistent_output():
+    response = client.post(
+        "/api/v1/preprocessing/preview",
+        json={
+            "filename": "sales.csv",
+            "operations": [{"operation": "filter_dataset", "parameters": {"column": "quantity", "operator": "gt", "value": 10**9}}],
+            "preview_rows": 1,
+        },
+    )
+    assert response.status_code == 200
+    data = response.json()["data"]
+    assert data["rows_after"] == 0
+    assert data["records"] == []
+    assert data["preview_rows"] == 0

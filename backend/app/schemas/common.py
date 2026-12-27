@@ -23,6 +23,7 @@ class ErrorResponse(BaseModel):
     message: str
     code: str
     details: list[ErrorDetail] = Field(default_factory=list)
+    request_id: str | None = None
 
 
 class PaginationParams(BaseModel):
