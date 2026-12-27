@@ -208,6 +208,20 @@ runtime validation diperlukan sebelum actual execution dibuka.
 Evidence frontend sebelumnya 29/29 manual dan 20/20 automated tetap historical.
 Tidak ada test run baru dalam finalisasi architecture ini.
 
+## Phase 3.4 planner
+
+`app/workflows/planner.py` mengambil bounded dataset profile, meminta typed
+structured output, lalu mengonversinya ke canonical `WorkflowDefinition`.
+Planner hanya menghasilkan plan dan tidak menjalankan tools. Detail safety
+boundaries dan manual testing tersedia di [WORKFLOW_PLANNER.md](WORKFLOW_PLANNER.md).
+Refinement menambahkan sequential topology guards, structured calculated
+operands, upstream column propagation, dan canonical result/artifact references.
+
+Phase 3.4 final sign-off: MVP planner tervalidasi melalui final user Live Gemini
+architectural retest 1 PASS/0 FAIL. Ini tidak berarti seluruh historical live
+scenarios dijalankan ulang. Workflow Validator, approval, executor, persistence,
+dan runtime validation tetap berada di Phase 3.5 atau tahap berikutnya.
+
 ## Phase 3.2 shared contract
 
 Pydantic WorkflowDefinition memisahkan semantic nodes/edges, dataset dan typed

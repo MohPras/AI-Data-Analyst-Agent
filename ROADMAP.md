@@ -917,6 +917,23 @@ architecture ini.
 Status: Completed. Phase 3.3 centralized operator registry Ready. Detail kontrak
 tersedia pada docs/WORKFLOW_SCHEMA.md.
 
+### Phase 3.4 — AI Workflow Planner
+
+- [x] Typed planner draft dan canonical WorkflowDefinition conversion
+- [x] Bounded dataset profiling context dan operator catalog integration
+- [x] Structured output, bounded retry, clarification dan failure states
+- [x] Unknown operator dan safety boundary checks
+- [x] Focused planner tests dan manual Gemini test script
+
+Status: Completed untuk plan generation dan refinement otomatis. Initial live
+evidence 3 passed/5 partial; live Gemini retesting masih pending. Validation,
+approval, execution, persistence, dan runtime result validation belum dimulai.
+
+Final sign-off berdasarkan evidence pengguna: Phase 3.4 MVP Completed. Final
+architectural improvement retest 1 PASS/0 FAIL, dengan historical Live Gemini V3
+7 PASS/1 FAIL dan targeted regression 2 PASS/1 FAIL tetap dicatat terpisah.
+Phase 3.5 Workflow Validator — Next.
+
 ### Phase 3.3 — Centralized Operator & Tool Registry
 
 - [x] Registry metadata untuk seluruh 32 workflow operations

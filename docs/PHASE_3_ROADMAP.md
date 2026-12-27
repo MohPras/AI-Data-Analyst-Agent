@@ -51,6 +51,19 @@ Detail kontrak: [OPERATOR_REGISTRY.md](OPERATOR_REGISTRY.md).
 
 Phase 3.4 — Workflow Planner & Validator siap dikerjakan pada instruksi berikutnya.
 
+### Phase 3.4 — AI Workflow Planner — Completed
+
+Planner typed menghasilkan canonical `WorkflowDefinition` dari structured LLM
+output dengan dataset context bounded dan operator catalog terpusat. Planner
+tidak menjalankan tools; semantic validation dan execution tetap milestone
+berikutnya. Initial live evidence 3 passed/5 partial; retesting pending. Detail:
+[WORKFLOW_PLANNER.md](WORKFLOW_PLANNER.md).
+
+Final status: Completed untuk MVP. Evidence final architectural retest pengguna
+1 PASS/0 FAIL; historical V3 7 PASS/1 FAIL dan targeted regression 2 PASS/1 FAIL
+tetap dipertahankan sebagai evidence terpisah. Phase 3.5 Workflow Validator is
+Next.
+
 ## Dependensi implementasi
 
 Schema → centralized registry → planner/validator → execution context → executor.
