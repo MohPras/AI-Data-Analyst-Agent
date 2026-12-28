@@ -1,6 +1,6 @@
 # Phase 3.11 — Workflow Regeneration
 
-Status: **MVP implementation completed; local Live Gemini verification pending**.
+Status: **Completed and Live Verified (MVP)**.
 Regeneration creates a new canonical proposal from an explicit base workflow,
 user instruction, and optional bounded feedback. It does not execute workflow
 operators and does not call the Phase 3.7 executor.
@@ -92,10 +92,10 @@ concurrent sessions. It does not claim distributed concurrency protection.
 Automated, offline validation in the current implementation session:
 
 - Focused regeneration + LangGraph tests: **28 passed**.
-- Full backend non-PNG regression: **452 passed, 0 failed, 0 skipped**.
+- Full backend non-PNG regression: **561 passed, 0 failed, 0 skipped**.
 - `pip check`: passed; no broken requirements.
 - `compileall app`: passed.
-- Live harness syntax compilation: passed; **Live Gemini was not run**.
+- Live harness syntax compilation: passed; full Live Gemini verification passed **15/15**.
 - `git diff --check`: passed.
 - Dataset storage SHA-256 snapshot: **41 files unchanged** across regression.
 
@@ -128,13 +128,24 @@ pytest collection and was not run during implementation.
 | 3.11.5 Candidate generation | Completed (MVP) | Reuses existing bounded `WorkflowPlanner`. |
 | 3.11.6 Candidate validation | Completed (MVP) | Central `validate_workflow`; fresh validation binding and proposal state. |
 | 3.11.7 LangGraph routing | Completed (MVP) | Dedicated intent and compatibility routing through one regeneration node. |
-| 3.11.8 Automated regression | Completed (offline) | 28 focused; 452 full non-PNG; dataset storage unchanged. |
-| 3.11.9 Documentation & sign-off | Completed for implementation; live verification pending | Harness is ready; user-run live evidence is outstanding. |
+| 3.11.8 Automated regression | Completed & Live Verified | 561 full non-PNG; 15/15 Live Gemini; dataset storage unchanged. |
+| 3.11.9 Documentation & sign-off | Completed & Live Verified | Final targeted and full live evidence is recorded above. |
+
+## Final sign-off evidence
+
+Final local verification completed:
+
+- Targeted live testing: **6/6 passed**.
+- Dynamic chart identity regression: **1/1 passed**.
+- Full Live Gemini regeneration: **15/15 passed, 0 failed**.
+- Final backend offline non-PNG regression: **561/561 passed in 30.94 seconds**.
+- PNG export local tests were excluded from the final offline regression.
+- No workflow executor or workflow operator was invoked by the live harness.
 
 ## Remaining limitations
 
-- Live Gemini semantic regeneration has not yet been verified; the harness must
-  be run locally before claiming live verification.
+- Gemini responses remain nondeterministic; passing these scenarios does not
+  guarantee every future generation will succeed.
 - No persistent authoritative revision store exists, so stale/concurrent
   cross-request updates cannot be detected reliably.
 - LLM may omit unaffected operations or misunderstand a change despite bounded
@@ -147,5 +158,4 @@ pytest collection and was not run during implementation.
   this loads the dataset into isolated memory but invokes no workflow operator.
 - Production security and runtime success are not claimed.
 
-Phase 3.12 Evaluation & Tracing remains the next roadmap milestone after the
-Phase 3.11 implementation/live-verification sign-off process.
+Phase 3.12 Evaluation & Tracing is the next roadmap milestone.

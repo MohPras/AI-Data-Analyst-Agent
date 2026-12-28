@@ -4,8 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.schemas.workflow import DatasetReference, NamedResultReference, WorkflowDefinition, WorkflowMetadata, WorkflowNode
+from app.schemas.workflow import DatasetReference, NamedResultReference, WorkflowDefinition, WorkflowEdge, WorkflowMetadata, WorkflowNode
 from app.workflows.regeneration import RegenerationStatus
+from app.workflows.regeneration import _derive_full_regeneration_contract
+from app.workflows.preservation import check_workflow_preservation
+from app.workflows.regeneration import WorkflowChangeOperation, WorkflowChangeKind, WorkflowPreservationConstraints, WorkflowChangeContract
 from tests.workflows.regeneration_semantics import (
     SemanticAssertionError,
     assert_candidate_and_advance,
@@ -222,3 +225,113 @@ def test_live_capability_fixtures_are_independent_and_meet_preconditions():
         assert any(node.operator_id == "create_bar_chart" and node.parameters.get("source_reference") for node in fixture.nodes)
         assert any(node.operator_id == "create_line_chart" for node in fixture.nodes)
     assert len({grouped_feedback.workflow_id, grouped_validation.workflow_id, grouped_donut.workflow_id}) == 3
+
+
+def test_named_result_harness_resolves_generated_chart_id_by_role():
+    from tests.workflows.live_test_workflow_regeneration import _direct_bar_fixture, _named_result_consumer_check
+    from app.workflows.execution_context import initialize_execution_context
+    from app.workflows.validator import validate_workflow
+
+    source = _direct_bar_fixture()
+    generated_bar = WorkflowNode.model_validate({
+        **source.nodes[1].model_dump(mode="python"),
+        "id": "node_bar_chart_product_quantity",
+        "chart_name": "chart_product_quantity",
+        "chart_reference": {
+            "producer_node_id": "node_bar_chart_product_quantity",
+            "chart_id": "chart_product_quantity",
+        },
+    })
+    base = WorkflowDefinition.model_validate({**source.model_dump(mode="python"),
+        "nodes": [
+            source.nodes[0],
+            generated_bar,
+        ],
+        "edges": [WorkflowEdge(source="load", target="node_bar_chart_product_quantity")],
+    })
+    group = WorkflowNode(id="node_group_quantity", operator_id="group_by_analysis", parameters={
+        "group_columns": ["product"], "aggregations": [{"column": "quantity", "operation": "sum"}],
+    }, result_name="quantity_result", result_reference={"name": "quantity_result", "producer_node_id": "node_group_quantity"})
+    chart = WorkflowNode(id="node_bar_grouped_quantity", operator_id="create_bar_chart", parameters={
+        "x_column": "product", "y_column": "quantity_sum", "source_reference": "quantity_result",
+    }, chart_name="chart_grouped_quantity", chart_reference={"producer_node_id": "node_bar_grouped_quantity", "chart_id": "chart_grouped_quantity"})
+    candidate_nodes = [*base.nodes, group, chart]
+    candidate = WorkflowDefinition.model_validate({**base.model_dump(mode="python"),
+        "revision": base.revision + 1,
+        "nodes": candidate_nodes,
+        "edges": [WorkflowEdge(source=left.id, target=right.id) for left, right in zip(candidate_nodes, candidate_nodes[1:])],
+    })
+    validation = validate_workflow(candidate)
+    assert validation.is_valid, [issue.message for issue in validation.errors]
+    execution_context = initialize_execution_context(candidate, validation)
+    result = SimpleNamespace(
+        status=RegenerationStatus.REGENERATED,
+        workflow=candidate,
+        validation=validation,
+        execution_state=execution_context.state,
+        message="fixture proposal",
+    )
+    _named_result_consumer_check(base, result)
+
+
+def test_scope_resolution_targets_grouped_bar_and_dependency_only():
+    base = _grouped_workflow()
+    contract = _derive_full_regeneration_contract(
+        base,
+        "Change only the existing grouped bar chart consuming the current Group By result: "
+        "replace SUM(quantity) with SUM(price), keep product grouping and SUM, and update its title.",
+    )
+    preservation = contract.preservation
+    assert set(preservation.modifiable_node_ids) == {"bar", "group"}
+    assert set(preservation.preserve_node_ids) == {"load", "line"}
+    assert preservation.preserve_chart_ids == ["bar_artifact", "line_artifact"]
+    assert preservation.preserve_named_result_names == ["group_result"]
+
+
+def test_scope_resolution_does_not_authorize_unrelated_chart_or_shared_values():
+    base = _grouped_workflow()
+    contract = _derive_full_regeneration_contract(base, "Change the grouped bar chart to use price.")
+    assert set(contract.preservation.modifiable_node_ids) == {"bar", "group"}
+    assert "line" not in contract.preservation.modifiable_node_ids
+
+
+def test_authorized_chart_and_producer_configuration_changes_pass_preservation():
+    base = _grouped_workflow()
+    contract = _derive_full_regeneration_contract(base, "Change the existing grouped bar chart to use price.")
+    group = base.nodes[1].model_copy(update={
+        "parameters": {"group_columns": ["product"], "aggregations": [{"column": "price", "operation": "sum"}]}
+    })
+    bar = base.nodes[2].model_copy(update={
+        "parameters": {"x_column": "product", "y_column": "price_sum", "source_reference": "group_result", "title": "Price by product"}
+    })
+    candidate = base.model_copy(update={"revision": base.revision + 1, "nodes": [base.nodes[0], group, bar, base.nodes[3]]})
+    result = check_workflow_preservation(base, contract, candidate)
+    assert result.is_valid, [issue.message for issue in result.errors]
+
+
+def test_authorized_modification_cannot_be_a_semantic_noop():
+    base = _grouped_workflow()
+    contract = _derive_full_regeneration_contract(base, "Change the existing grouped bar chart to use price.")
+    result = check_workflow_preservation(base, contract, base.model_copy(update={"revision": base.revision + 1}))
+    assert "REGEN.REQUIRED_MODIFICATION_MISSING" in {issue.code for issue in result.errors}
+
+
+def test_unchanged_in_add_instruction_does_not_authorize_existing_nodes():
+    base = _grouped_workflow()
+    contract = _derive_full_regeneration_contract(
+        base,
+        "Add a donut chart for quantity by product, keeping all existing charts unchanged.",
+    )
+    assert contract.operations[0].kind == WorkflowChangeKind.REGENERATE
+    assert contract.preservation.modifiable_node_ids == []
+    assert set(contract.preservation.preserve_node_ids) == {"load", "group", "bar", "line"}
+
+
+def test_explicit_grouped_bar_change_still_authorizes_dependency():
+    base = _grouped_workflow()
+    contract = _derive_full_regeneration_contract(
+        base,
+        "Change only the existing grouped bar chart to use price and keep every unrelated node unchanged.",
+    )
+    assert set(contract.preservation.modifiable_node_ids) == {"bar", "group"}
+    assert "line" in contract.preservation.preserve_node_ids

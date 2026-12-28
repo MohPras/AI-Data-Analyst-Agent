@@ -26,6 +26,43 @@ def _issue(code: str, message: str, *, node_id: str | None = None, path: str | N
                            node_id=node_id, parameter_path=path, message=message)
 
 
+def validate_change_contract(
+    base: WorkflowDefinition,
+    contract: WorkflowChangeContract,
+) -> WorkflowValidationResult:
+    """Validate contract references against a base before candidate correction begins."""
+    issues: list[ValidationIssue] = []
+    nodes = {node.id for node in base.nodes}
+    charts = {node.chart_reference.chart_id for node in base.nodes if node.chart_reference}
+    results = {node.result_reference.name for node in base.nodes if node.result_reference}
+
+    for operation in contract.operations:
+        for node_id in operation.target_existing_node_ids:
+            if node_id not in nodes:
+                issues.append(_issue("REGEN.UNKNOWN_TARGET_NODE", "A change target does not exist in the base workflow.", node_id=node_id))
+    for node_id in contract.preservation.preserve_node_ids:
+        if node_id not in nodes:
+            issues.append(_issue("REGEN.UNKNOWN_PRESERVATION_REFERENCE", "A preserved node does not exist in the base workflow.", node_id=node_id))
+    for node_id in set(contract.preservation.modifiable_node_ids) | set(contract.preservation.removable_node_ids):
+        if node_id not in nodes:
+            issues.append(_issue("REGEN.UNKNOWN_PRESERVATION_REFERENCE", "A change permission references an unknown base node.", node_id=node_id))
+    for chart_id in contract.preservation.preserve_chart_ids:
+        if chart_id not in charts:
+            issues.append(_issue("REGEN.UNKNOWN_PRESERVATION_REFERENCE", "A preserved chart does not exist in the base workflow.", node_id=chart_id))
+    for result_name in contract.preservation.preserve_named_result_names:
+        if result_name not in results:
+            issues.append(_issue("REGEN.UNKNOWN_PRESERVATION_REFERENCE", "A preserved named result does not exist in the base workflow.", node_id=result_name))
+
+    return WorkflowValidationResult(
+        workflow_id=base.workflow_id,
+        revision=base.revision,
+        status=ValidationStatus.INVALID if issues else ValidationStatus.VALID,
+        is_valid=not issues,
+        errors=issues,
+        summary=ValidationSummary(total_nodes=len(base.nodes), error_count=len(issues), warning_count=0),
+    )
+
+
 def check_workflow_preservation(
     base: WorkflowDefinition,
     contract: WorkflowChangeContract,
@@ -65,8 +102,8 @@ def check_workflow_preservation(
             issues.append(_issue("REGEN.NAMED_RESULT_CHANGED", "A protected named result changed.", node_id=node_id))
         elif node_id in preserve and _node_signature(old) != _node_signature(new):
             issues.append(_issue("REGEN.UNEXPECTED_NODE_MODIFICATION", "A node declared for preservation changed.", node_id=node_id))
-        elif (protected_chart or protected_result) and _node_signature(old) != _node_signature(new):
-            issues.append(_issue("REGEN.UNEXPECTED_NODE_MODIFICATION", "A protected chart or named result configuration changed.", node_id=node_id))
+        elif node_id in modifiable and _node_signature(old) == _node_signature(new):
+            issues.append(_issue("REGEN.REQUIRED_MODIFICATION_MISSING", "An authorized modification did not change the targeted node.", node_id=node_id))
         elif _node_signature(old) != _node_signature(new) and node_id not in modifiable:
             issues.append(_issue("REGEN.UNAUTHORIZED_NODE_MODIFICATION", "An existing node changed without contract permission.", node_id=node_id))
 

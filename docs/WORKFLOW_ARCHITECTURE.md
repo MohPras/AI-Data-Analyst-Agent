@@ -1,5 +1,12 @@
 # Workflow Architecture
 
+Phase 3.11 is Completed and Live Verified for the MVP scope. Full Live Gemini
+regeneration passed 15/15, targeted live testing passed 6/6, dynamic chart
+identity regression passed 1/1, and the final backend non-PNG regression passed
+561/561. Regeneration preserves the accepted base, increments revision once,
+returns a fresh `awaiting_approval` proposal, and invokes no executor or
+workflow operator.
+
 Current backend flow: LangGraph intent routing → existing assistant or Workflow
 Planner → shared `WorkflowDefinition` → centralized Validator → proposal state
 `awaiting_approval`. A separate Phase 3.7 executor exists behind a trusted,

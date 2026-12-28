@@ -11,7 +11,7 @@ Roadmap ini menjadi panduan pengembangan DataPilot AI secara bertahap, menggunak
 | 0 | Project Planning & Design | Dalam proses |
 | 1 | Frontend Development & Workflow Redesign | In Progress (Mock/Demo) |
 | 2 | Foundation | Completed |
-| 3 | Workflow Intelligence, Memory & State | In Progress (3.1–3.11 MVP implemented; 3.11 live verification pending; 3.12 next) |
+| 3 | Workflow Intelligence, Memory & State | In Progress (11/15 completed; 3.12 next) |
 | 4 | Advanced Interaction | Belum dimulai |
 | 5 | Agent Control | Belum dimulai |
 | 6 | Advanced Intelligence | Belum dimulai |
@@ -948,7 +948,7 @@ architectural improvement retest 1 PASS/0 FAIL, dengan historical Live Gemini V3
 Phase 3.5 Workflow Validator, Phase 3.6 Workflow State & Execution Context, dan
 Phase 3.7 Sequential Workflow Executor dan Phase 3.8–3.10 LangGraph Agent
 Integration telah selesai untuk cakupan MVP. Phase 3.11 Workflow Regeneration
-MVP implementation telah selesai; local live verification masih pending.
+MVP implementation dan local live verification telah selesai.
 
 ### Phase 3.3 — Centralized Operator & Tool Registry
 
@@ -1046,21 +1046,22 @@ remaining limitations are in docs/LANGGRAPH_AGENT_INTEGRATION.md.
 
 No checkpointer, memory, persistence, streaming, tracing, approval issuer, public
 execution API, or frontend integration. Phase 3.11 regeneration implementation
-is complete for MVP; its local live semantic verification remains pending.
+is complete and live verified for MVP.
 
 ### Remaining Phase 3 milestones — current order
 
 | Milestone | Current status | Planned scope |
 |---|---|---|
-| 3.11 Workflow Regeneration | Completed (MVP implementation); Live Gemini pending | Refine canonical workflow proposals using explicit user changes and safe validation/runtime feedback. |
+| 3.11 Workflow Regeneration | Completed & Live Verified (MVP) | Full workflow regeneration, versioning, preservation, semantic checks, and bounded correction. |
 | 3.12 Evaluation & Tracing | Next after 3.11 live sign-off | Planner/workflow evaluation and tracing. |
 | 3.13 Agent Control & Security | Planned | Guardrails, prompt/data boundaries, execution limits and security. |
 | 3.14 Supabase Integration | Planned | Workflow/context/history persistence and short-term session/checkpoint storage design. |
 | 3.15 Long-term Memory | Planned | Scoped, provenance-aware long-term memory. |
 
-Phase 3.11 has 28 focused tests and the current backend non-PNG regression has
-452 passed, 0 failed, 0 skipped. `pip check`, `compileall app`, and diff checks
-passed; all 41 dataset storage hashes are unchanged. Live Gemini regeneration
-was not run; the local harness command and safety boundaries are documented in
-docs/WORKFLOW_REGENERATION.md. Subphase gates and memory/context placement are
-in docs/PHASE_3_ROADMAP.md. No milestone order is changed here.
+Phase 3.11 final evidence: targeted live testing 6/6 passed, dynamic chart
+identity regression 1/1 passed, full Live Gemini regeneration 15/15 passed,
+and backend non-PNG regression 561/561 passed in 30.94 seconds. PNG export
+local tests were excluded from the final offline regression. The regeneration
+harness invoked no executor or workflow operator. Subphase gates and
+memory/context placement are in docs/PHASE_3_ROADMAP.md. Phase 3.12 remains the
+next milestone; no milestone order is changed here.

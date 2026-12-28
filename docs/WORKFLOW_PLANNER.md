@@ -1,5 +1,9 @@
 # Phase 3.4 — AI Workflow Planner
 
+Phase 3.11 regeneration reuses this planner for complete workflow revisions.
+Final verification: 15/15 full Live Gemini scenarios passed, 6/6 targeted live
+scenarios passed, and dynamic chart identity regression passed 1/1.
+
 Planner menerima instruksi natural language, stored dataset filename, metadata
 dataset, bounded profiling, dan catalog dari centralized operator registry.
 Planner meminta structured output typed `PlannerDraft`, lalu mengonversinya ke
@@ -196,7 +200,7 @@ candidate identity with the supplied workflow ID and `base_revision + 1`, then
 validates it again before creating a fresh `awaiting_approval` proposal state.
 Neither planner nor LangGraph regeneration executes workflow tools.
 
-Current full non-PNG evidence: 452 passed, 0 failed, 0 skipped. A real Gemini
+Current full non-PNG evidence: 561 passed, 0 failed, 0 skipped. A real Gemini
 regeneration harness is available at
 `backend/tests/workflows/live_test_workflow_regeneration.py`; it was compiled
 but not run in this session. See [WORKFLOW_REGENERATION.md](WORKFLOW_REGENERATION.md)

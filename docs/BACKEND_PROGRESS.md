@@ -405,9 +405,11 @@ salah klasifikasi. Belum ada checkpointer, persistent context, memory, streaming
 tracing, approval issuer, public execution API, atau frontend integration.
 Detail: [LANGGRAPH_AGENT_INTEGRATION.md](LANGGRAPH_AGENT_INTEGRATION.md).
 
-Phase 3.11 Workflow Regeneration MVP implementation selesai; local Live Gemini
-verification masih pending. Phase 3.12 Evaluation & Tracing tetap menjadi tahap
-berikutnya setelah gate verifikasi tersebut.
+Phase 3.11 Workflow Regeneration selesai dan Live Verified untuk cakupan MVP.
+Targeted live testing **6/6**, dynamic chart identity regression **1/1**, full
+Live Gemini regression **15/15**, dan final backend non-PNG regression
+**561/561 dalam 30.94 detik** berhasil. PNG export local tests dikecualikan
+dari regresi final. Phase 3.12 Evaluation & Tracing menjadi tahap berikutnya.
 
 ## Phase 3.11 — Workflow Regeneration (MVP implementation)
 
@@ -417,12 +419,12 @@ planner and centralized validator, binds candidates to the base identity and
 revision, creates a fresh awaiting-approval proposal state, and never invokes
 the executor. Context is schema-only and bounded; feedback is typed and redacted.
 
-Current offline evidence: 28 focused regeneration + LangGraph tests passed;
-full non-PNG backend regression 452 passed, 0 failed, 0 skipped; `pip check`,
-`compileall app`, live-harness syntax compilation, and `git diff --check` passed.
-All 41 dataset-storage SHA-256 values were unchanged. Local Live Gemini
-verification is not run and is not claimed; run from `backend` with
-`python -m tests.workflows.live_test_workflow_regeneration`.
+Final evidence: targeted live testing 6/6 passed, dynamic chart identity
+regression 1/1 passed, full Live Gemini regeneration 15/15 passed, and final
+backend non-PNG regression 561/561 passed in 30.94 seconds. PNG export local
+tests were excluded from the final offline regression. All 41 dataset-storage
+SHA-256 values remained unchanged. The live harness invoked no executor or
+workflow operator.
 
 Limitations: no persisted authoritative revision store, distributed stale-write
 protection, checkpointer, memory, approval issuer, public workflow API, or

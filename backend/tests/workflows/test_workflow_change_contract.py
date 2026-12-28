@@ -1,6 +1,9 @@
+import json
+
 import pytest
 from pydantic import ValidationError
 
+from app.workflows.planner import PlannerDraft, ProviderPlannerResponse, ProviderRegenerationResponse
 from app.workflows.regeneration import (
     RequestedOperatorAddition,
     WorkflowChangeContract,
@@ -85,3 +88,34 @@ def test_duplicate_targets_across_operations_are_rejected():
             WorkflowChangeOperation(kind="modify", target_existing_node_ids=["bar"]),
             WorkflowChangeOperation(kind="remove", target_existing_node_ids=["bar"]),
         ])
+
+
+def test_contract_runtime_bounds_remain_enforced_without_provider_schema_array_bounds():
+    with pytest.raises(ValidationError):
+        RequestedOperatorAddition(operator_id="create_bar_chart", count=101)
+    with pytest.raises(ValidationError):
+        WorkflowChangeOperation(kind="modify", target_existing_node_ids=[f"node_{index}" for index in range(101)])
+    with pytest.raises(ValidationError):
+        WorkflowPreservationConstraints(preserve_node_ids=[f"node_{index}" for index in range(501)])
+    operations = [WorkflowChangeOperation(kind="regenerate") for _ in range(9)]
+    with pytest.raises(ValidationError):
+        WorkflowChangeContract(operations=operations)
+
+    schema = PlannerDraft.model_json_schema()
+    contract_schema = schema["$defs"]["WorkflowChangeContract"]["properties"]
+    operation_schema = schema["$defs"]["WorkflowChangeOperation"]["properties"]
+    preservation_schema = schema["$defs"]["WorkflowPreservationConstraints"]["properties"]
+    addition_schema = schema["$defs"]["RequestedOperatorAddition"]["properties"]
+    assert "maxItems" not in contract_schema["operations"]
+    assert "maxItems" not in operation_schema["target_existing_node_ids"]
+    assert "maxItems" not in preservation_schema["preserve_node_ids"]
+    assert "minimum" not in addition_schema["count"]
+    assert "maximum" not in addition_schema["count"]
+    provider_sizes = [
+        len(json.dumps(ProviderPlannerResponse.model_json_schema(), separators=(",", ":"))),
+        len(json.dumps(ProviderRegenerationResponse.model_json_schema(), separators=(",", ":"))),
+    ]
+    # Explicit ProviderNode and ProviderAddition schemas are intentionally
+    # larger than the former unrestricted boundary, while remaining bounded
+    # and below the provider complexity observed in the previous contract.
+    assert max(provider_sizes) < 4_000

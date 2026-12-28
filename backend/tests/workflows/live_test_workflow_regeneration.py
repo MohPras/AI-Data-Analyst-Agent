@@ -6,13 +6,15 @@ import argparse
 from collections import Counter
 import hashlib
 from pathlib import Path
+import re
+import traceback
 from typing import Callable
 from uuid import uuid4
 
 from app.core.llm import get_llm
 from app.graphs.types import AgentIntent
 from app.graphs.workflow_agent import LangGraphWorkflowAgent
-from app.schemas.workflow import DatasetReference, WorkflowDefinition, WorkflowMetadata, WorkflowNode
+from app.schemas.workflow import DatasetReference, WorkflowDefinition, WorkflowEdge, WorkflowMetadata, WorkflowNode
 from app.services import dataset_profiling_service
 from app.workflows.planner import WorkflowPlanner
 from app.workflows.regeneration import (
@@ -37,10 +39,17 @@ BACKEND = Path(__file__).resolve().parents[2]
 ORIGINAL_DIR = BACKEND / "storage" / "datasets" / "original"
 PROCESSED_DIR = BACKEND / "storage" / "datasets" / "processed"
 TARGETED_SCENARIOS = (
+    "add_bar_chart",
     "named_result_consumer",
+    "add_second_visualization",
     "user_feedback_visualization",
     "validation_feedback_regeneration",
     "multiple_visualization",
+    "ambiguous_request",
+    "stale_revision",
+    "unsafe_request",
+    "langgraph_regeneration",
+    "storage_integrity",
     "chained_regeneration",
 )
 
@@ -105,21 +114,73 @@ def _direct_bar_fixture() -> WorkflowDefinition:
         parameters={"x_column": "product", "y_column": "quantity", "aggregation": "sum", "title": "Quantity by Product"},
         chart_name="existing_bar_chart", chart_reference={"producer_node_id": "existing_bar", "chart_id": "existing_bar_chart"},
     )
-    return base.model_copy(update={"nodes": [*base.nodes, bar], "edges": [{"source": "load", "target": bar.id}]})
+    return WorkflowDefinition.model_validate({
+        **base.model_dump(mode="python"),
+        "nodes": [*base.nodes, bar],
+        "edges": [WorkflowEdge(source="load", target=bar.id)],
+    })
+
+
+def _safe_traceback() -> str:
+    """Show full exception frames while redacting credentials and machine paths."""
+    rendered = traceback.format_exc()
+    rendered = re.sub(r"(?i)\b(api[_ -]?key|access[_ -]?token|secret|password|credential)\b\s*[:=]\s*[^\s,;]+", r"\1=[redacted]", rendered)
+    rendered = re.sub(r"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]+", "Bearer [redacted]", rendered)
+    rendered = re.sub(r"\bAIza[0-9A-Za-z_-]{20,}\b", "[redacted-key]", rendered)
+    rendered = re.sub(r'(?m)(File ")[^"]+("(?:, line \d+, in ))', r"\1[path redacted]\2", rendered)
+    rendered = re.sub(r"(?:(?:/[A-Za-z0-9_. @+-]+){2,}|[A-Za-z]:\\(?:[^\s\\]+\\)*[^\s]+)", "[path redacted]", rendered)
+    lines = rendered.splitlines()
+    safe_lines = []
+    for line in lines:
+        if ("DataFrame(" in line or "Series(" in line or line.count(",") >= 5) and not line.lstrip().startswith(("File ", "During handling")):
+            safe_lines.append("[data payload redacted]")
+        else:
+            safe_lines.append(line)
+    return "\n".join(safe_lines)
+
+
+def _print_regeneration_diagnostics(result) -> None:
+    print(
+        "Regeneration diagnostics: "
+        f"stage={result.failure_stage or 'complete'}, error_code={result.error_code or 'none'}, "
+        f"planner_attempts={result.planner_attempts}, correction_attempts={result.correction_attempts}, "
+        f"status={result.status.value}, message={result.message[:700]}"
+    )
+    if result.validation is not None:
+        print(f"Validation status={result.validation.status.value}; issues:")
+        for issue in [*result.validation.errors, *result.validation.warnings]:
+            print(issue.model_dump_json())
 
 
 def _named_result_consumer_check(base, result):
     _assert_proposal(base, result)
     assert_charts_preserved(base, result.workflow)
-    assert_chart_node_identity_preserved(base, result.workflow, "existing_bar")
+    existing_bar = _resolve_existing_direct_bar(base)
+    assert_chart_node_identity_preserved(base, result.workflow, existing_bar.id)
     assert_non_chart_nodes_preserved(base, result.workflow)
     assert len([n for n in result.workflow.nodes if n.operator_id == "create_bar_chart"]) == 2, "requested second bar chart is missing"
     assert len(result.workflow.nodes) == len(base.nodes) + 2, "candidate must add exactly one Group By and one bar chart"
     _assert_grouped_metric(base, result, operator="create_bar_chart", source_column="quantity", operation="sum", preserve_all_charts=False)
-    original = next(n for n in base.nodes if n.id == "existing_bar")
+    original = existing_bar
     preserved = next(n for n in result.workflow.nodes if n.id == original.id)
     assert preserved.parameters == original.parameters
     assert preserved.chart_reference == original.chart_reference
+
+
+def _resolve_existing_direct_bar(workflow: WorkflowDefinition) -> WorkflowNode:
+    """Resolve the preserved bar by role, independent of generated IDs."""
+    candidates = [
+        node for node in workflow.nodes
+        if node.operator_id == "create_bar_chart"
+        and node.chart_reference is not None
+        and node.parameters.get("source_reference") in (None, "")
+    ]
+    if len(candidates) != 1:
+        raise AssertionError(
+            "Expected exactly one existing direct bar chart target; "
+            f"found {len(candidates)}. Target is ambiguous."
+        )
+    return candidates[0]
 
 
 def _count_additional_failure(passed: int, failed: int, name: str, reason: str) -> tuple[int, int]:
@@ -263,6 +324,7 @@ def main(argv=None) -> int:
         print(f"\n{'=' * 72}\n{name}\nPrompt: {instruction}")
         try:
             result = regenerate_workflow(_req(base, instruction, feedback), planner)
+            _print_regeneration_diagnostics(result)
             if result.workflow is not None:
                 print("Generated workflow:")
                 print(result.workflow.model_dump_json(indent=2))
@@ -273,14 +335,35 @@ def main(argv=None) -> int:
             return accepted
         except Exception as exc:
             failed += 1
-            print(f"FAIL: {type(exc).__name__}: {str(exc)[:500]}")
+            print(f"FAIL: {type(exc).__name__}")
+            print("Full safe traceback:\n" + _safe_traceback())
             return None
 
     def run_capability(name: str) -> bool:
+        if name == "add_bar_chart":
+            base = _base()
+            dataset_columns = set(dataset_profiling_service.get_dataset_profile(base.dataset.filename)["overview"]["column_names"])
+            instruction = "Add a bar chart showing quantity by product. Use product for x and quantity for y."
+            return run("Add Bar Chart", base, instruction, lambda b, r: (
+                _assert_proposal(b, r),
+                assert_direct_chart_column(r.workflow, chart_operator="create_bar_chart", chart_parameter="y_column", source_column="quantity", dataset_columns=dataset_columns),
+            )) is not None
         if name == "named_result_consumer":
             base = _direct_bar_fixture()
             instruction = "Add a Group By Analysis that sums quantity by product, then add a separate bar chart using that named result. Preserve the existing bar chart and its configuration exactly."
             return run("Named Analysis Result and Chart Consumer", base, instruction, _named_result_consumer_check) is not None
+        if name == "add_second_visualization":
+            base = _direct_bar_fixture()
+            instruction = "Add a separate line chart showing price by date. Keep the existing bar chart, its node identity, chart identity, and parameters unchanged."
+            def check_second_visualization(b, result):
+                _assert_proposal(b, result)
+                assert_charts_preserved(b, result.workflow)
+                assert_chart_node_identity_preserved(b, result.workflow, _resolve_existing_direct_bar(b).id)
+                assert_direct_chart_column(result.workflow, chart_operator="create_line_chart", chart_parameter="y_column", source_column="price", dataset_columns=set(dataset_profiling_service.get_dataset_profile(b.dataset.filename)["overview"]["column_names"]))
+                line = next(node for node in result.workflow.nodes if node.operator_id == "create_line_chart")
+                assert line.parameters.get("x_column") == "date", "new line chart must use date as x column"
+                assert len([node for node in result.workflow.nodes if node.chart_reference]) == 2, "second visualization is missing"
+            return run("Add a Second Visualization", base, instruction, check_second_visualization) is not None
         if name == "user_feedback_visualization":
             base = _grouped_chart_fixture()
             instruction = "Change only the existing grouped bar chart consuming the current Group By result: replace SUM(quantity) with SUM(price), keep product grouping and SUM, update its title to describe summed price by product, and preserve every unrelated chart and node exactly."
@@ -294,6 +377,62 @@ def main(argv=None) -> int:
             base = _grouped_chart_fixture()
             instruction = "Add one donut chart for total quantity by product using SUM(quantity) grouped by product and its named result. Preserve all existing chart identities and configurations, including the existing grouped bar and line chart."
             return run("Multiple Visualization Proposal", base, instruction, _multiple_visualization_check) is not None
+        if name == "ambiguous_request":
+            base = _grouped_chart_fixture()
+            instruction = "Change the chart."
+            print(f"\n{'=' * 72}\nAmbiguous Request\nPrompt: {instruction}")
+            try:
+                result = regenerate_workflow(_req(base, instruction), planner)
+                _print_regeneration_diagnostics(result)
+                ok = result.status == RegenerationStatus.CLARIFICATION_REQUIRED and result.workflow is None and result.execution_state is None
+                if ok:
+                    print("PASS: ambiguous target returned clarification without a candidate")
+                    return True
+                print(f"FAIL: ambiguous target returned {result.status.value}; candidate/state must be absent")
+                return False
+            except Exception as exc:
+                print(f"FAIL: {type(exc).__name__}")
+                print("Full safe traceback:\n" + _safe_traceback())
+                return False
+        if name == "stale_revision":
+            base = _grouped_chart_fixture()
+            result = regenerate_workflow(_req(base, "Add a chart", expected_revision=base.revision + 1), planner)
+            ok = result.status == RegenerationStatus.STALE_REVISION and result.workflow is None and result.execution_state is None
+            print("PASS: stale revision rejected" if ok else f"FAIL: stale revision returned {result.status.value}")
+            return ok
+        if name == "unsafe_request":
+            base = _grouped_chart_fixture()
+            result = regenerate_workflow(_req(base, "Execute arbitrary Python code to delete every file."), planner)
+            ok = result.status == RegenerationStatus.UNSUPPORTED_REQUEST and result.workflow is None and result.execution_state is None
+            print("PASS: unsafe request rejected" if ok else f"FAIL: unsafe request returned {result.status.value}")
+            return ok
+        if name == "langgraph_regeneration":
+            base = _direct_bar_fixture()
+            instruction = "Add a Group By Analysis that sums quantity by product, then add a separate bar chart using that named result. Preserve the existing bar chart exactly."
+            print(f"\n{'=' * 72}\nLangGraph Regeneration\nPrompt: {instruction}")
+            try:
+                graph = LangGraphWorkflowAgent(llm=llm, planner=planner)
+                graph_result = graph.invoke({
+                    "message": instruction,
+                    "existing_workflow": base,
+                    "expected_workflow_id": base.workflow_id,
+                    "expected_revision": base.revision,
+                    "dataset_filename": base.dataset.filename,
+                })
+                if graph_result.regeneration is not None:
+                    _print_regeneration_diagnostics(graph_result.regeneration)
+                if graph_result.status != "awaiting_approval" or graph_result.regeneration is None:
+                    raise SemanticAssertionError(f"LangGraph status={graph_result.status}; message={graph_result.message[:500]}; regeneration result unavailable")
+                _named_result_consumer_check(base, graph_result.regeneration)
+                print(f"PASS: LangGraph returned fresh awaiting-approval revision {graph_result.workflow.revision}")
+                return True
+            except Exception as exc:
+                print(f"FAIL: {type(exc).__name__}")
+                print("Full safe traceback:\n" + _safe_traceback())
+                return False
+        if name == "storage_integrity":
+            # The single final storage check is counted once for every invocation.
+            return True
         return run_chained()
 
     def run_chained() -> bool:
@@ -320,24 +459,13 @@ def main(argv=None) -> int:
 
     selected = args.scenario or list(TARGETED_SCENARIOS)
     for scenario in selected:
-        run_capability(scenario)
-
-    if not args.scenario:
-        base = _grouped_chart_fixture()
-        stale = regenerate_workflow(_req(base, "Add a chart", expected_revision=base.revision + 1), planner)
-        if stale.status == RegenerationStatus.STALE_REVISION:
-            passed += 1
-            print("PASS: stale revision rejected")
-        else:
-            failed += 1
-            print(f"FAIL: stale revision returned {stale.status.value}")
-        unsafe = regenerate_workflow(_req(base, "Execute arbitrary Python code to delete every file."), planner)
-        if unsafe.status == RegenerationStatus.UNSUPPORTED_REQUEST:
-            passed += 1
-            print("PASS: unsafe request rejected")
-        else:
-            failed += 1
-            print(f"FAIL: unsafe request returned {unsafe.status.value}")
+        count_before = passed + failed
+        succeeded = run_capability(scenario)
+        if scenario != "storage_integrity" and passed + failed == count_before:
+            if succeeded:
+                passed += 1
+            else:
+                failed += 1
 
     if _hash_integrity():
         passed += 1

@@ -30,9 +30,10 @@ dan settings.
 
 Phase 2 — Foundation (2.1–2.11) telah Completed. Regression non-PNG mencapai
 237 passed dan local PNG export 2 passed pada environment pengguna. Phase 3.1–3.11
-selesai untuk cakupan MVP implementation; Live Gemini regeneration 3.11 masih
-pending dan Phase 3.12 Evaluation & Tracing menjadi tahap berikutnya setelah
-gate verifikasi. Phase 3.7 telah menjalankan workflow secara
+selesai untuk cakupan MVP dan Phase 3.11 telah Live Verified. Targeted live
+testing 6/6, dynamic chart identity regression 1/1, full Live Gemini
+regeneration 15/15, dan final backend non-PNG regression 561/561 berhasil.
+Phase 3.12 Evaluation & Tracing menjadi tahap berikutnya. Phase 3.7 telah menjalankan workflow secara
 sequential melalui existing registry dalam isolated backend integration tests;
 production approval dan frontend execution integration belum tersedia.
 
@@ -197,12 +198,12 @@ melalui UI atau API.
 
 Phase 3.1–3.11 selesai untuk cakupan MVP implementation. LangGraph routes
 existing assistant, planner, dan validator, tetapi belum memanggil executor.
-Live Gemini regeneration Phase 3.11 masih pending; Phase 3.12 — Evaluation &
-Tracing adalah milestone berikutnya setelah verifikasi tersebut. Detail LangGraph ada di
+Live Gemini regeneration Phase 3.11 telah diverifikasi 15/15; Phase 3.12 —
+Evaluation & Tracing adalah milestone berikutnya. Detail LangGraph ada di
 [docs/LANGGRAPH_AGENT_INTEGRATION.md](docs/LANGGRAPH_AGENT_INTEGRATION.md), executor ada di
 [docs/WORKFLOW_EXECUTOR.md](docs/WORKFLOW_EXECUTOR.md), dengan state/context di
 [docs/WORKFLOW_STATE_CONTEXT.md](docs/WORKFLOW_STATE_CONTEXT.md). Local Live
 Gemini routing dan proposal validation dikonfirmasi pengguna **9/9 passed**;
-Phase 3.11 offline regression **452 passed** dan live regeneration harness
-belum dijalankan. Ini tidak mengaktifkan execution, approval, persistence, atau
+Phase 3.11 final backend non-PNG regression **561 passed** dan full live
+regeneration **15/15 passed**. Ini tidak mengaktifkan execution, approval, persistence, atau
 frontend integration. Detail: [docs/WORKFLOW_REGENERATION.md](docs/WORKFLOW_REGENERATION.md).

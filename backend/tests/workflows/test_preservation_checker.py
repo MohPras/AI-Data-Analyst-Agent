@@ -49,7 +49,7 @@ def test_missing_addition_and_unexpected_operator_are_reported():
     absent = check_workflow_preservation(base, _contract(additions=[{"operator_id": "create_donut_chart", "count": 1}]), base.model_copy(update={"revision": 3}))
     assert "REGEN.MISSING_REQUESTED_ADDITION" in {i.code for i in absent.errors}
     extra_node = WorkflowNode(id="extra", operator_id="create_line_chart", parameters={"x_column": "date", "y_column": "price"}, chart_name="extra_chart", chart_reference={"producer_node_id": "extra", "chart_id": "extra_chart"})
-    extra = check_workflow_preservation(base, _contract(), _wf([*base.nodes, extra_node]))
+    extra = check_workflow_preservation(base, _contract(kind="modify", targets=["bar"], modify=("bar",), preserve=("load",)), _wf([*base.nodes, extra_node]))
     assert "REGEN.UNEXPECTED_ADDITION" in {i.code for i in extra.errors}
 
 

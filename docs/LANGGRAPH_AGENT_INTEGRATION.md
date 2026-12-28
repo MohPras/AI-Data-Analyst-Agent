@@ -4,6 +4,11 @@ Status: **Completed & Live Verified untuk orchestration MVP**. Implementasi
 menghubungkan routing, existing assistant, planner, validator, dan proposal
 execution state tanpa menambahkan public execution atau persistence.
 
+Phase 3.11 regeneration kemudian mencapai sign-off MVP: targeted live testing
+6/6 passed, dynamic chart identity regression 1/1 passed, dan full Live Gemini
+regression 15/15 passed. Regeneration tetap menghasilkan proposal baru yang
+memerlukan fresh approval dan tidak memanggil executor atau workflow operator.
+
 ## Dependency dan module
 
 `backend/requirements.txt` sudah memuat `langgraph==1.3.6`; virtual environment

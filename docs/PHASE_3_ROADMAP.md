@@ -1,10 +1,13 @@
 # Phase 3 — Workflow Intelligence, Memory & State
 
+Status: **11/15 completed (73.3%)**. Phase 3.11 is Completed and Live Verified
+for the MVP scope. Phase 3.12 Evaluation & Tracing is next.
+
 Phase 3 follows completed Phase 2 Foundation. Workflows use the shared
 `WorkflowDefinition`, centralized operator registry, Planner, and deterministic
 Validator. Phases 3.1–3.11 are implemented for their MVP scope. Phase 3.11 local
-Live Gemini verification remains pending; Phase 3.12 is the next roadmap phase
-after that verification/sign-off gate.
+Phase 3.11 is live verified for the MVP scope; Phase 3.12 Evaluation & Tracing
+is the next roadmap phase.
 
 ## Ordered milestones and current status
 
@@ -20,7 +23,7 @@ after that verification/sign-off gate.
 | 3.8 LangGraph Project Setup | Completed & Live Verified (MVP) | Existing dependency reused, typed graph state and compiled StateGraph. |
 | 3.9 Intent Routing | Completed & Live Verified (MVP) | Structured routing across assistant, dataset, workflow, validation, execution-blocked, clarification and unsupported paths. |
 | 3.10 LangGraph Workflow Integration | Completed & Live Verified (MVP) | Existing assistant/planner/validator and awaiting-approval proposal integration; no execution path. |
-| 3.11 Workflow Regeneration | Completed (MVP implementation); Live Gemini pending | Revision-aware proposal regeneration with bounded feedback/context and centralized validation. |
+| 3.11 Workflow Regeneration | Completed & Live Verified (MVP) | Revision-aware proposal regeneration with bounded feedback/context and centralized validation. |
 | 3.12 Evaluation & Tracing | Next after 3.11 live sign-off | Planner/workflow evaluation and tracing. |
 | 3.13 Agent Control & Security | Planned | Guardrails, limits, prompt injection and execution security. |
 | 3.14 Supabase Integration | Planned | Workflow/context/history persistence. |
@@ -113,7 +116,7 @@ files was unchanged. No live Gemini call was repeated during documentation.
 Details:
 [LANGGRAPH_AGENT_INTEGRATION.md](LANGGRAPH_AGENT_INTEGRATION.md).
 
-### Phase 3.11 — Workflow Regeneration — Completed (MVP implementation; Live Gemini pending)
+### Phase 3.11 — Workflow Regeneration — Completed & Live Verified (MVP)
 
 This phase refines an existing canonical workflow using a user request and
 structured validation/runtime feedback. It does not execute a workflow as part
@@ -133,7 +136,7 @@ fail-closed execution boundary.
 | 3.11.6 Central validation and reference checks | Every candidate passes the existing centralized validator. Keep sequential edges, operator contracts, named results, chart references, and schema checks authoritative; invalid candidates are not returned as successful proposals. |
 | 3.11.7 LangGraph regeneration route | Route explicit modification/regeneration requests and safe feedback to the regeneration node. Return a revised proposal awaiting validation/approval; never call the executor or auto-approve. |
 | 3.11.8 Automated regression and safety tests | Mock LLM; cover validation feedback, execution failure feedback, revision increment, stale revision, dataset mismatch, clarification, unsupported requests, retry bound, input immutability, no executor calls, and dataset hash preservation. |
-| 3.11.9 Documentation and sign-off | Record actual tests and limitations; local live harness remains pending. |
+| 3.11.9 Documentation and sign-off | Record actual tests and limitations; final live verification completed. |
 
 #### Phase 3.11 completion gate
 
@@ -161,12 +164,15 @@ does not create a parallel planning/validation stack. Full details and exact
 local live command are in [WORKFLOW_REGENERATION.md](WORKFLOW_REGENERATION.md).
 
 - Focused regeneration + LangGraph tests: **28 passed**.
-- Full backend non-PNG regression: **452 passed, 0 failed, 0 skipped**.
+- Targeted live testing: **6/6 passed**.
+- Dynamic chart identity regression: **1/1 passed**.
+- Full Live Gemini regeneration: **15/15 passed, 0 failed**.
+- Final backend non-PNG regression: **561/561 passed in 30.94 seconds**.
 - `pip check`, `compileall app`, live harness syntax compile, and
   `git diff --check`: passed.
 - Dataset storage: **41 file hashes unchanged**.
-- Live Gemini regeneration harness: created, **not run**. Semantic live
-  verification is pending and is not claimed as passed.
+- PNG export local tests were excluded from the final offline regression.
+- No workflow executor or workflow operator was invoked by the live harness.
 
 The stateful concurrency acceptance boundary is limited by the absence of
 persistence: supplied ID/revision and optional snapshot digest are checked, but
