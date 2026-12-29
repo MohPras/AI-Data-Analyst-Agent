@@ -1,214 +1,233 @@
-# DataPilot AI — Intelligent AI-Powered Data Analysis & Visual Workflow Platform
+# DataPilot AI — Intelligent AI-Powered Data Analysis & Hybrid Visual Workflow Platform
 
-> AI-generated workflows for data analysis, visualization, dashboards, and insights.
+![alt text](image.png)
 
-![Status](https://img.shields.io/badge/Status-Phase%201%20Completed%20(Mock%2FDemo)-green)
+> AI Agent dan visual workflow untuk membersihkan, menganalisis, dan memvisualisasikan dataset melalui natural-language instruction.
+
+![Status](https://img.shields.io/badge/Status-V1%20MVP%20Implemented-2ea44f)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs)
-![LangChain](https://img.shields.io/badge/LangChain-AI%20Agent-green)
-![LangGraph](https://img.shields.io/badge/LangGraph-Orchestration-purple)
-![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E)
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=next.js&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Orchestration-6f42c1)
+![LangSmith](https://img.shields.io/badge/LangSmith-Optional%20Tracing-1f883d)
 
-## Deskripsi Proyek
+## Project Overview
 
-DataPilot AI merupakan aplikasi berbasis AI Agent yang dirancang
-untuk membantu pengguna mengolah, menganalisis, dan memvisualisasikan
-data melalui percakapan menggunakan bahasa natural.
+DataPilot AI adalah project portofolio AI Engineering yang menggabungkan AI Agent berbasis LangChain/LangGraph, canonical workflow, centralized operator registry, deterministic validation, human approval, dan sequential execution.
 
-## Status Pengembangan
+Pengguna memilih dataset, memberi instruksi natural language atau menyusun workflow secara visual, meninjau validasi, menyetujui revision tertentu, lalu menjalankan workflow secara eksplisit.
 
-DataPilot AI menggabungkan natural language interaction, visual workflow
-canvas, dan interactive analytics dashboard. Pengguna memilih dataset dan
-memberikan instruksi; AI Agent merencanakan workflow analisis. Backend executor
-MVP tersedia untuk trusted isolated callers, sedangkan approval dan eksekusi
-user-facing belum terintegrasi.
+## Project Status — V1 (MVP)
 
-Frontend redesign Phase 1 tersedia sebagai prototipe Mock/Demo dengan
-AI Workflow Canvas, node inspector, AI assistant panel, execution logs,
-dataset management, AI-generated dashboard, reports, execution history,
-dan settings.
+V1 telah diimplementasikan untuk local, single-user portfolio workspace. Backend dan frontend terhubung melalui Workflow API. LangSmith tracing optional dan disabled by default.
 
-Phase 2 — Foundation (2.1–2.11) telah Completed. Regression non-PNG mencapai
-237 passed dan local PNG export 2 passed pada environment pengguna. Phase 3.1–3.11
-selesai untuk cakupan MVP dan Phase 3.11 telah Live Verified. Targeted live
-testing 6/6, dynamic chart identity regression 1/1, full Live Gemini
-regeneration 15/15, dan final backend non-PNG regression 561/561 berhasil.
-Phase 3.12.3 Agent & LangGraph Tracing telah Completed & Live Verified. Full
-backend non-PNG regression **574/574**, Live Agent Tracing Harness **6/6**, dan
-root/child trace persistence serta privacy suppression berhasil diverifikasi.
-`LANGSMITH_TRACING=false` tetap default. Phase 3.12.4 — Workflow Lifecycle
-Tracing menjadi tahap berikutnya.
-Phase 3.7 telah menjalankan workflow secara
-sequential melalui existing registry dalam isolated backend integration tests;
-production approval dan frontend execution integration belum tersedia.
+### Implemented
 
-Pengguna dapat mengunggah dataset dalam format CSV atau Excel,
-kemudian memberikan instruksi kepada AI Agent untuk melakukan
-analisis statistik, pengolahan data, pembuatan visualisasi,
-serta menghasilkan insight dan laporan tanpa perlu menulis kode.
+- AI Workflow Generation dan Regeneration.
+- Manual Visual Workflow Builder.
+- Intent Routing dan LangGraph Agent orchestration.
+- Canonical WorkflowDefinition dan 32 workflow operators.
+- Centralized validation untuk topology, dataset, operator, parameter, schema, references, output, dan execution readiness.
+- Server-side human approval sebelum execution.
+- Sequential Workflow Executor tanpa branching/parallel execution.
+- Dataset preprocessing, analysis, interactive Plotly visualization, multiple charts, named analysis results, Workflow API, dan safe artifact downloads.
+- Optional privacy-safe LangSmith Agent Tracing.
 
-Proyek ini dikembangkan sebagai sarana pembelajaran dan portofolio
-AI Engineering yang menggabungkan Agentic AI, Data Analytics,
-dan Full-Stack Development.
+### Verified
 
-## Tujuan Proyek
+- Backend non-PNG regression: **574/574 passed** pada baseline frontend/tracing terakhir yang terdokumentasi.
+- Workflow Regeneration live verification: **15/15 passed**.
+- LangSmith Agent Tracing live harness: **6/6 passed**.
+- Frontend checks terdokumentasi: ESLint, TypeScript, dan Webpack production build passed.
+- Manual browser testing: **29/29 passed** berdasarkan verifikasi pengguna.
 
-- Mempermudah proses pengolahan dan analisis data.
-- Mengotomatisasi analisis data menggunakan AI Agent.
-- Menghasilkan visualisasi dan insight berdasarkan data aktual.
-- Memungkinkan pengguna melakukan analisis melalui bahasa natural.
-- Mempelajari implementasi AI Agent secara bertahap.
-- Menghasilkan aplikasi AI yang layak dijadikan portofolio.
+Evidence tersebut tidak dimaksudkan sebagai klaim browser E2E universal atau production readiness.
 
-## Fitur Utama
+### V1 Limitations
 
-Berikut merupakan fitur yang direncanakan dalam pengembangan
-DataPilot AI.
+- Single-user local workspace.
+- Workflow, approval, execution, dan result state masih in-memory dan dapat hilang ketika backend restart.
+- Execution bersifat sequential; branching dan parallel workflow belum didukung.
+- Gemini response tetap nondeterministic dan memerlukan validasi backend.
+- Authentication, multi-user isolation, dan distributed locking belum tersedia.
+- LangSmith tracing disabled by default dan bukan production monitoring system.
 
-| Fitur | Deskripsi |
+## Demo & Screenshots
+
+Screenshot dan demo URL tidak dibuat secara artifisial. Jalankan aplikasi lokal untuk melihat workflow canvas, validation, approval, execution status, dataset preview, analysis results, charts, dan download actions.
+
+## Key Features
+
+| Area | Kemampuan V1 |
 |---|---|
-| Data Management | Mengunggah, melihat, dan mengelola dataset CSV atau Excel. |
-| Data Preprocessing | Menangani missing values, duplikasi, tipe data, dan outliers. |
-| Data Analysis | Melakukan analisis statistik, agregasi, korelasi, dan tren. |
-| Data Visualization | Menghasilkan berbagai jenis grafik interaktif. |
-| Conversational AI | Melakukan analisis melalui percakapan dengan AI Agent. |
-| AI Insight | Menghasilkan insight dan rekomendasi berdasarkan hasil analisis. |
-| Reporting | Membuat dan mengunduh laporan analisis. |
-| Agent Memory | Mengingat konteks percakapan dan analisis sebelumnya. |
-| Human-in-the-Loop | Meminta persetujuan pengguna sebelum melakukan perubahan data. |
-| Advanced Intelligence | Mengintegrasikan RAG, MCP, dan Multi-Agent System. |
-| Security & Monitoring | Melindungi data pengguna dan memantau aktivitas agent. |
+| AI Agent | Intent routing, workflow planning, clarification, safe rejection, regeneration |
+| Workflow | Canonical nodes/edges, deterministic sequential topology, revision-aware proposals |
+| Validation | Structural, dataset, operator, parameter, schema, result, chart, output, readiness |
+| Safety | Server-side approval, stale revision guard, immutable accepted base, no arbitrary code execution |
+| Data | CSV/Excel loading, missing-value handling, deduplication, type conversion, filtering, sorting |
+| Analysis | Aggregation, group-by, statistics, correlation, calculated columns, analysis results |
+| Visualization | Bar, line, pie/donut, scatter, dan Plotly chart artifacts |
+| Frontend | React Flow canvas, node configuration, AI assistant, results panel, downloads |
+| Observability | Optional privacy-safe LangSmith root/child agent traces |
 
-## Arsitektur Sistem
+## How It Works
+
+```mermaid
+flowchart LR
+    U[User instruction or Manual Builder] --> F[Next.js Workflow UI]
+    F --> API[FastAPI Workflow API]
+    API --> G[LangGraph Agent]
+    G --> P[Workflow Planner]
+    P --> W[Canonical WorkflowDefinition]
+    F --> M[Manual Workflow Submission]
+    M --> W
+    W --> V[Centralized Workflow Validator]
+    V --> A[Explicit Approval]
+    A --> E[Sequential Workflow Executor]
+    E --> R[Dataset, Analysis, Chart, and Artifact Results]
+```
+
+## System Architecture
 
 ```mermaid
 flowchart TD
-    U[Pengguna] --> F[Next.js Frontend]
-    F --> B[FastAPI Backend]
-    B --> A[AI Agent]
-
-    A --> L[Google Gemini]
-    A --> T[Agent Tools]
-    A --> M[Memory and State]
-
-    T --> P[Data Processing]
-    T --> DA[Data Analysis]
-    T --> V[Data Visualization]
-    T --> R[Report Generator]
-
-    P --> PN[Pandas dan NumPy]
-    DA --> PN
-    V --> PL[Plotly]
-
-    B --> D[(Supabase)]
-    M --> D
-
-    A -.-> S[LangSmith Monitoring]
+    User[User] --> Frontend[Next.js + TypeScript]
+    Frontend --> WorkflowAPI[FastAPI Workflow API]
+    WorkflowAPI --> Agent[LangGraph Agent]
+    Agent --> Planner[AI Workflow Planner]
+    Planner --> Canonical[Canonical WorkflowDefinition]
+    WorkflowAPI --> Registry[Centralized Operator Registry - 32 operators]
+    Canonical --> Validator[Deterministic Workflow Validator]
+    Validator --> Approval[Server-side Approval]
+    Approval --> Executor[Sequential Workflow Executor]
+    Executor --> Services[Dataset, Preprocessing, Analysis, Visualization Services]
+    Services --> Outputs[Processed Dataset, Named Results, Plotly Charts]
+    Agent -. optional, disabled by default .-> Tracing[LangSmith Agent Tracing]
 ```
+
+## AI Agent Architecture
+
+```mermaid
+flowchart TD
+    Input[User message + selected dataset] --> Route[Intent Router]
+    Route --> Conversation[General Conversation]
+    Route --> Generate[Generate Workflow]
+    Route --> Modify[Regenerate Workflow]
+    Route --> Clarify[Clarification]
+    Generate --> Planner[Workflow Planner]
+    Modify --> Context[Accepted workflow + revision context]
+    Context --> Planner
+    Planner --> Candidate[Workflow proposal]
+    Candidate --> StaticValidation[Centralized validation]
+    StaticValidation --> Proposal[Awaiting approval]
+    Proposal --> Approval[Human approval]
+    Approval --> Executor[Sequential executor]
+```
+
+## Workflow Operators
+
+Registry menyediakan 32 operators untuk dataset source/output, preprocessing, analysis, dan visualization. Operator metadata dan parameter contract bersumber dari centralized registry, bukan frontend-only definitions.
 
 ## Technology Stack
 
-| Kategori | Teknologi |
+| Layer | Technology |
 |---|---|
-| Frontend | Next.js, TypeScript |
-| Styling | Tailwind CSS |
-| UI Components | shadcn/ui |
-| Backend | Python, FastAPI |
-| AI Framework | LangChain |
-| Agent Orchestration | LangGraph |
-| Large Language Model | Google Gemini |
-| Data Processing | Pandas, NumPy |
-| Data Visualization | Plotly |
-| Data Validation | Pydantic |
-| Database | Supabase PostgreSQL |
-| Workspace Mode | Single-user local workspace |
-| File Storage | Supabase Storage |
-| Vector Database | Supabase pgvector |
-| External Integration | MCP |
-| Monitoring | LangSmith |
-| Testing | Pytest, Playwright |
-| Version Control | Git, GitHub |
+| Frontend | Next.js, React, TypeScript, React Flow, Tailwind CSS |
+| Backend | Python, FastAPI, Pydantic, Uvicorn |
+| AI | LangChain, LangGraph, Google Gemini |
+| Data | Pandas, NumPy, CSV/XLSX services |
+| Visualization | Plotly |
+| Validation | Pydantic dan deterministic workflow validator |
+| Tracing | LangSmith SDK, optional and fail-open |
+| Testing | Pytest, frontend schema tests, ESLint, TypeScript, Webpack build |
 
-## Dokumentasi
+Supabase, RAG, MCP, Multi-Agent System, dan long-term persistence belum menjadi bagian V1 implementation.
 
-| Dokumen | Deskripsi |
-|---|---|
-| [ROADMAP.md](ROADMAP.md) | Tahapan pengembangan dan checklist progress proyek. |
-| [REQUIREMENTS.md](docs/REQUIREMENTS.md) | Kebutuhan fungsional dan non-fungsional aplikasi. |
-| [USER_FLOW.md](docs/USER_FLOW.md) | Alur interaksi pengguna dengan aplikasi. |
-| [UI_DESIGN.md](docs/UI_DESIGN.md) | Design system, layout, dan wireframe aplikasi. |
-| [FRONTEND_PROGRESS.md](docs/FRONTEND_PROGRESS.md) | Status implementasi, pengujian, keterbatasan, dan validasi frontend. |
+## Getting Started
 
-## Catatan historis Phase 1 Mock/Demo
+### Backend
 
-Phase 1 belum terhubung ke FastAPI, database, Supabase, LLM, atau API
-eksternal. Upload dataset, analisis, export report, dan persistence masih
-berupa simulasi frontend dengan dummy data. Authentication dan user account
-management tidak termasuk scope single-user saat ini; dapat ditambahkan
-sebagai fitur opsional apabila aplikasi dikembangkan menjadi multi-user.
-Chart saat ini menggunakan visualisasi ringan berbasis CSS dan belum
-merepresentasikan hasil analisis data aktual.
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
 
-## Status Pengujian Frontend
+### Frontend
 
-- `npx eslint .` — lulus.
-- `npx tsc --noEmit` — lulus.
-- `npx next build --webpack` — lulus.
-- `npm run build` dengan Turbopack — terbatas pada environment karena
-  gagal melakukan process binding ke port (`EPERM`) saat memproses CSS.
-- HTTP smoke test route utama dan detail — berhasil.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
----
+Backend tersedia di `http://127.0.0.1:8000`; frontend di `http://localhost:3000`.
 
-**DataPilot AI**
+### LangSmith tracing (optional)
 
-Transforming raw data into meaningful insights through
-intelligent AI agents.
-## Backend API
+```bash
+cd backend
+LANGSMITH_TRACING=true python -m scripts.check_langsmith_connection
+```
 
-Dokumentasi API terpusat tersedia di [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md), dengan panduan integrasi frontend pada [docs/API_INTEGRATION_GUIDE.md](docs/API_INTEGRATION_GUIDE.md).
-## Hybrid Workflow status
+Tracing tetap disabled by default. Jangan commit `.env` atau credential.
 
-Hybrid Workflow Enhancement **Completed**. Frontend acceptance criteria **Passed**.
-Phase 3 Readiness **Ready**.
+## Testing & Validation
 
-Manual browser testing dikonfirmasi langsung oleh pengguna sebanyak **29/29 passed**.
-Dataset Source Integration memiliki evidence sebelumnya **9/9 passed**.
-Automated testing sebelumnya mencatat **20 passed, 0 failed, 0 skipped**,
-terdiri dari Schema Prediction 9/9 dan Configuration Validation 11/11.
-ESLint passed dengan 0 warning, TypeScript passed, dan Webpack production build passed.
-Finalisasi dokumentasi ini menggunakan evidence tersebut tanpa menjalankan pengujian tambahan.
+```bash
+cd backend
+python -m pytest tests/workflows -q
+python -m pytest -q --ignore=tests/visualization/test_png_export_local.py
+```
 
-- AI Workflow dan Manual Builder memakai shared workflow draft.
-- Dataset Source memakai API aktual dan meneruskan konteks ke AI Assistant.
-- Node Library expandable memiliki 5 kategori dan 32 workflow operations.
-- Drag-and-drop, node connections, dan dynamic Node Configuration Dialog tersedia.
-- Single-column dan multi-column selectors memakai metadata serta column type filtering.
-- Upstream schema prediction mengikuti edges dan saved parameters.
-- Downstream configuration validation menampilkan Valid, Invalid, Incomplete, dan Pending Validation.
-- Configuration tersimpan dalam draft state selama workspace aktif.
-- Light/dark mode dan responsive workflow canvas telah divalidasi pengguna.
-- Backend AI Workflow Planner menghasilkan canonical sequential workflow plan tanpa menjalankan tools.
-- Backend Workflow Validator melakukan static validation untuk workflow draft.
-- User-facing workflow execution dan production backend approval masih planned;
-  backend MVP executor tersedia dengan fail-closed authorization.
+```bash
+cd frontend
+npm run lint -- --no-cache
+npx tsc --noEmit
+node tests/workflow-schema.test.mjs
+node tests/workflow-config-validation.test.mjs
+npx next build --webpack
+```
 
-Pada saat frontend sign-off kemampuan ini masih direncanakan. Status backend
-terkini menambahkan executor MVP pada Phase 3.7, tetapi tidak membuka eksekusi
-melalui UI atau API.
+Live Gemini verification bergantung pada environment dan tidak dijalankan otomatis oleh test suite.
 
-- Memory & Persistence.
-- Production backend approval enforcement dan user-facing execution integration.
-- Runtime checks untuk data-dependent results yang schema-nya belum diketahui.
+## Development Roadmap
 
-Phase 3.1–3.11 selesai untuk cakupan MVP implementation. LangGraph routes
-existing assistant, planner, dan validator, tetapi belum memanggil executor.
-Live Gemini regeneration Phase 3.11 telah diverifikasi 15/15; Phase 3.12 —
-Evaluation & Tracing adalah milestone berikutnya. Detail LangGraph ada di
-[docs/LANGGRAPH_AGENT_INTEGRATION.md](docs/LANGGRAPH_AGENT_INTEGRATION.md), executor ada di
-[docs/WORKFLOW_EXECUTOR.md](docs/WORKFLOW_EXECUTOR.md), dengan state/context di
-[docs/WORKFLOW_STATE_CONTEXT.md](docs/WORKFLOW_STATE_CONTEXT.md). Local Live
-Gemini routing dan proposal validation dikonfirmasi pengguna **9/9 passed**;
-Phase 3.11 final backend non-PNG regression **561 passed** dan full live
-regeneration **15/15 passed**. Ini tidak mengaktifkan execution, approval, persistence, atau
-frontend integration. Detail: [docs/WORKFLOW_REGENERATION.md](docs/WORKFLOW_REGENERATION.md).
+### V1 — Implemented MVP
+
+Workflow generation, regeneration, manual builder, validation, approval, sequential execution, results, downloads, dan optional agent tracing.
+
+### V2 — Planned
+
+- Advanced Evaluation & Monitoring.
+- Agent Control, Security, Middleware, dan Guardrails.
+- Supabase Database & Storage Integration.
+- Long-term Memory & Persistence.
+- Streaming dan real-time execution.
+
+### V3 — Planned
+
+- Retrieval-Augmented Generation (RAG).
+- Model Context Protocol (MCP).
+- Multi-Agent System.
+- Advanced Agentic Intelligence.
+- Production readiness, authentication, dan multi-user deployment.
+
+Detail roadmap: [ROADMAP.md](ROADMAP.md) dan [docs/PHASE_3_ROADMAP.md](docs/PHASE_3_ROADMAP.md).
+
+## Documentation
+
+- [docs/WORKFLOW_API.md](docs/WORKFLOW_API.md) — Workflow API endpoints dan contracts.
+- [docs/WORKFLOW_ARCHITECTURE.md](docs/WORKFLOW_ARCHITECTURE.md) — canonical workflow architecture.
+- [docs/WORKFLOW_PLANNER.md](docs/WORKFLOW_PLANNER.md) — AI planner dan regeneration.
+- [docs/WORKFLOW_VALIDATOR.md](docs/WORKFLOW_VALIDATOR.md) — validation pipeline.
+- [docs/WORKFLOW_EXECUTOR.md](docs/WORKFLOW_EXECUTOR.md) — sequential executor.
+- [docs/WORKFLOW_STATE_CONTEXT.md](docs/WORKFLOW_STATE_CONTEXT.md) — state dan execution context.
+- [docs/LANGGRAPH_AGENT_INTEGRATION.md](docs/LANGGRAPH_AGENT_INTEGRATION.md) — LangGraph orchestration.
+- [docs/EVALUATION_TRACING_ARCHITECTURE.md](docs/EVALUATION_TRACING_ARCHITECTURE.md) — LangSmith dan evaluation architecture.
+- [docs/FRONTEND_PROGRESS.md](docs/FRONTEND_PROGRESS.md) — frontend implementation evidence.
+
+## Portfolio Note
+
+DataPilot AI dikembangkan sebagai project pembelajaran dan portofolio AI Engineering. V1 ditujukan untuk local single-user demonstration, bukan deployment production multi-tenant.
