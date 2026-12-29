@@ -53,6 +53,24 @@ class WorkflowExecutionContext:
         """Return a detached serializable state snapshot."""
         return WorkflowExecutionState.model_validate_json(self._state.model_dump_json())
 
+    def approve(self, *, authority_id: str = "local-mvp") -> WorkflowExecutionState:
+        """Issue a server-side approval bound to this exact revision."""
+        from app.workflows.execution_state import ApprovalReference
+        if self._state.status != WorkflowExecutionStatus.AWAITING_APPROVAL:
+            raise ExecutionContextInitializationError("Only an awaiting-approval workflow can be approved.")
+        approval = ApprovalReference(
+            approval_id=f"approval_{uuid4().hex}",
+            workflow_id=self._state.workflow_id,
+            workflow_revision=self._state.workflow_revision,
+            validation_sha256=self._state.validation.result_sha256,
+            approved_at=utc_now(),
+            authority_id=authority_id,
+        )
+        data = self._state.model_dump(mode="python")
+        data.update({"status": WorkflowExecutionStatus.APPROVED, "approval_status": ApprovalStatus.APPROVED, "approval_reference": approval})
+        self._state = WorkflowExecutionState.model_validate(data)
+        return self.state
+
     @property
     def runtime_context(self) -> PreprocessingContext:
         """Return this execution's runtime-only existing context.

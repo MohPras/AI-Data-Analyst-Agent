@@ -1,0 +1,8 @@
+order_id,date,product,category,quantity,price,region
+ORD001,2026-01-01,Laptop,Electronics,2.0,8500000.0,Jakarta
+ORD002,2026-01-02,Mouse,Accessories,5.0,150000.0,Bandung
+ORD006,2026-01-06,Laptop,Electronics,1.0,8500000.0,Surabaya
+ORD007,2026-01-07,Mouse,Accessories,10.0,150000.0,Jakarta
+ORD008,2026-01-08,Monitor,Electronics,3.0,2500000.0,Bandung
+ORD009,2026-01-09,Keyboard,Accessories,6.0,350000.0,Jakarta
+ORD010,2026-01-10,Headset,Accessories,2.0,450000.0,Surabaya

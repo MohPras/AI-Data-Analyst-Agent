@@ -11,7 +11,7 @@ Roadmap ini menjadi panduan pengembangan DataPilot AI secara bertahap, menggunak
 | 0 | Project Planning & Design | Dalam proses |
 | 1 | Frontend Development & Workflow Redesign | In Progress (Mock/Demo) |
 | 2 | Foundation | Completed |
-| 3 | Workflow Intelligence, Memory & State | In Progress (11/15 milestones; Phase 3.12 has 3/9 completed; 3.12.4 next) |
+| 3 | Workflow Intelligence, Memory & State | In Progress (11/15 milestones; Phase 3.12 has 3/9 completed; MVP Workflow API in progress) |
 | 4 | Advanced Interaction | Belum dimulai |
 | 5 | Agent Control | Belum dimulai |
 | 6 | Advanced Intelligence | Belum dimulai |
