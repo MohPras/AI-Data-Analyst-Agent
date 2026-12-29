@@ -14,6 +14,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 DATASET_DIR = BACKEND_DIR / "storage" / "datasets" / "original"
 
 SUPPORTED_FORMATS = {".csv", ".xlsx"}
+ORIGINAL_FILENAMES: dict[str, str] = {}
 MAX_DATASET_ROWS = 1_000_000
 MAX_DATASET_COLUMNS = 200
 
@@ -73,6 +74,7 @@ def get_dataset_metadata(filename: str) -> dict:
 
     return {
         "filename": filename,
+        "original_filename": ORIGINAL_FILENAMES.get(filename, filename),
         "format": path.suffix.lower().lstrip("."),
         "file_size_bytes": file_stat.st_size,
         "modified_at": datetime.fromtimestamp(
@@ -80,6 +82,10 @@ def get_dataset_metadata(filename: str) -> dict:
             tz=timezone.utc,
         ),
     }
+
+
+def register_original_filename(filename: str, original_filename: str) -> None:
+    ORIGINAL_FILENAMES[filename] = original_filename
 
 
 def list_dataset_metadata(

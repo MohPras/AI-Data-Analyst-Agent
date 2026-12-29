@@ -24,6 +24,7 @@ class DatasetUploadResponse(SuccessResponse[DatasetMetadata]):
 
 class DatasetListItem(BaseModel):
     filename: str
+    original_filename: str | None = None
     format: Literal["csv", "xlsx"]
     file_size_bytes: int = Field(ge=0)
     modified_at: datetime

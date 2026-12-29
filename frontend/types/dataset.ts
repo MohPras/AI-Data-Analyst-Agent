@@ -1,5 +1,5 @@
 import type { PaginatedResponse, SuccessResponse } from "./api";
-export type DatasetListItem = { filename: string; format: "csv" | "xlsx"; file_size_bytes: number; modified_at: string };
+export type DatasetListItem = { filename: string; original_filename?: string | null; format: "csv" | "xlsx"; file_size_bytes: number; modified_at: string };
 export type DatasetMetadata = { filename: string; original_filename: string; format: "csv" | "xlsx"; file_size_bytes: number; rows: number; columns: number; column_names: string[]; data_types: Record<string,string>; uploaded_at: string };
 export type DatasetDetail = { filename: string; format: "csv" | "xlsx"; file_size_bytes: number; rows: number; columns: number; column_names: string[]; data_types: Record<string,string>; modified_at: string };
 export type DatasetPreview = { filename: string; total_rows: number; preview_rows: number; column_names: string[]; records: Record<string, unknown>[] };

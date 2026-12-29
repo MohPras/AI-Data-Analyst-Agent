@@ -6,7 +6,7 @@ import csv
 import zipfile
 from io import StringIO
 
-from app.services.dataset_service import DATASET_DIR
+from app.services.dataset_service import DATASET_DIR, register_original_filename
 from app.schemas.dataset import DatasetMetadata
 
 import pandas as pd
@@ -225,4 +225,5 @@ def upload_dataset(
 
         raise
 
+    register_original_filename(stored_filename, filename)
     return metadata

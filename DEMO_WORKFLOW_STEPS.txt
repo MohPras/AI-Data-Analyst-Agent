@@ -1,0 +1,51 @@
+PANDUAN DEMO DATAPILOT AI — DIRTY CAFE SALES
+
+Dataset: dirty_cafe_sales.csv
+
+1. CEK KUALITAS DATASET
+
+Pilih dataset dirty_cafe_sales.csv, lalu gunakan prompt:
+
+Periksa kualitas dataset ini. Tampilkan jumlah baris, kolom, missing values, nilai ERROR atau UNKNOWN, dan duplicate rows. Jangan mengubah dataset.
+
+2. BERSIHKAN DATA
+
+Gunakan prompt baru:
+
+Bersihkan dataset ini. Ubah Quantity, Price Per Unit, dan Total Spent menjadi numeric. Perlakukan nilai kosong dan ERROR sebagai missing value. Ubah Transaction Date menjadi datetime. Hapus duplicate rows. Simpan hasil sebagai cleaned_cafe_sales.csv.
+
+Klik secara berurutan:
+
+1. Generate
+2. Validasi & Simpan
+3. Approve & Run
+4. Buka Execution & Results
+5. Tampilkan atau download processed dataset
+
+3. TANGANI MISSING VALUES
+
+Setelah cleaning berhasil, lakukan regenerasi dengan prompt:
+
+Pada workflow yang sudah ada, tambahkan penanganan missing values. Gunakan median untuk Quantity, Price Per Unit, dan Total Spent. Gunakan mode untuk Item, Payment Method, dan Location. Pertahankan node cleaning yang sudah ada.
+
+Klik Regenerate, lalu validasi, approve, dan run kembali.
+
+4. BUAT ANALISIS PENJUALAN PER ITEM
+
+Gunakan prompt:
+
+Tambahkan Group By Analysis berdasarkan Item dengan SUM pada Total Spent. Simpan named analysis result sebagai item_sales_summary. Pertahankan workflow dan chart yang sudah ada.
+
+Jalankan kembali setelah approval.
+
+5. BUAT BAR CHART
+
+Gunakan prompt:
+
+Tambahkan Bar Chart baru berdasarkan item_sales_summary. Gunakan Item sebagai x_column dan kolom hasil SUM Total Spent sebagai y_column. Pertahankan semua chart yang sudah ada.
+
+Setelah workflow valid, approve dan run.
+
+CATATAN
+
+Jalankan satu tahap sampai status completed sebelum melanjutkan ke tahap berikutnya. Setelah setiap execution, buka Execution & Results untuk melihat status node, preview data, analysis result, chart, dan tombol download.
