@@ -411,6 +411,50 @@ Live Gemini regression **15/15**, dan final backend non-PNG regression
 **561/561 dalam 30.94 detik** berhasil. PNG export local tests dikecualikan
 dari regresi final. Phase 3.12 Evaluation & Tracing menjadi tahap berikutnya.
 
+## Phase 3.12.2 — LangSmith Setup — Completed & Live Verified
+
+LangSmith setup telah diverifikasi menggunakan SDK `0.18.3`. Endpoint yang
+tervalidasi adalah `https://aws.api.smith.langchain.com` dengan project
+`datapilot-ai-dev-development`; API key tidak dicatat atau ditampilkan.
+`LANGSMITH_TRACING=false` tetap default sehingga global automatic tracing tidak
+aktif.
+
+Evidence aktual: focused LangSmith tests **9/9 passed**; backend non-PNG
+regression **570/570 passed** dalam 32.59 detik; PNG export local tests
+dikecualikan; dan live connection check menghasilkan `enabled=True`,
+`connected=True`, `category=none`.
+
+Command diagnostic:
+
+```bash
+LANGSMITH_TRACING=true python -m scripts.check_langsmith_connection
+```
+
+Phase 3.12.3 — Agent & LangGraph Tracing telah Completed & Live Verified.
+
+Implementasi tracing optional kini tersedia pada root `LangGraphWorkflowAgent`
+dan node graph melalui `AgentTracer`. Adapter memakai lazy LangSmith client,
+metadata scalar yang di-whitelist, empty inputs/outputs, serta fail-open saat
+tracing atau network gagal. Prompt, workflow state, dataset rows, DataFrames,
+credentials, dan raw provider payload tidak dikirim. Routing dan workflow
+behavior tidak berubah.
+
+Evidence aktual: full backend non-PNG regression **574/574 passed** dalam 31.40
+detik; PNG export local tests dikecualikan; Live Agent Tracing Harness **6/6
+passed**. Root/child persistence, parent-child relationship, request ID,
+duration, status, outcome, finalized runs, dan automatic tracing suppression
+berhasil diverifikasi. Harness tidak memanggil Gemini, workflow operator, atau
+executor.
+
+Tracing tetap disabled by default. Privacy verification terbatas pada synthetic
+scenario yang diuji dan bukan jaminan universal untuk setiap execution path.
+Beberapa synthetic automatic traces sebelumnya mungkin masih tersimpan di
+LangSmith. `list_runs()` SDK deprecated dan perlu dimigrasikan ke
+`client.runs.query()` serta diverifikasi kompatibilitasnya sebelum 15 Februari
+2027.
+
+Phase 3.12.4 — Workflow Lifecycle Tracing adalah tahap berikutnya.
+
 ## Phase 3.11 — Workflow Regeneration (MVP implementation)
 
 Implemented `app/workflows/regeneration.py` and integrated an explicit

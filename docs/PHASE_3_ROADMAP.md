@@ -1,7 +1,8 @@
 # Phase 3 — Workflow Intelligence, Memory & State
 
-Status: **11/15 completed (73.3%)**. Phase 3.11 is Completed and Live Verified
-for the MVP scope. Phase 3.12 Evaluation & Tracing is next.
+Status: **11/15 milestones completed (73.3%)**. Phase 3.11 is Completed and
+Live Verified for the MVP scope. Phase 3.12.1–3.12.3 are Completed & Live
+Verified; Phase 3.12 progress is **3/9** and Phase 3.12.4 is next.
 
 Phase 3 follows completed Phase 2 Foundation. Workflows use the shared
 `WorkflowDefinition`, centralized operator registry, Planner, and deterministic
@@ -24,7 +25,7 @@ is the next roadmap phase.
 | 3.9 Intent Routing | Completed & Live Verified (MVP) | Structured routing across assistant, dataset, workflow, validation, execution-blocked, clarification and unsupported paths. |
 | 3.10 LangGraph Workflow Integration | Completed & Live Verified (MVP) | Existing assistant/planner/validator and awaiting-approval proposal integration; no execution path. |
 | 3.11 Workflow Regeneration | Completed & Live Verified (MVP) | Revision-aware proposal regeneration with bounded feedback/context and centralized validation. |
-| 3.12 Evaluation & Tracing | Next after 3.11 live sign-off | Planner/workflow evaluation and tracing. |
+| 3.12 Evaluation & Tracing | 3/9 completed; 3.12.4 next | Planner/workflow evaluation and tracing. |
 | 3.13 Agent Control & Security | Planned | Guardrails, limits, prompt injection and execution security. |
 | 3.14 Supabase Integration | Planned | Workflow/context/history persistence. |
 | 3.15 Long-term Memory | Planned | Scoped, provenance-aware memory. |
@@ -192,6 +193,21 @@ clarifies ownership without changing milestone order. Long-term memory stays at
 3.15 and must remain scoped/provenance-aware.
 
 ### 3.12–3.15
+
+### Phase 3.12 — Evaluation & Tracing
+
+3.12.1 Architecture & Planning selesai sebagai dokumentasi. 3.12.2 LangSmith
+Setup **Completed & Live Verified**: focused tests 9/9, backend non-PNG
+regression 570/570, dan explicit connection check `connected=True`. Agent &
+LangGraph Tracing (3.12.3) juga **Completed & Live Verified**: harness 6/6,
+root/child persistence, correlation, duration, outcome, dan suppression
+automatic tracing berhasil diverifikasi. `LANGSMITH_TRACING=false` tetap default.
+Subphase 3.12.4 adalah tahap berikutnya; 3.12.5 hingga 3.12.9 belum dimulai:
+Workflow Lifecycle Tracing; Performance Monitoring;
+Evaluation Dataset; Automated Evaluators; Evaluation & Regression Testing; dan
+Documentation & Sign-off. Detail architecture, privacy boundary, trace hierarchy,
+metadata contract, evaluator design, dan acceptance criteria ada di
+[EVALUATION_TRACING_ARCHITECTURE.md](EVALUATION_TRACING_ARCHITECTURE.md).
 
 Evaluation/tracing (3.12, next after live sign-off), Agent Control & Security (3.13), Supabase and
 short-term context/checkpoint persistence (3.14), then Long-term Memory (3.15)

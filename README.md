@@ -33,7 +33,12 @@ Phase 2 — Foundation (2.1–2.11) telah Completed. Regression non-PNG mencapai
 selesai untuk cakupan MVP dan Phase 3.11 telah Live Verified. Targeted live
 testing 6/6, dynamic chart identity regression 1/1, full Live Gemini
 regeneration 15/15, dan final backend non-PNG regression 561/561 berhasil.
-Phase 3.12 Evaluation & Tracing menjadi tahap berikutnya. Phase 3.7 telah menjalankan workflow secara
+Phase 3.12.3 Agent & LangGraph Tracing telah Completed & Live Verified. Full
+backend non-PNG regression **574/574**, Live Agent Tracing Harness **6/6**, dan
+root/child trace persistence serta privacy suppression berhasil diverifikasi.
+`LANGSMITH_TRACING=false` tetap default. Phase 3.12.4 — Workflow Lifecycle
+Tracing menjadi tahap berikutnya.
+Phase 3.7 telah menjalankan workflow secara
 sequential melalui existing registry dalam isolated backend integration tests;
 production approval dan frontend execution integration belum tersedia.
 

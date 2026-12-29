@@ -7,6 +7,7 @@ from uuid import uuid4
 
 from langgraph.graph import END, START, StateGraph
 
+from app.core.agent_tracing import AgentTracer, automatic_tracing_disabled, trace_metadata
 from app.graphs.intent_router import IntentRouter
 from app.graphs.types import (
     AgentIntent,
@@ -39,11 +40,13 @@ class LangGraphWorkflowAgent:
         intent_router: IntentRouter | None = None,
         planner: Any | None = None,
         assistant: Any | None = None,
+        tracer: AgentTracer | None = None,
     ):
         self._llm = llm
         self._intent_router = intent_router or IntentRouter(model_provider=self._model)
         self._planner = planner
         self._assistant = assistant or agent_service.chat
+        self._tracer = tracer or AgentTracer()
         self._graph = self._compile()
 
     def _model(self) -> Any:
@@ -61,11 +64,17 @@ class LangGraphWorkflowAgent:
     def invoke(self, request: GraphInvocationInput | dict[str, Any]) -> GraphInvocationOutput:
         invocation = request if isinstance(request, GraphInvocationInput) else GraphInvocationInput.model_validate(request)
         request_id = str(uuid4())
+        root = self._tracer.start("agent_invocation", trace_metadata(request_id, status="started"))
         try:
-            state = self._graph.invoke({"request": invocation, "request_id": request_id})
+            # Custom metadata-only traces remain enabled, while LangChain's
+            # automatic callback tracing is explicitly suppressed here. This
+            # prevents raw graph state, prompts, and model responses from being
+            # submitted by nested integrations.
+            with automatic_tracing_disabled():
+                state = self._graph.invoke({"request": invocation, "request_id": request_id})
             classification = state.get("classification")
             intent = classification.intent if classification else AgentIntent.CLARIFICATION_REQUIRED
-            return GraphInvocationOutput(
+            output = GraphInvocationOutput(
                 intent=intent,
                 status=state.get("status", "routing_failed"),
                 message=state.get("message", "Permintaan belum dapat diproses."),
@@ -76,25 +85,29 @@ class LangGraphWorkflowAgent:
                 tool_executions=state.get("tool_executions", []),
                 request_id=request_id,
             )
+            self._tracer.finish(root, status=output.status, outcome=output.status)
+            return output
         except Exception as exc:
-            return GraphInvocationOutput(
+            output = GraphInvocationOutput(
                 intent=AgentIntent.CLARIFICATION_REQUIRED,
                 status="routing_failed",
                 message=f"Orkestrasi gagal ({type(exc).__name__}); detail internal tidak ditampilkan.",
                 request_id=request_id,
             )
+            self._tracer.finish(root, status="routing_failed", outcome="error", error_category=type(exc).__name__)
+            return output
 
     def _compile(self):
         builder = StateGraph(WorkflowAgentState)
-        builder.add_node("classify_intent", self._classify_intent)
-        builder.add_node("assistant", self._assistant_node)
-        builder.add_node("plan_workflow", self._plan_workflow)
-        builder.add_node("regenerate_workflow", self._regenerate_workflow)
-        builder.add_node("validate_workflow", self._validate_planned_workflow)
-        builder.add_node("validate_existing", self._validate_existing_workflow)
-        builder.add_node("block_execution", self._block_execution)
-        builder.add_node("clarify", self._clarify)
-        builder.add_node("unsupported", self._unsupported)
+        builder.add_node("classify_intent", self._traced_node("classify_intent", self._classify_intent))
+        builder.add_node("assistant", self._traced_node("assistant", self._assistant_node))
+        builder.add_node("plan_workflow", self._traced_node("plan_workflow", self._plan_workflow))
+        builder.add_node("regenerate_workflow", self._traced_node("regenerate_workflow", self._regenerate_workflow))
+        builder.add_node("validate_workflow", self._traced_node("validate_workflow", self._validate_planned_workflow))
+        builder.add_node("validate_existing", self._traced_node("validate_existing", self._validate_existing_workflow))
+        builder.add_node("block_execution", self._traced_node("block_execution", self._block_execution))
+        builder.add_node("clarify", self._traced_node("clarify", self._clarify))
+        builder.add_node("unsupported", self._traced_node("unsupported", self._unsupported))
         builder.add_edge(START, "classify_intent")
         builder.add_conditional_edges(
             "classify_intent",
@@ -117,6 +130,18 @@ class LangGraphWorkflowAgent:
         for node_name in ("assistant", "validate_workflow", "validate_existing", "regenerate_workflow", "block_execution", "clarify", "unsupported"):
             builder.add_edge(node_name, END)
         return builder.compile()
+
+    def _traced_node(self, name: str, handler: Any) -> Any:
+        def wrapped(state: WorkflowAgentState) -> dict[str, Any]:
+            parent = self._tracer.start(name, trace_metadata(state.get("request_id", ""), node=name))
+            try:
+                result = handler(state)
+                self._tracer.finish(parent, status=str(result.get("status", "completed")), outcome="success")
+                return result
+            except Exception as exc:
+                self._tracer.finish(parent, status="failed", outcome="error", error_category=type(exc).__name__)
+                raise
+        return wrapped
 
     def _classify_intent(self, state: WorkflowAgentState) -> dict[str, Any]:
         try:
